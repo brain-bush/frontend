@@ -1,6 +1,6 @@
 'use client';
 
-import { AuthFormButtons, AuthFormFields } from '@/entities/auth';
+import { AuthFormButtons, AuthFormFields } from './ui';
 import { Flex } from 'antd';
 import { useForm, FormProvider } from 'react-hook-form';
 

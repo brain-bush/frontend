@@ -1,6 +1,6 @@
 import { ProtectedProvider } from '@/app/providers';
-import type { LayoutProps } from '@/shared/types';
+import type { RouterLayoutProps } from '@/shared/types';
 
-export default function HomePageLayout({ children }: LayoutProps) {
+export default function HomePageLayout({ children }: RouterLayoutProps) {
   return <ProtectedProvider>{children}</ProtectedProvider>;
 }
