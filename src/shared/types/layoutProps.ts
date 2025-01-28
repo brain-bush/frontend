@@ -1,3 +1,3 @@
-export type LayoutProps = Readonly<{
+export type RouterLayoutProps = Readonly<{
   children: React.ReactNode;
 }>;

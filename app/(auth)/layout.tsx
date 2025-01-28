@@ -1,8 +1,8 @@
 import { AuthRedirectProvider } from '@/app/providers';
-import { AuthLayout } from '@/shared/ui';
-import type { LayoutProps } from '@/shared/types';
+import { AuthLayout } from '@/views/auth';
+import type { RouterLayoutProps } from '@/shared/types';
 
-export default function AuthPageLayout({ children }: LayoutProps) {
+export default function AuthPageLayout({ children }: RouterLayoutProps) {
   return (
     <AuthRedirectProvider>
       <AuthLayout>{children}</AuthLayout>

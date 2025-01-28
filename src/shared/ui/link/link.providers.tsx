@@ -1,7 +1,7 @@
 import { ConfigProvider } from 'antd';
 import type { DefaultProps } from '../../types';
 
-export const AntdLinkConfigProvider = ({ children }: DefaultProps) => {
+export const LinkConfigProvider = ({ children }: DefaultProps) => {
   return (
     <ConfigProvider
       theme={{
