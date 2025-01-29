@@ -1,7 +1,7 @@
 import type { DefaultProps } from '@/shared/types';
 import { ConfigProvider } from 'antd';
 
-export const AuthFormFieldsConfigProvider = ({ children }: DefaultProps) => {
+export const LoginFormFieldsConfigProvider = ({ children }: DefaultProps) => {
   return (
     <ConfigProvider
       theme={{

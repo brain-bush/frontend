@@ -1,1 +1,1 @@
-export { AuthPanel } from './authPanel';
+export { LoginPanel } from './loginPanel';

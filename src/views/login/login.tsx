@@ -1,6 +1,6 @@
 'use client';
 
-import { AuthPanel } from '@/widgets/authPanel';
+import { LoginPanel } from '@/widgets/authPanel';
 import { LoginHeader, LoginFooter } from './ui';
 import { ConfigProvider, Divider, Layout } from 'antd';
 
@@ -27,7 +27,7 @@ export const Login = () => {
         <LoginHeader />
         <Divider />
         <Content>
-          <AuthPanel />
+          <LoginPanel />
         </Content>
         <LoginFooter />
       </div>

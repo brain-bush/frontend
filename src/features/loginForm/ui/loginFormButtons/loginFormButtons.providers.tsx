@@ -1,10 +1,11 @@
 import type { DefaultProps } from '@/shared/types';
 import { ConfigProvider } from 'antd';
 
-export const AuthFormButtonsConfigProvider = ({ children }: DefaultProps) => {
+export const LoginFormButtonsConfigProvider = ({ children }: DefaultProps) => {
   return (
     <ConfigProvider
       theme={{
+        token: {},
         components: {
           Button: {
             defaultBg: '#e4e2e7',
@@ -16,6 +17,7 @@ export const AuthFormButtonsConfigProvider = ({ children }: DefaultProps) => {
             fontWeight: 500,
             defaultHoverBorderColor: 'none',
             defaultActiveBorderColor: 'none',
+            colorTextDisabled: '#a6a5a8',
           },
         },
       }}>

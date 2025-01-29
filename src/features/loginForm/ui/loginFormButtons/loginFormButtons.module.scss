@@ -7,6 +7,14 @@
 .registerLink.registerLink {
   color: #fff;
   font-weight: 500;
+
+  &:hover {
+    color: #fff;
+  }
+
+  &:active {
+    color: #fff;
+  }
 }
 
 .dividerWrapper {
