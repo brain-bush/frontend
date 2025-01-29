@@ -6,17 +6,16 @@ import { YA_OAUTH_URL } from '@/entities/auth';
 import type { LoginForm } from '@/entities/auth';
 import { Link as UiLink } from '@/shared/ui';
 import { ROUTER_PATHS } from '@/shared/constants';
-import type { LoginFormButtonsProps } from './loginFormButtons.types';
 import { useFormContext } from 'react-hook-form';
 import Link from 'next/link';
 import styles from './loginFormButtons.module.scss';
 
-export const LoginFormButtons = ({
-  isSubmitDisabled,
-}: LoginFormButtonsProps) => {
+export const LoginFormButtons = () => {
   const { formState } = useFormContext<LoginForm>();
 
-  const { isLoading } = formState;
+  const { isLoading, dirtyFields } = formState;
+
+  const isSubmitDisabled = !(dirtyFields?.login && dirtyFields?.password);
 
   return (
     <LoginFormButtonsConfigProvider>
