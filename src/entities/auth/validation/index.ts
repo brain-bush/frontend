@@ -1,4 +1,4 @@
 export { loginSchema } from './login';
 export type { StringSettings } from './types';
 export { LOGIN_SETTINGS, PASSWORD_SETTINGS } from './constants';
-export { getSymbolsWord } from './lib';
+export { getSymbolsWordWithNum } from './lib';

@@ -1,1 +1,1 @@
-export { getSymbolsWord } from './getSymbolsWord';
+export { getSymbolsWordWithNum } from './getSymbolsWordWithNum';
