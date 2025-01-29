@@ -85,6 +85,7 @@
     "globals": "^15.14.0",
     "husky": "^9.1.7",
     "lint-staged": "^15.4.1",
+    "plural-ru": "^2.0.2",
     "pnpm": "^9.15.4",
     "prettier": "^3.4.2",
     "sass": "^1.83.4",
