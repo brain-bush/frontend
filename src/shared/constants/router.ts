@@ -2,7 +2,7 @@ export const ROUTER_PATHS = {
   HOME: '/',
   LOGIN: 'login',
   REGISTER: 'register',
-  REFRESH: 'refresh',
+  PASSWORD_RESTORE: 'password-restore',
   PRIVACY: 'privacy',
   YA_OAUTH_HELP: 'ya-oauth-help',
 } as const;

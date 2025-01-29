@@ -44,7 +44,7 @@ export const LoginFormFields = () => {
             )}
           </Flex>
           <Link
-            href={ROUTER_PATHS.HOME + ROUTER_PATHS.REFRESH}
+            href={ROUTER_PATHS.HOME + ROUTER_PATHS.PASSWORD_RESTORE}
             legacyBehavior
             passHref>
             <UiLink className={styles.refreshLink}>Забыли пароль?</UiLink>

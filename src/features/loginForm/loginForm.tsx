@@ -21,11 +21,7 @@ export const LoginForm = () => {
     resolver: zodResolver(loginSchema),
   });
 
-  const { handleSubmit, formState } = methods;
-
-  const { dirtyFields } = formState;
-
-  const isSubmitDisabled = !(dirtyFields?.login && dirtyFields?.password);
+  const { handleSubmit } = methods;
 
   const handleLogin = useCallback(() => {}, []);
 
@@ -33,7 +29,7 @@ export const LoginForm = () => {
     <FormProvider {...methods}>
       <Flex component="form" onSubmit={handleSubmit(handleLogin)} vertical>
         <LoginFormFields />
-        <LoginFormButtons isSubmitDisabled={isSubmitDisabled} />
+        <LoginFormButtons />
       </Flex>
     </FormProvider>
   );
