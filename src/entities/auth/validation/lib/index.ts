@@ -1,0 +1,1 @@
+export { getSymbolsWordWithNum } from './getSymbolsWordWithNum';

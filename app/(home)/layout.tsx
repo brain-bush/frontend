@@ -1,9 +1,6 @@
 import { ProtectedProvider } from '@/app/providers';
+import type { RouterLayoutProps } from '@/shared/types';
 
-export default function HomeLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function HomePageLayout({ children }: RouterLayoutProps) {
   return <ProtectedProvider>{children}</ProtectedProvider>;
 }
