@@ -1,0 +1,1 @@
+export { PrivacyAgreement } from './policyAgreement';
