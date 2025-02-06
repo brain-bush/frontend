@@ -1,4 +1,4 @@
-import type { UserMetrics } from './metrics';
+import type { UserMetrics } from '@/entities/user';
 import type { User } from '@/entities/user';
 
 export type GetUserProfileResponse = {
