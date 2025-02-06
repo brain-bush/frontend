@@ -2,7 +2,7 @@ import type {
   GetUserProfileResponse,
   ProfileParamsWrapper,
 } from '@/features/profile';
-import type { ActivityLevel } from '@/features/profile/types/metrics';
+import type { ActivityLevel } from '@/entities/user/types/metrics';
 import { faker } from '@faker-js/faker';
 import type { NextRequest } from 'next/server';
 
@@ -59,12 +59,12 @@ export const GET = async (
           {
             date: faker.date.past().toISOString(),
             count: faker.number.int({ max: 1000 }),
-            level: faker.number.int({ min: 1, max: 5 }) as ActivityLevel,
+            level: faker.number.int({ min: 0, max: 4 }) as ActivityLevel,
           },
           {
             date: faker.date.past().toISOString(),
             count: faker.number.int({ max: 1000 }),
-            level: faker.number.int({ min: 1, max: 5 }) as ActivityLevel,
+            level: faker.number.int({ min: 0, max: 4 }) as ActivityLevel,
           },
         ],
       },
