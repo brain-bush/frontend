@@ -1,6 +1,6 @@
 import type { Activity } from './activity';
 import type { Problems } from './problems';
-import type { RatingHistory } from './rating';
+import type { RatingHistory } from './ratingHistory';
 
 export type UserMetrics = {
   ratingHistory: RatingHistory; // История изменения рейтинга
