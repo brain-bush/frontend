@@ -1,10 +1,10 @@
 import { createAsyncThunk } from '@reduxjs/toolkit';
 import { AUTH_REDUCER_PATH } from '../constants';
-import { API_PATHS, refreshMutation } from '../../api';
+import { AUTH_API_PATHS, refreshMutation } from '../../api';
 import { joinPaths } from '@/shared/lib';
 
 export const refresh = createAsyncThunk(
-  joinPaths(AUTH_REDUCER_PATH, API_PATHS.REFRESH),
+  joinPaths(AUTH_REDUCER_PATH, AUTH_API_PATHS.REFRESH),
   async (_, { rejectWithValue, dispatch }) => {
     try {
       const { error, data } = await dispatch(refreshMutation());
