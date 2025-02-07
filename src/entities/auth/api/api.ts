@@ -1,17 +1,17 @@
 import { createApi } from '@reduxjs/toolkit/query/react';
-import { API_PATHS, REDUCER_API_PATH } from './constants';
+import { AUTH_API_PATHS, AUTH_REDUCER_API_PATH } from './constants';
 import type { LoginRequest, LoginResponse, RefreshResponse } from '../types';
 import { baseQueryWithReauth } from './baseQuery';
 import { createApiRequest, METHODS } from '@/shared/api';
 
-const authApi = createApi({
-  reducerPath: REDUCER_API_PATH,
+export const authApi = createApi({
+  reducerPath: AUTH_REDUCER_API_PATH,
   baseQuery: baseQueryWithReauth,
   endpoints: (builder) => ({
     login: builder.mutation<LoginResponse, LoginRequest>({
       query: (credentials) =>
         createApiRequest({
-          url: API_PATHS.LOGIN,
+          url: AUTH_API_PATHS.LOGIN,
           method: METHODS.POST,
           body: credentials,
         }),
@@ -19,14 +19,14 @@ const authApi = createApi({
     logout: builder.mutation<void, void>({
       query: () =>
         createApiRequest({
-          url: API_PATHS.LOGOUT,
+          url: AUTH_API_PATHS.LOGOUT,
           method: METHODS.POST,
         }),
     }),
     refresh: builder.mutation<RefreshResponse, void>({
       query: () =>
         createApiRequest({
-          url: API_PATHS.REFRESH,
+          url: AUTH_API_PATHS.REFRESH,
           method: METHODS.POST,
         }),
     }),
@@ -39,4 +39,4 @@ const loginMutation = login.initiate;
 const logoutMutation = logout.initiate;
 const refreshMutation = refresh.initiate;
 
-export { authApi, loginMutation, logoutMutation, refreshMutation };
+export { loginMutation, logoutMutation, refreshMutation };

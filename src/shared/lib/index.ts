@@ -1,3 +1,6 @@
 export { joinPaths } from './joinPaths';
-export { separateNumber } from './separateNumber';
 export { createApiRequest } from '../api/lib/createApiRequest';
+export { separateNumber } from './separateNumber';
+export { formatIsoDate } from './formatIsoDate';
+export { getWordWithNumber } from './getWordWithNumber';
+export { cn } from './cn';
