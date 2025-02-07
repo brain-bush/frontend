@@ -1,5 +1,5 @@
-import { Flex } from 'antd';
 import type { IconTextProps } from './iconText.types';
+import { Flex } from 'antd';
 import Text from 'antd/es/typography/Text';
 
 export const IconText = ({ icon, text, ...props }: IconTextProps) => {
