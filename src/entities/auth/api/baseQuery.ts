@@ -4,7 +4,7 @@ import {
   type FetchArgs,
 } from '@reduxjs/toolkit/query/react';
 import { baseQuery } from '@/shared/api';
-import { API_PATHS } from './constants';
+import { AUTH_API_PATHS } from './constants';
 import { actions } from '../model';
 
 export const baseQueryWithReauth: BaseQueryFn<
@@ -14,7 +14,11 @@ export const baseQueryWithReauth: BaseQueryFn<
 > = async (args, api, extraOptions) => {
   let res = await baseQuery(args, api, extraOptions);
   if (res.error && res.error.status === 401) {
-    const refreshResult = await baseQuery(API_PATHS.REFRESH, api, extraOptions);
+    const refreshResult = await baseQuery(
+      AUTH_API_PATHS.REFRESH,
+      api,
+      extraOptions
+    );
 
     if (refreshResult.data) {
       res = await baseQuery(args, api, extraOptions);
