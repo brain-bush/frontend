@@ -1,11 +1,10 @@
-export type { User } from './user';
-export type { ProblemsProgress } from './problemsProgress';
-export type { ProblemsCount } from './problemsCount';
+export type { User, Socials } from './user';
 export type { Rating } from './rating';
 export type {
   UserMetrics,
   Activity,
   Problems,
+  ProblemDifficultyStats,
   RatingHistory,
   ActivityLevel,
 } from './metrics';

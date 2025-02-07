@@ -1,1 +1,1 @@
-export { SolvedProblemsChart } from './solvedProblemsChart';
+export { SolvedProblemsChart } from './solvedProblemsChart.component';

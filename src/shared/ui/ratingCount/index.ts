@@ -1,1 +1,1 @@
-export { RatingCount } from './ratingCount';
+export { RatingCount } from './ratingCount.component';

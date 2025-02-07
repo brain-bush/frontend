@@ -1,6 +1,6 @@
-import type { ProblemsProgress } from '../../types';
+import type { ProblemDifficultyStats } from '../../types';
 
 export type SolvedProblemsByDifficultyProps = {
   difficulty: string;
-  problemProgress: ProblemsProgress;
+  problemProgress: ProblemDifficultyStats;
 };

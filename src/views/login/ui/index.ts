@@ -1,2 +1,2 @@
-export { LoginFooter } from './footer/loginFooter';
-export { LoginHeader } from './header/loginHeader';
+export { LoginFooter } from './footer/loginFooter.component';
+export { LoginHeader } from './header/loginHeader.component';
