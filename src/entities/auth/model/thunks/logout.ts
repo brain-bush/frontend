@@ -1,10 +1,10 @@
 import { createAsyncThunk } from '@reduxjs/toolkit';
 import { AUTH_REDUCER_PATH } from '../constants';
-import { API_PATHS, logoutMutation } from '../../api';
+import { AUTH_API_PATHS, logoutMutation } from '../../api';
 import { joinPaths } from '@/shared/lib';
 
 export const logout = createAsyncThunk(
-  joinPaths(AUTH_REDUCER_PATH, API_PATHS.LOGOUT),
+  joinPaths(AUTH_REDUCER_PATH, AUTH_API_PATHS.LOGOUT),
   async (_, { rejectWithValue, dispatch }) => {
     try {
       const { error, data } = await dispatch(logoutMutation());
