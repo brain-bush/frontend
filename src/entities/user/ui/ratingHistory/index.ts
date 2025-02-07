@@ -1,0 +1,1 @@
+export { RatingHistory } from './ratingHistory';

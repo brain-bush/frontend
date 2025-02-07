@@ -3,4 +3,7 @@ export type User = {
   firstName: string;
   lastName: string;
   avatar: string;
+  rating: number;
+  email: string;
+  github: string;
 };

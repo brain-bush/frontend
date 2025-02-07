@@ -1,2 +1,8 @@
 @use './variables' as vars;
 @use 'sass:map';
+
+@mixin card {
+  background-color: #fff;
+  border-radius: 8px;
+  padding: 16px;
+}
