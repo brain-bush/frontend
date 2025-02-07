@@ -2,4 +2,4 @@ export { authApi, loginMutation, logoutMutation, refreshMutation } from './api';
 
 export { baseQueryWithReauth } from './baseQuery';
 
-export { API_PATHS, REDUCER_API_PATH } from './constants';
+export { AUTH_API_PATHS, AUTH_REDUCER_API_PATH } from './constants';

@@ -1,0 +1,1 @@
+export type GetUserProfileRequest = string;
