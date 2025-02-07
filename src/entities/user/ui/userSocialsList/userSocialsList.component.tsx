@@ -1,5 +1,5 @@
-import { Flex } from 'antd';
 import type { UserSocialsListProps } from './userSocialsList.types';
+import { Flex } from 'antd';
 import { IconText } from '@/shared/ui';
 import { GithubOutlined, MailOutlined } from '@ant-design/icons';
 import Link from 'next/link';

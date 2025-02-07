@@ -1,4 +1,4 @@
-export { PrivacyAgreement } from './policyAgreement';
+export { PolicyAgreement } from './policyAgreement';
 export { Link } from './link';
 export { RHFInput } from './RHFInput';
 export { RHFInputPassword } from './RHFInputPassword';

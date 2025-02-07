@@ -51,7 +51,7 @@ export const SolvedProblemsChart = ({ problems }: SolvedProblemsChartProps) => {
             </Text>
             <Text>/{problems.total}</Text>
           </div>
-          Решено задач
+          <Text>Решено задач</Text>
         </Flex>
         <Text type="secondary">{attemptsWordWithNum}</Text>
       </Flex>

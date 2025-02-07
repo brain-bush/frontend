@@ -6,9 +6,7 @@ import Paragraph from 'antd/es/typography/Paragraph';
 import Link from 'next/link';
 import styles from './policyAgreement.module.scss';
 
-export const PrivacyAgreement = ({
-  context = 'login',
-}: PolicyAgreementProps) => {
+export const PolicyAgreement = ({ context }: PolicyAgreementProps) => {
   return (
     <Paragraph className={styles.privacyText}>
       При&nbsp;{CONTEXT_WORD[context]}&nbsp;Вы автоматически соглашаетесь
