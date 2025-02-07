@@ -1,1 +1,1 @@
-export { RHFInputPassword } from './RHFInputPassword';
+export { RHFInputPassword } from './RHFInputPassword.component';

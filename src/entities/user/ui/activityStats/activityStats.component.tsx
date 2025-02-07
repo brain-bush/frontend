@@ -1,9 +1,8 @@
 import { getWordWithNumber } from '@/shared/lib';
 import type { ActivityStatsProps } from './activityStats.types';
-import { Flex, Typography } from 'antd';
+import { Flex } from 'antd';
 import { NO_TOTAL_SENT_TEXT } from './activityStats.constants';
-
-const { Text } = Typography;
+import Text from 'antd/es/typography/Text';
 
 export const ActivityStats = ({ stats }: ActivityStatsProps) => {
   const { maxSeries, totalActiveDays, totalSent } = stats;

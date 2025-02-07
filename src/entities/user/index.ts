@@ -1,19 +1,26 @@
 export type {
   User,
+  Socials,
   Rating,
   UserMetrics,
-  ProblemsCount,
-  ProblemsProgress,
+  Activity,
+  Problems,
+  ProblemDifficultyStats,
+  ActivityLevel,
+  RatingHistory,
 } from './types';
+
 export {
-  UserInfo,
-  SolvedProblems,
   SolvedProblemsByDifficulty,
   SolvedProblemsChart,
   RatingHistoryChart,
-  RatingHistory,
   ActivityCalendar,
   ActivityStats,
+  UserSocialsList,
+  UserInfoCard,
+  EditProfileBtn,
 } from './ui';
 
 export { getFullName } from './lib';
+
+export { userApi, USER_TAGS, USER_API_PATH_BASE_SEGMENT } from './api';

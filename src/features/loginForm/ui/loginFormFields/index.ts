@@ -1,1 +1,1 @@
-export { LoginFormFields } from './loginFormFields';
+export { LoginFormFields } from './loginFormFields.component';

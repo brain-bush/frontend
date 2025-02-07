@@ -1,1 +1,1 @@
-export { SolvedProblemsByDifficulty } from './solvedProblemsByDifficulty';
+export { SolvedProblemsByDifficulty } from './solvedProblemsByDifficulty.component';
