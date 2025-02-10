@@ -1,7 +1,8 @@
 import type { Rating } from './rating';
 
-type Socials = {
+export type Socials = {
   github?: string;
+  email?: string;
 };
 
 export type User = {
@@ -10,5 +11,5 @@ export type User = {
   lastName: string;
   avatar: string;
   rating: Rating;
-  socials?: Socials;
+  socials: Socials;
 };

@@ -1,14 +1,13 @@
 'use client';
 
-import { actions, selectors } from '@/entities/auth';
-import { useAppDispatch, useAppSelector } from '@/shared/model';
-import { Button, Flex, Typography } from 'antd';
+import { actions, useUser } from '@/entities/auth';
+import { useAppDispatch } from '@/shared/model';
+import { Button, Flex } from 'antd';
 import { useCallback } from 'react';
-
-const { Paragraph } = Typography;
+import Paragraph from 'antd/es/typography/Paragraph';
 
 export default function HomePage() {
-  const user = useAppSelector(selectors.getUser);
+  const user = useUser();
   const dispatch = useAppDispatch();
 
   const handleLogout = useCallback(() => {

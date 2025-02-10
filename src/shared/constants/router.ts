@@ -5,4 +5,6 @@ export const ROUTER_PATHS = {
   PASSWORD_RESTORE: 'password-restore',
   PRIVACY: 'privacy',
   YA_OAUTH_HELP: 'ya-oauth-help',
+  PROFILE: 'profile',
+  SETTINGS: 'settings',
 } as const;

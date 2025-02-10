@@ -1,5 +1,5 @@
+@use '../../../../shared/styles/mixins' as mixins;
+
 .container {
-  background-color: #fff;
-  padding: 2em;
-  border-radius: 1em;
+  @include mixins.card;
 }

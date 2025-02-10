@@ -1,1 +1,1 @@
-export { RHFInputNumber } from './RHFInputNumber';
+export { RHFInputNumber } from './RHFInputNumber.component';

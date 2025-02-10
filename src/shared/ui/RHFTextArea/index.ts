@@ -1,1 +1,1 @@
-export { RHFTextArea } from './RHFTextArea';
+export { RHFTextArea } from './RHFTextArea.component';
