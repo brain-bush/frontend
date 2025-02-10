@@ -21,10 +21,11 @@ export const GET = async (
       rating: faker.number.int({ max: 1000 }),
       socials: {
         github: faker.internet.url(),
+        email: faker.internet.email(),
       },
     },
     metrics: {
-      ratingHistories: [
+      ratingHistory: [
         {
           date: faker.date.past().toISOString(),
           value: faker.number.int({ max: 1000 }),

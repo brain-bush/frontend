@@ -1,6 +1,9 @@
-export { PrivacyAgreement } from './policyAgreement';
+export { PolicyAgreement } from './policyAgreement';
 export { Link } from './link';
 export { RHFInput } from './RHFInput';
 export { RHFInputPassword } from './RHFInputPassword';
 export { RHFInputNumber } from './RHFInputNumber';
 export { RHFTextArea } from './RHFTextArea';
+export { GeneralLayout } from './generalLayout';
+export { IconText } from './iconText';
+export { RatingCount } from './ratingCount';

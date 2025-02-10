@@ -1,0 +1,11 @@
+@use '../../../../shared/styles/mixins' as mixins;
+
+.container {
+  @include mixins.card;
+  flex-grow: 1;
+}
+
+.title.title {
+  font-weight: 400;
+  margin-block: 0;
+}

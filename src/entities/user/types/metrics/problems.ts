@@ -1,4 +1,4 @@
-type ProblemDifficultyStats = {
+export type ProblemDifficultyStats = {
   count: number; // Общее количество проблем данной сложности
   solved: number; // Количество решенных проблем данной сложности
 };
