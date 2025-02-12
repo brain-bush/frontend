@@ -5,7 +5,7 @@ import { oauthLoginMutation, AUTH_API_PATHS } from '../../api';
 import { joinPaths } from '@/shared/lib';
 
 export const oauthLogin = createAsyncThunk(
-  joinPaths(AUTH_REDUCER_PATH, AUTH_API_PATHS.LOGIN_OAUTH),
+  joinPaths(AUTH_REDUCER_PATH, AUTH_API_PATHS.OAUTH_LOGIN),
   async (credentials: OauthLoginRequest, { rejectWithValue, dispatch }) => {
     try {
       const { error, data } = await dispatch(oauthLoginMutation(credentials));

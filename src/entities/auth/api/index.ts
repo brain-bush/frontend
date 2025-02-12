@@ -1,8 +1,12 @@
 export {
   authApi,
   oauthLoginMutation,
+  localLoginMutation,
   logoutMutation,
   refreshMutation,
+  registerMutation,
+  confirmEmailMutation,
+  requestNewCodeMutation,
 } from './api';
 
 export { baseQueryWithReauth } from './baseQuery';
