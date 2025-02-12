@@ -23,6 +23,7 @@ type ExtendedAuthState = AuthState & {
  * - isInit: Indicates if the authentication state has been initialized.
  * - status: The current status of the authentication process.
  * - isAuth: Indicates if the user is currently authenticated.
+ * - emailToConfirm: The user email on register/confirm-email step. Becomes null after confirming email.
  * - user: The authenticated user object or null if no user is authenticated.
  * - errors: An array of errors encountered during the authentication process.
  */
@@ -36,6 +37,7 @@ export const useAuthState = (): ExtendedAuthState => {
   const status = useAppSelector(selectors.getStatus);
   const isAuth = useAppSelector(selectors.getIsAuth);
   const user = useAppSelector(selectors.getUser);
+  const emailToConfirm = useAppSelector(selectors.getEmailToConfirm);
   const errors = useAppSelector(selectors.getErrors);
 
   return {
@@ -47,6 +49,7 @@ export const useAuthState = (): ExtendedAuthState => {
     status,
     isAuth,
     user,
+    emailToConfirm,
     errors,
   };
 };
