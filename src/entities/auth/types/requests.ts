@@ -1,3 +1,5 @@
-export type LoginRequest = {
-  oauthToken: string;
+import type { OauthToken } from './oauthToken';
+
+export type OauthLoginRequest = {
+  oauthToken: OauthToken;
 };

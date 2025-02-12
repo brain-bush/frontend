@@ -1,8 +1,8 @@
-import type { LoginResponse } from '@/entities/auth';
+import type { OauthLoginResponse } from '@/entities/auth';
 import { faker } from '@faker-js/faker';
 
 export const POST = () => {
-  const res: LoginResponse = {
+  const res: OauthLoginResponse = {
     firstName: faker.person.firstName(),
     lastName: faker.person.lastName(),
     nickname: faker.internet.displayName(),
