@@ -1,7 +1,7 @@
 import { createSlice } from '@reduxjs/toolkit';
 import type { PayloadAction } from '@reduxjs/toolkit';
 import { initialState } from './initialState';
-import { login, logout, refresh } from './thunks';
+import { oauthLogin, logout, refresh } from './thunks';
 import { AUTH_REDUCER_PATH } from './constants';
 import {
   type ThunkError,
@@ -9,7 +9,7 @@ import {
   isPending,
   isRejected,
 } from '@/shared/model';
-import type { LoginResponse, RefreshResponse } from '../types';
+import type { OauthLoginResponse, RefreshResponse } from '../types';
 
 const authSlice = createSlice({
   name: AUTH_REDUCER_PATH,
@@ -29,8 +29,8 @@ const authSlice = createSlice({
   extraReducers: (builder) => {
     builder
       .addCase(
-        login.fulfilled,
-        (state, action: PayloadAction<LoginResponse>) => {
+        oauthLogin.fulfilled,
+        (state, action: PayloadAction<OauthLoginResponse>) => {
           state.user = action.payload;
         }
       )
@@ -66,7 +66,7 @@ const { reducer: authReducer, selectors } = authSlice;
 
 const actions = {
   ...authSlice.actions,
-  login,
+  oauthLogin,
   logout,
   refresh,
 };

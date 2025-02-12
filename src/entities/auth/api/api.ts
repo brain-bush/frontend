@@ -1,6 +1,10 @@
+import type {
+  OauthLoginRequest,
+  OauthLoginResponse,
+  RefreshResponse,
+} from '../types';
 import { createApi } from '@reduxjs/toolkit/query/react';
 import { AUTH_API_PATHS, AUTH_REDUCER_API_PATH } from './constants';
-import type { LoginRequest, LoginResponse, RefreshResponse } from '../types';
 import { baseQueryWithReauth } from './baseQuery';
 import { createApiRequest, METHODS } from '@/shared/api';
 
@@ -8,10 +12,10 @@ export const authApi = createApi({
   reducerPath: AUTH_REDUCER_API_PATH,
   baseQuery: baseQueryWithReauth,
   endpoints: (builder) => ({
-    login: builder.mutation<LoginResponse, LoginRequest>({
+    oauthLogin: builder.mutation<OauthLoginResponse, OauthLoginRequest>({
       query: (credentials) =>
         createApiRequest({
-          url: AUTH_API_PATHS.LOGIN,
+          url: AUTH_API_PATHS.LOGIN_OAUTH,
           method: METHODS.POST,
           body: credentials,
         }),
@@ -33,10 +37,10 @@ export const authApi = createApi({
   }),
 });
 
-const { login, logout, refresh } = authApi.endpoints;
+const { oauthLogin, logout, refresh } = authApi.endpoints;
 
-const loginMutation = login.initiate;
+const oauthLoginMutation = oauthLogin.initiate;
 const logoutMutation = logout.initiate;
 const refreshMutation = refresh.initiate;
 
-export { loginMutation, logoutMutation, refreshMutation };
+export { oauthLoginMutation, logoutMutation, refreshMutation };

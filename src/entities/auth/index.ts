@@ -6,6 +6,7 @@ export { loginSchema, LOGIN_SETTINGS, PASSWORD_SETTINGS } from './validation';
 export type {
   AuthUser,
   LoginForm,
-  LoginResponse,
+  OauthLoginResponse,
   RefreshResponse,
+  OauthToken,
 } from './types';

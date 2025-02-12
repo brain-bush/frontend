@@ -1,7 +1,7 @@
 import type { AuthUser } from './authUser';
 
-type AuthResponse = AuthUser;
+export type AuthResponse = AuthUser;
 
-export type LoginResponse = AuthResponse;
+export type OauthLoginResponse = AuthResponse;
 
 export type RefreshResponse = AuthResponse;
