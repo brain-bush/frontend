@@ -4,6 +4,8 @@ export { RHFInput } from './RHFInput';
 export { RHFInputPassword } from './RHFInputPassword';
 export { RHFInputNumber } from './RHFInputNumber';
 export { RHFTextArea } from './RHFTextArea';
+export { RHFCheckbox } from './RHFCheckbox';
 export { GeneralLayout } from './generalLayout';
 export { IconText } from './iconText';
 export { RatingCount } from './ratingCount';
+export { VkSvg, YandexSvg } from './svg';
