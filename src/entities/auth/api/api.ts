@@ -1,6 +1,17 @@
+import type {
+  OauthLoginRequest,
+  OauthLoginResponse,
+  LocalLoginRequest,
+  LocalLoginResponse,
+  RegisterRequest,
+  ConfirmEmailRequest,
+  ConfirmEmailResponse,
+  RequestNewCodeRequest,
+  RefreshResponse,
+  RegisterResponse,
+} from '../types';
 import { createApi } from '@reduxjs/toolkit/query/react';
 import { AUTH_API_PATHS, AUTH_REDUCER_API_PATH } from './constants';
-import type { LoginRequest, LoginResponse, RefreshResponse } from '../types';
 import { baseQueryWithReauth } from './baseQuery';
 import { createApiRequest, METHODS } from '@/shared/api';
 
@@ -8,10 +19,42 @@ export const authApi = createApi({
   reducerPath: AUTH_REDUCER_API_PATH,
   baseQuery: baseQueryWithReauth,
   endpoints: (builder) => ({
-    login: builder.mutation<LoginResponse, LoginRequest>({
+    oauthLogin: builder.mutation<OauthLoginResponse, OauthLoginRequest>({
       query: (credentials) =>
         createApiRequest({
-          url: AUTH_API_PATHS.LOGIN,
+          url: AUTH_API_PATHS.OAUTH_LOGIN,
+          method: METHODS.POST,
+          body: credentials,
+        }),
+    }),
+    localLogin: builder.mutation<LocalLoginResponse, LocalLoginRequest>({
+      query: (credentials) =>
+        createApiRequest({
+          url: AUTH_API_PATHS.LOCAL_LOGIN,
+          method: METHODS.POST,
+          body: credentials,
+        }),
+    }),
+    register: builder.mutation<RegisterResponse, RegisterRequest>({
+      query: (credentials) =>
+        createApiRequest({
+          url: AUTH_API_PATHS.REGISTER.INDEX,
+          method: METHODS.POST,
+          body: credentials,
+        }),
+    }),
+    confirmEmail: builder.mutation<ConfirmEmailResponse, ConfirmEmailRequest>({
+      query: (credentials) =>
+        createApiRequest({
+          url: AUTH_API_PATHS.REGISTER.CONFIRM_EMAIL,
+          method: METHODS.POST,
+          body: credentials,
+        }),
+    }),
+    requestNewCode: builder.mutation<void, RequestNewCodeRequest>({
+      query: (credentials) =>
+        createApiRequest({
+          url: AUTH_API_PATHS.REGISTER.REQUEST_NEW_CODE,
           method: METHODS.POST,
           body: credentials,
         }),
@@ -33,10 +76,30 @@ export const authApi = createApi({
   }),
 });
 
-const { login, logout, refresh } = authApi.endpoints;
+const {
+  oauthLogin,
+  localLogin,
+  logout,
+  refresh,
+  register,
+  confirmEmail,
+  requestNewCode,
+} = authApi.endpoints;
 
-const loginMutation = login.initiate;
-const logoutMutation = logout.initiate;
+const oauthLoginMutation = oauthLogin.initiate;
+const localLoginMutation = localLogin.initiate;
+const registerMutation = register.initiate;
+const confirmEmailMutation = confirmEmail.initiate;
+const requestNewCodeMutation = requestNewCode.initiate;
 const refreshMutation = refresh.initiate;
+const logoutMutation = logout.initiate;
 
-export { loginMutation, logoutMutation, refreshMutation };
+export {
+  oauthLoginMutation,
+  localLoginMutation,
+  logoutMutation,
+  refreshMutation,
+  registerMutation,
+  confirmEmailMutation,
+  requestNewCodeMutation,
+};

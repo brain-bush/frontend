@@ -1,5 +1,19 @@
-export type { LoginRequest } from './requests';
-export type { LoginResponse, RefreshResponse } from './responses';
+export type {
+  OauthLoginRequest,
+  LocalLoginRequest,
+  ConfirmEmailRequest,
+  RequestNewCodeRequest,
+  RegisterRequest,
+} from './requests';
+export type {
+  OauthLoginResponse,
+  LocalLoginResponse,
+  RegisterResponse,
+  ConfirmEmailResponse,
+  RefreshResponse,
+} from './responses';
 export type { AuthState } from './state';
 export type { AuthUser } from './authUser';
 export type { LoginForm } from './form';
+export type { OauthToken } from './oauthToken';
+export type { LoginIdentifierType } from './loginIdentifierType';
