@@ -5,7 +5,7 @@ import { registerMutation, AUTH_API_PATHS } from '../../api';
 import { joinPaths } from '@/shared/lib';
 
 export const register = createAsyncThunk(
-  joinPaths(AUTH_REDUCER_PATH, AUTH_API_PATHS.REGISTER.REGISTER),
+  joinPaths(AUTH_REDUCER_PATH, AUTH_API_PATHS.REGISTER.INDEX),
   async (credentials: RegisterRequest, { rejectWithValue, dispatch }) => {
     try {
       const { error, data } = await dispatch(registerMutation(credentials));
