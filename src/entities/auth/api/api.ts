@@ -38,7 +38,7 @@ export const authApi = createApi({
     register: builder.mutation<RegisterResponse, RegisterRequest>({
       query: (credentials) =>
         createApiRequest({
-          url: AUTH_API_PATHS.REGISTER.REGISTER,
+          url: AUTH_API_PATHS.REGISTER.INDEX,
           method: METHODS.POST,
           body: credentials,
         }),

@@ -10,7 +10,7 @@ export const AUTH_API_PATHS = {
   OAUTH_LOGIN: joinPaths(AUTH_API_PATH_BASE_SEGMENT, 'login-oauth'),
   LOCAL_LOGIN: joinPaths(AUTH_API_PATH_BASE_SEGMENT, 'login'),
   REGISTER: {
-    REGISTER: REGISTER_PATH,
+    INDEX: REGISTER_PATH,
     CONFIRM_EMAIL: joinPaths(REGISTER_PATH, 'confirm-email'),
     REQUEST_NEW_CODE: joinPaths(REGISTER_PATH, 'request-new-code'),
   },
