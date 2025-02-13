@@ -1,33 +1,18 @@
-import { LoginPanel } from '@/widgets/authPanel';
-import { LoginHeader, LoginFooter } from './ui';
-import { ConfigProvider, Divider } from 'antd';
-import { Content } from 'antd/es/layout/layout';
+import { Content, Footer } from 'antd/es/layout/layout';
+import { AuthHeader } from '@/widgets/authHeader';
+import { LoginPanel } from '@/widgets/loginPanel';
+import { OauthPanel } from '@/widgets/oauthPanel';
 
 export const Login = () => {
   return (
-    <ConfigProvider
-      theme={{
-        components: {
-          Divider: {
-            margin: 0,
-            marginLG: 0,
-            colorSplit: 'rgba(228, 226, 231, 0.05)',
-          },
-          Layout: {
-            headerPadding: 24,
-            headerBg: 'rgba(228, 226, 231, 0.03)',
-            footerPadding: 24,
-          },
-        },
-      }}>
-      <div>
-        <LoginHeader />
-        <Divider />
-        <Content>
-          <LoginPanel />
-        </Content>
-        <LoginFooter />
-      </div>
-    </ConfigProvider>
+    <div>
+      <AuthHeader title="Авторизация" />
+      <Content>
+        <LoginPanel />
+      </Content>
+      <Footer>
+        <OauthPanel context="login" />
+      </Footer>
+    </div>
   );
 };

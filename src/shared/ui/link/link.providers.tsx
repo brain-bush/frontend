@@ -6,9 +6,9 @@ export const LinkConfigProvider = ({ children }: DefaultProps) => {
     <ConfigProvider
       theme={{
         token: {
-          colorLink: '#e4e2e7',
-          colorLinkHover: '#e4e2e7',
-          colorLinkActive: '#e4e2e7',
+          colorLink: '#000',
+          colorLinkHover: '#000',
+          colorLinkActive: '#000',
         },
       }}>
       {children}
