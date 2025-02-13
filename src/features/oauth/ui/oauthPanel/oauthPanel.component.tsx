@@ -1,7 +1,7 @@
 import type { OauthPanelProps } from './oauthPanel.types';
 import { CONTEXT_WORD } from './oauthPanel.constants';
 import { Flex } from 'antd';
-import { OauthLinks } from '@/features/oauthLinks';
+import { OauthLinks } from '../';
 import Text from 'antd/es/typography/Text';
 import styles from './oauthPanel.module.scss';
 

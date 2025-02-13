@@ -36,7 +36,7 @@ export const LoginForm = () => {
         ...formData,
         identifierType: getIdentifierType(formData.identifier),
       };
-      console.log('loginRequest', loginRequest);
+
       dispatch(actions.localLogin(loginRequest));
     },
     [dispatch]
