@@ -1,10 +1,5 @@
-import type { SvgProps } from '../../../shared/types';
-
-export const YandexSvg = ({ ...props }: SvgProps) => {
-  return (
-    <svg
-      {...props}
-      width="40"
+<svg
+    width="40"
       height="40"
       viewBox="0 0 40 40"
       fill="none"
@@ -18,5 +13,3 @@ export const YandexSvg = ({ ...props }: SvgProps) => {
         fill="#ECECEC"
       />
     </svg>
-  );
-};
