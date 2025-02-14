@@ -5,6 +5,7 @@ import {
   RHFInputPassword,
   RHFCheckbox,
   Link as UiLink,
+  RHFError,
 } from '@/shared/ui';
 import { ROUTER_PATHS } from '@/shared/constants';
 import { Flex, ConfigProvider } from 'antd';
@@ -22,11 +23,7 @@ export const LoginFormFields = () => {
       <Flex component="label" vertical gap="small">
         <Text>E-mail / Никнейм</Text>
         <RHFInput<LoginForm> name="identifier" required placeholder="Ввести" />
-        {errors.identifier && (
-          <Text type="danger" className={styles.smText}>
-            {errors.identifier.message}
-          </Text>
-        )}
+        <RHFError error={errors.identifier} />
       </Flex>
       <Flex vertical gap="small">
         <Flex component="label" vertical gap="small">
@@ -36,11 +33,7 @@ export const LoginFormFields = () => {
             required
             placeholder="Ввести"
           />
-          {errors.password && (
-            <Text type="danger" className={styles.smText}>
-              {errors.password.message}
-            </Text>
-          )}
+          <RHFError error={errors.password} />
         </Flex>
         <Flex justify="space-between">
           <ConfigProvider theme={{ token: { fontSize: 14 } }}>
