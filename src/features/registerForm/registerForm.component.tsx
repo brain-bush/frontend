@@ -12,6 +12,7 @@ import { useAppDispatch } from '@/shared/model';
 import { PolicyAgreement } from '@/shared/ui';
 import styles from './registerForm.module.scss';
 import { ROUTER_PATHS } from '@/shared/constants';
+import { joinPaths } from '@/shared/lib';
 
 export const RegisterForm = () => {
   const router = useRouter();
@@ -37,13 +38,19 @@ export const RegisterForm = () => {
   const { handleSubmit } = methods;
 
   const handleRegister = useCallback(
-    (formData: TRegisterForm) => {
+    async (formData: TRegisterForm) => {
       const registerRequest = {
         ...formData,
       };
-      dispatch(actions.register(registerRequest));
-      const path = `${ROUTER_PATHS.REGISTER}/${ROUTER_PATHS.CONFIRM_EMAIL}`;
-      router.push(path);
+      const response = await dispatch(actions.register(registerRequest));
+      if (response.meta.requestStatus === 'fulfilled') {
+        const path = joinPaths(
+          ROUTER_PATHS.REGISTER.INDEX,
+          ROUTER_PATHS.REGISTER.CONFIRM_EMAIL
+        );
+        router.push(path);
+      }
+      // TODO: handle error
     },
     [dispatch]
   );
