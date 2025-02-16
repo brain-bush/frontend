@@ -4,4 +4,3 @@ export type { RouterLayoutProps } from './layoutProps';
 export type { ISODate } from './date';
 export type { Range } from './range';
 export type { ParamsWrapper } from './paramsWrapper';
-export type { SvgProps } from './svgProps';
