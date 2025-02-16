@@ -8,7 +8,14 @@ export {
   useEmailToConfirm,
 } from './hooks';
 export { YA_OAUTH_URL } from './constants';
-export { loginSchema, LOGIN_SETTINGS, PASSWORD_SETTINGS } from './validation';
+export {
+  loginSchema,
+  IDENTIFIER_SETTINGS,
+  NICKNAME_SETTINGS,
+  PASSWORD_SETTINGS,
+  getIdentifierType,
+  getSymbolsWordWithNumber,
+} from './validation';
 export type {
   AuthUser,
   LoginForm,

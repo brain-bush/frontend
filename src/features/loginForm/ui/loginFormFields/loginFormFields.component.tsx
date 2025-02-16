@@ -1,10 +1,14 @@
-import { useFormContext } from 'react-hook-form';
-import { LoginFormFieldsConfigProvider } from './loginFormFields.providers';
-import { RHFInput, RHFInputPassword, Link as UiLink } from '@/shared/ui';
-import { ROUTER_PATHS } from '@/shared/constants';
 import type { LoginForm } from '@/entities/auth';
-import { UserOutlined, KeyOutlined } from '@ant-design/icons';
-import { Flex } from 'antd';
+import { useFormContext } from 'react-hook-form';
+import {
+  RHFInput,
+  RHFInputPassword,
+  RHFCheckbox,
+  Link as UiLink,
+  RHFError,
+} from '@/shared/ui';
+import { ROUTER_PATHS } from '@/shared/constants';
+import { Flex, ConfigProvider } from 'antd';
 import Link from 'next/link';
 import Text from 'antd/es/typography/Text';
 import styles from './loginFormFields.module.scss';
@@ -15,39 +19,36 @@ export const LoginFormFields = () => {
   const { errors } = formState;
 
   return (
-    <LoginFormFieldsConfigProvider>
-      <Flex vertical gap="large" className={styles.container}>
+    <Flex vertical gap="middle">
+      <Flex component="label" vertical gap="small">
+        <Text>E-mail / Никнейм</Text>
+        <RHFInput<LoginForm> name="identifier" required placeholder="Ввести" />
+        <RHFError error={errors.identifier} />
+      </Flex>
+      <Flex vertical gap="small">
         <Flex component="label" vertical gap="small">
-          <Text className={styles.labelText}>Логин</Text>
-          <RHFInput<LoginForm>
-            name="login"
+          <Text>Пароль</Text>
+          <RHFInputPassword<LoginForm>
+            name="password"
             required
             placeholder="Ввести"
-            prefix={<UserOutlined />}
           />
-          {errors.login && <Text type="danger">{errors.login.message}</Text>}
+          <RHFError error={errors.password} />
         </Flex>
-        <Flex vertical gap="small">
-          <Flex component="label" vertical gap="small">
-            <Text className={styles.labelText}>Пароль</Text>
-            <RHFInputPassword<LoginForm>
-              name="password"
-              required
-              placeholder="Ввести"
-              prefix={<KeyOutlined />}
-            />
-            {errors.password && (
-              <Text type="danger">{errors.password.message}</Text>
-            )}
-          </Flex>
+        <Flex justify="space-between">
+          <ConfigProvider theme={{ token: { fontSize: 14 } }}>
+            <RHFCheckbox<LoginForm> name="rememberMe">
+              <Text className={styles.smText}>Запомнить меня</Text>
+            </RHFCheckbox>
+          </ConfigProvider>
           <Link
             href={ROUTER_PATHS.HOME + ROUTER_PATHS.PASSWORD_RESTORE}
             legacyBehavior
             passHref>
-            <UiLink className={styles.refreshLink}>Забыли пароль?</UiLink>
+            <UiLink className={styles.smText}>Забыли пароль?</UiLink>
           </Link>
         </Flex>
       </Flex>
-    </LoginFormFieldsConfigProvider>
+    </Flex>
   );
 };

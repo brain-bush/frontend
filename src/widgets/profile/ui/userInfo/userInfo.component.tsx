@@ -16,6 +16,8 @@ export const UserInfo = ({ className }: UserInfoProps) => {
 
   const { user } = data;
 
+  const isEditProfileBtnHidden = true;
+
   return (
     <UserInfoConfigProvider>
       <Flex vertical gap="large" className={className}>
@@ -23,7 +25,7 @@ export const UserInfo = ({ className }: UserInfoProps) => {
         {isCurrentUser && (
           <>
             <UserSocialsList socials={user.socials} nickname={user.nickname} />
-            <EditProfileBtn />
+            {!isEditProfileBtnHidden && <EditProfileBtn />}
           </>
         )}
       </Flex>
