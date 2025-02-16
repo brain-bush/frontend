@@ -1,4 +1,9 @@
-export { loginSchema } from './login';
 export type { StringSettings } from './types';
-export { LOGIN_SETTINGS, PASSWORD_SETTINGS } from './constants';
-export { getSymbolsWordWithNumber } from './lib';
+export { loginSchema } from './login';
+export {
+  NICKNAME_SETTINGS,
+  PASSWORD_SETTINGS,
+  EMAIL_SETTINGS,
+  IDENTIFIER_SETTINGS,
+} from './constants';
+export { getSymbolsWordWithNumber, getIdentifierType } from './lib';
