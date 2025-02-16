@@ -14,6 +14,6 @@ export type {
 } from './responses';
 export type { AuthState } from './state';
 export type { AuthUser } from './authUser';
-export type { LoginForm } from './form';
+export type { LoginForm, RegisterForm } from './form';
 export type { OauthToken } from './oauthToken';
 export type { LoginIdentifierType } from './loginIdentifierType';
