@@ -9,6 +9,7 @@ export {
 } from './hooks';
 export { YA_OAUTH_URL } from './constants';
 export {
+  registerSchema,
   loginSchema,
   IDENTIFIER_SETTINGS,
   NICKNAME_SETTINGS,
@@ -19,6 +20,7 @@ export {
 export type {
   AuthUser,
   LoginForm,
+  RegisterForm,
   OauthLoginResponse,
   LocalLoginResponse,
   ConfirmEmailResponse,
