@@ -52,7 +52,7 @@ export const RegisterForm = () => {
       }
       // TODO: handle error
     },
-    [dispatch]
+    [dispatch, router]
   );
 
   return (
