@@ -1,4 +1,4 @@
-import type { LoginForm, RegisterForm } from './form';
+import type { ConfirmEmailForm, LoginForm, RegisterForm } from './form';
 import type { LoginIdentifierType } from './loginIdentifierType';
 import type { OauthToken } from './oauthToken';
 
@@ -12,9 +12,8 @@ export type LocalLoginRequest = LoginForm & {
 
 export type RegisterRequest = RegisterForm;
 
-export type ConfirmEmailRequest = {
+export type ConfirmEmailRequest = ConfirmEmailForm & {
   email: string;
-  code: string;
 };
 
 export type RequestNewCodeRequest = {

@@ -9,6 +9,7 @@ export {
 } from './hooks';
 export { YA_OAUTH_URL } from './constants';
 export {
+  confirmEmailSchema,
   registerSchema,
   loginSchema,
   IDENTIFIER_SETTINGS,
@@ -21,6 +22,8 @@ export type {
   AuthUser,
   LoginForm,
   RegisterForm,
+  ConfirmEmailForm,
+  ConfirmEmailRequest,
   OauthLoginResponse,
   LocalLoginResponse,
   ConfirmEmailResponse,

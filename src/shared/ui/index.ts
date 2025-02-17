@@ -1,6 +1,7 @@
 export { PolicyAgreement } from './policyAgreement';
 export { Link } from './link';
 export { RHFInput } from './RHFInput';
+export { RHFInputOTP } from './RHFInputOTP';
 export { RHFInputPassword } from './RHFInputPassword';
 export { RHFInputNumber } from './RHFInputNumber';
 export { RHFError } from './RHFError';

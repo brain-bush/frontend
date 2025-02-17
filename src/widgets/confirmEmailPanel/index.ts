@@ -1,0 +1,1 @@
+export { ConfirmEmailPanel } from './confirmEmailPanel';
