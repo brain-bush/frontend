@@ -1,14 +1,15 @@
 import { useEffect, useState } from 'react';
 import { useAppDispatch } from '@/shared/model';
 import { actions, useEmailToConfirm } from '@/entities/auth';
+import { SECONDS_BEFORE_RESEND_OTP } from './OTPTimer.constants';
 import Link from 'antd/es/typography/Link';
-import styles from './optTimer.module.scss';
+import styles from './OTPTimer.module.scss';
 
-export const OPTTimer = () => {
+export const OTPTimer = () => {
   const dispatch = useAppDispatch();
   const emailToConfirm = useEmailToConfirm();
 
-  const [timer, setTimer] = useState(120);
+  const [timer, setTimer] = useState(SECONDS_BEFORE_RESEND_OTP);
   const [isResendDisabled, setIsResendDisabled] = useState(true);
 
   useEffect(() => {
@@ -23,8 +24,9 @@ export const OPTTimer = () => {
   }, [timer]);
 
   const handleResend = () => {
-    setTimer(120);
+    setTimer(SECONDS_BEFORE_RESEND_OTP);
     setIsResendDisabled(true);
+
     if (emailToConfirm) {
       dispatch(actions.requestNewCode({ email: emailToConfirm }));
     }

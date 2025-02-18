@@ -1,6 +1,6 @@
 'use client';
 
-import type { ConfirmEmailRequest as TConfirmEmailRequest } from '@/entities/auth';
+import type { ConfirmEmailRequest } from '@/entities/auth';
 import { useForm, FormProvider } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import {
@@ -33,7 +33,7 @@ export const ConfirmEmailForm = () => {
   const { handleSubmit } = methods;
 
   const handleConfirm = useCallback(
-    (formData: TConfirmEmailRequest) => {
+    (formData: ConfirmEmailRequest) => {
       if (!emailToConfirm) {
         return;
       }
