@@ -26,7 +26,7 @@ export const LoginFormButtons = () => {
         Войти
       </Button>
       <Link
-        href={ROUTER_PATHS.HOME + ROUTER_PATHS.REGISTER}
+        href={ROUTER_PATHS.HOME + ROUTER_PATHS.REGISTER.INDEX}
         legacyBehavior
         passHref>
         <UiLink className={styles.registerLink}>Регистрация</UiLink>
