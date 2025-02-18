@@ -7,7 +7,7 @@ export {
   useUser,
   useEmailToConfirm,
 } from './hooks';
-export { YA_OAUTH_URL } from './constants';
+export { YA_OAUTH_URL, OTP_LENGTH } from './constants';
 export {
   confirmEmailSchema,
   registerSchema,

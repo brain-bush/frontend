@@ -6,7 +6,6 @@ import type { FieldValues } from 'react-hook-form';
 import type { RHFInputOTPProps } from './RHFInput.types';
 
 export const RHFInputOTP = <T extends FieldValues>({
-  length,
   name,
   ...props
 }: RHFInputOTPProps<T>) => {
@@ -16,9 +15,7 @@ export const RHFInputOTP = <T extends FieldValues>({
     <Controller
       name={name}
       control={control}
-      render={({ field }) => (
-        <Input.OTP length={length} {...field} {...props} />
-      )}
+      render={({ field }) => <Input.OTP {...field} {...props} />}
     />
   );
 };

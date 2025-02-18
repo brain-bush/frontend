@@ -1,0 +1,1 @@
+export const SECONDS_BEFORE_RESEND_OTP = 60;
