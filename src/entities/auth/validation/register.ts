@@ -1,12 +1,12 @@
 import { z } from 'zod';
 import {
   NICKNAME_SETTINGS,
-  PASSWORD_SETTINGS,
   EMAIL_SETTINGS,
   FIRST_NAME_SETTINGS,
   LAST_NAME_SETTINGS,
 } from './constants';
 import { getSymbolsWordWithNumber } from './lib';
+import { passwordSchemaField } from './schemaFields';
 
 export const registerSchema = z
   .object({
@@ -54,17 +54,7 @@ export const registerSchema = z
       .regex(EMAIL_SETTINGS.REGEX, {
         message: `Email должен быть в корректном формате (example@domain.com)`,
       }),
-    password: z
-      .string()
-      .min(PASSWORD_SETTINGS.MIN, {
-        message: `Пароль должен содержать не менее ${getSymbolsWordWithNumber(PASSWORD_SETTINGS.MIN)}`,
-      })
-      .max(PASSWORD_SETTINGS.MAX, {
-        message: `Пароль должен содержать не более ${getSymbolsWordWithNumber(PASSWORD_SETTINGS.MAX)}`,
-      })
-      .regex(PASSWORD_SETTINGS.REGEX, {
-        message: `Пароль может содержать только буквы латинского алфавита (A-Z, a-z), цифры (0-9), а также специальные символы`,
-      }),
+    password: passwordSchemaField,
     confirmPassword: z.string(),
   })
   .refine((data) => data.password === data.confirmPassword, {
