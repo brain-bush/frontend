@@ -1,7 +1,8 @@
 FROM node:20-slim AS base
+ENV COREPACK_ENABLE_NETWORK_SIGN_CHECKS=0
 ENV PNPM_HOME="/pnpm"
 ENV PATH="$PNPM_HOME:$PATH"
-RUN corepack enable
+RUN corepack enable && corepack prepare pnpm@9.15.4 --activate
 COPY . /app
 WORKDIR /app
 
