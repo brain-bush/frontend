@@ -2,7 +2,6 @@
 
 .container {
   background-color: transparent;
-  max-width: 1280px;
   padding-inline: 24px;
 
   margin-inline: auto;
@@ -16,6 +15,14 @@
 
   &.right {
     flex-direction: row-reverse;
+  }
+
+  &.xl {
+    max-width: 1280px;
+  }
+
+  &.xxl {
+    max-width: 1536px;
   }
 }
 
