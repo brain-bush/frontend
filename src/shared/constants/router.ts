@@ -1,3 +1,5 @@
+import { joinPaths } from '../lib';
+
 export const ROUTER_PATHS = {
   HOME: '/',
   LOGIN: 'login',
@@ -11,4 +13,8 @@ export const ROUTER_PATHS = {
   YA_OAUTH_HELP: 'ya-oauth-help',
   PROFILE: 'profile',
   SETTINGS: 'settings',
+  CONTESTS: 'contests',
+  CONTEST: (id: string | number) => joinPaths('contests', String(id)),
+  CONTEST_PROBLEM: (contestId: string | number, problemId: string | number) =>
+    joinPaths('contests', String(contestId), 'problem', String(problemId)),
 } as const;
