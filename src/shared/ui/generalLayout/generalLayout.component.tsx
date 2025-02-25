@@ -8,14 +8,21 @@ import styles from './generalLayout.module.scss';
 export const GeneralLayout = ({
   sider,
   siderType = 'left',
+  width = 'xl',
   children,
+  className,
 }: GeneralLayoutProps) => {
   const hasSider = Boolean(sider);
 
   return (
     <Layout
       hasSider={hasSider}
-      className={cn(styles.container, styles[siderType])}>
+      className={cn(
+        styles.container,
+        styles[siderType],
+        styles[width],
+        className
+      )}>
       {hasSider && (
         <Sider
           theme={'light'}

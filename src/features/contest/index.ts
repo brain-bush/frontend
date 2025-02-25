@@ -1,0 +1,1 @@
+export { BackToContestLink } from './ui';

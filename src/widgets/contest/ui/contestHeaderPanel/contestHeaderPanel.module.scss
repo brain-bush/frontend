@@ -1,0 +1,9 @@
+@use '../../../../shared/styles/mixins' as mixins;
+
+.container.container {
+  @include mixins.card(8px);
+}
+
+.toBackBtnIconText {
+  color: #000;
+}
