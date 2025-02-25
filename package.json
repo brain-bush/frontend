@@ -17,7 +17,7 @@
     "sb": "storybook dev -p 6006",
     "build-sb": "storybook build",
     "tunnel": "ssh -p 443 -R0:127.0.0.1:3000 -L4300:127.0.0.1:4300 qr@a.pinggy.io",
-    "prepare": "husky"
+    "prepare": "next-ws patch && husky"
   },
   "config": {
     "commitizen": {
@@ -38,6 +38,7 @@
     "clsx": "^2.1.1",
     "date-fns": "^4.1.0",
     "next": "15.1.5",
+    "next-ws": "^2.0.1",
     "normalize-scss": "^8.0.0",
     "react": "^19.0.0",
     "react-activity-calendar": "^2.7.8",
@@ -45,7 +46,6 @@
     "react-hook-form": "^7.54.2",
     "react-redux": "^9.2.0",
     "snakify-ts": "^2.3.0",
-    "ws": "^8.18.1",
     "zod": "^3.24.1"
   },
   "devDependencies": {
@@ -72,7 +72,6 @@
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
-    "@types/ws": "^8.5.14",
     "@typescript-eslint/eslint-plugin": "^8.21.0",
     "commitizen": "^4.3.1",
     "cross-env": "^7.0.3",
