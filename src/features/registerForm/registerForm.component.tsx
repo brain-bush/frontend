@@ -10,9 +10,8 @@ import { RegisterFormButtons, RegisterFormFields } from './ui';
 import { useCallback } from 'react';
 import { useAppDispatch } from '@/shared/model';
 import { PolicyAgreement } from '@/shared/ui';
-import styles from './registerForm.module.scss';
 import { ROUTER_PATHS } from '@/shared/constants';
-import { joinPaths } from '@/shared/lib';
+import styles from './registerForm.module.scss';
 
 export const RegisterForm = () => {
   const router = useRouter();
@@ -44,11 +43,7 @@ export const RegisterForm = () => {
       };
       const response = await dispatch(actions.register(registerRequest));
       if (response.meta.requestStatus === 'fulfilled') {
-        const path = joinPaths(
-          ROUTER_PATHS.REGISTER.INDEX,
-          ROUTER_PATHS.REGISTER.CONFIRM_EMAIL
-        );
-        router.push(path);
+        router.push(ROUTER_PATHS.REGISTER.CONFIRM_EMAIL);
       }
       // TODO: handle error
     },

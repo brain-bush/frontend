@@ -1,20 +1,24 @@
 import { joinPaths } from '../lib';
 
+const REGISTER_ROUTER_SEGMENT = 'register';
+const CONTEST_ROUTER_SEGMENT = 'contest';
+
 export const ROUTER_PATHS = {
   HOME: '/',
   LOGIN: 'login',
   REGISTER: {
-    INDEX: 'register',
-    CONFIRM_EMAIL: 'confirm-email',
+    INDEX: REGISTER_ROUTER_SEGMENT,
+    CONFIRM_EMAIL: joinPaths(REGISTER_ROUTER_SEGMENT, 'confirm-email'),
   },
-  CONFIRM_EMAIL: 'confirm-email',
   PASSWORD_RESTORE: 'password-restore',
   PRIVACY: 'privacy',
   YA_OAUTH_HELP: 'ya-oauth-help',
-  PROFILE: 'profile',
   SETTINGS: 'settings',
+  PROFILE: (nickname: string) => joinPaths('profile', nickname),
   CONTESTS: 'contests',
-  CONTEST: (id: string | number) => joinPaths('contests', String(id)),
-  CONTEST_PROBLEM: (contestId: string | number, problemId: string | number) =>
-    joinPaths('contests', String(contestId), 'problem', String(problemId)),
+  CONTEST: {
+    INDEX: (id: string) => joinPaths(CONTEST_ROUTER_SEGMENT, id),
+    PROBLEM: (contestId: string, problemLevel: string) =>
+      joinPaths(CONTEST_ROUTER_SEGMENT, contestId, 'problem', problemLevel),
+  },
 } as const;
