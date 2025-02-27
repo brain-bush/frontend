@@ -33,6 +33,7 @@
     "@ant-design/plots": "^2.3.3",
     "@hookform/resolvers": "^3.10.0",
     "@reduxjs/toolkit": "^2.5.0",
+    "@types/ws": "^8.5.14",
     "antd": "^5.23.2",
     "camelize-ts": "^3.0.0",
     "clsx": "^2.1.1",
