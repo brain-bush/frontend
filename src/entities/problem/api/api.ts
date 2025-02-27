@@ -33,41 +33,41 @@ export const problemApi = createApi({
         try {
           await cacheDataLoaded;
 
-          await new Promise<void>((resolve, reject) => {
-            ws.addEventListener('open', () => resolve());
-            ws.addEventListener('error', (err) => reject(err));
+          await new Promise<WebSocket>((resolve, reject) => {
+            ws.addEventListener('open', () => resolve(ws));
+            ws.addEventListener('error', (error) => {
+              reject(error);
+              ws.close();
+            });
+            ws.addEventListener('message', (event) => {
+              try {
+                const data: CheckProblemSolutionResponse = JSON.parse(
+                  event.data
+                );
+                updateCachedData((draft) => {
+                  draft.result = data.result;
+                });
+              } catch (err) {
+                console.error('WebSocket message parsing error:', err);
+              } finally {
+                ws.close();
+              }
+            });
           });
 
           ws.send(JSON.stringify(solutionRequest));
-
-          const messageHandler = (event: MessageEvent) => {
-            const data: CheckProblemSolutionResponse = JSON.parse(event.data);
-            updateCachedData((draft) => {
-              draft.result = data.result;
-            });
-
-            ws.removeEventListener('message', messageHandler);
-            ws.close();
-          };
-
-          ws.addEventListener('message', messageHandler);
-
           await cacheEntryRemoved;
-          if (ws.readyState !== WebSocket.CLOSED) {
-            ws.removeEventListener('message', messageHandler);
-            ws.close();
-          }
         } catch (error) {
-          console.error(error);
+          console.error('WebSocket error:', error);
+        } finally {
           ws.close();
         }
       },
     }),
   }),
 });
-const { checkProblemSolution } = problemApi.endpoints;
 
-const selectCheckProblemSolution = checkProblemSolution.select;
-const checkProblemSolutionMutation = checkProblemSolution.initiate;
-
-export { checkProblemSolutionMutation, selectCheckProblemSolution };
+export const {
+  select: selectCheckProblemSolution,
+  initiate: checkProblemSolutionMutation,
+} = problemApi.endpoints.checkProblemSolution;
