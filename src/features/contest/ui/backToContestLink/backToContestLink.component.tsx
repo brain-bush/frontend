@@ -9,7 +9,7 @@ import styles from './backToContestLink.module.scss';
 export const BackToContestLink = ({ contestId }: BackToContestLinkProps) => {
   return (
     <BackToContestLinkConfigProvider>
-      <Link href={ROUTER_PATHS.CONTEST(contestId)}>
+      <Link href={ROUTER_PATHS.CONTEST.INDEX(contestId)}>
         <IconText
           icon={<ArrowLeftOutlined />}
           text="К соревнованию"
