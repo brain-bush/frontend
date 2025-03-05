@@ -54,7 +54,7 @@ const eslintConfig = [
       },
       {
         files: ['**/*.{ts,tsx}'],
-        excludedFiles: ['dist/**', 'app/**'],
+        excludedFiles: ['dist/**', 'app/**', '**/mock/**'],
         rules: {
           '@conarti/feature-sliced/layers-slices': 'error',
           '@conarti/feature-sliced/absolute-relative': 'error',
