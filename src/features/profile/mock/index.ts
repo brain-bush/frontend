@@ -1,0 +1,1 @@
+export { mockGetUserProfileResponse } from './mockGetUserProfileResponse';

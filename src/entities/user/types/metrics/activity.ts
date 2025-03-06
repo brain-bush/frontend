@@ -2,7 +2,7 @@ import type { ISODate, Range } from '@/shared/types';
 
 export type ActivityLevel = Range<0, 5>; // Уровень активности
 
-type ActivityEntry = {
+export type ActivityEntry = {
   date: ISODate; // Дата активности
   count: number; // Количество активностей в этот день
   level: ActivityLevel;

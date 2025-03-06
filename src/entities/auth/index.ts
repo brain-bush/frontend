@@ -1,5 +1,7 @@
 export { authApi } from './api';
+
 export { AUTH_REDUCER_PATH, actions, authReducer, selectors } from './model';
+
 export {
   useOauthLogin,
   useYaOauthToken,
@@ -7,7 +9,9 @@ export {
   useUser,
   useEmailToConfirm,
 } from './hooks';
+
 export { YA_OAUTH_URL, OTP_LENGTH } from './constants';
+
 export {
   confirmEmailSchema,
   registerSchema,
@@ -32,3 +36,5 @@ export type {
   OauthToken,
   LoginIdentifierType,
 } from './types';
+
+export { getMockAuthUser } from './mock';

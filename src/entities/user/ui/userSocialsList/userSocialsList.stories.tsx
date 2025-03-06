@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import { UserSocialsList } from './userSocialsList.component';
 import { faker } from '@faker-js/faker';
+import { getMockUserSocials } from '../../mock';
 
 const meta = {
   component: UserSocialsList,
@@ -11,10 +12,7 @@ const meta = {
   },
   args: {
     nickname: faker.internet.displayName(),
-    socials: {
-      github: faker.internet.url(),
-      email: faker.internet.email(),
-    },
+    socials: getMockUserSocials(),
   },
 } satisfies Meta<typeof UserSocialsList>;
 

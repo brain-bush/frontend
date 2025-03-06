@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import { RatingHistoryChart } from './ratingHistoryChart.component';
-import { faker } from '@faker-js/faker';
+import { getMockUserRatingHistoryUserMetric } from '../../mock';
 
 const meta = {
   component: RatingHistoryChart,
@@ -10,36 +10,7 @@ const meta = {
     layout: 'centered',
   },
   args: {
-    data: [
-      {
-        date: faker.date.past().toISOString(),
-        value: faker.number.int({ max: 1000 }),
-      },
-      {
-        date: faker.date.past().toISOString(),
-        value: faker.number.int({ max: 1000 }),
-      },
-      {
-        date: faker.date.past().toISOString(),
-        value: faker.number.int({ max: 1000 }),
-      },
-      {
-        date: faker.date.past().toISOString(),
-        value: faker.number.int({ max: 1000 }),
-      },
-      {
-        date: faker.date.past().toISOString(),
-        value: faker.number.int({ max: 1000 }),
-      },
-      {
-        date: faker.date.past().toISOString(),
-        value: faker.number.int({ max: 1000 }),
-      },
-      {
-        date: faker.date.past().toISOString(),
-        value: faker.number.int({ max: 1000 }),
-      },
-    ],
+    data: getMockUserRatingHistoryUserMetric(),
   },
 } satisfies Meta<typeof RatingHistoryChart>;
 
