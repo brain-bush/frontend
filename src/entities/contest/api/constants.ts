@@ -1,27 +1,25 @@
 import { joinPaths } from '@/shared/lib';
 
-export const CONTESTS_REDUCER_API_PATH = 'contestApi';
+export const CONTEST_REDUCER_API_PATH = 'contestApi';
 
-export const CONTESTS_API_PATH_BASE_SEGMENT = 'contests';
+export const CONTEST_API_PATH_BASE_SEGMENT = 'contests' as const;
 
-export const CONTESTS_API_PATHS = {
-  CONTESTS: {
-    AVAILABLE: joinPaths(CONTESTS_API_PATH_BASE_SEGMENT, 'available'),
-    COMPLETED: joinPaths(CONTESTS_API_PATH_BASE_SEGMENT, 'completed'),
-  },
+export const CONTEST_API_PATHS = {
+  CONTESTS_LIST: CONTEST_API_PATH_BASE_SEGMENT,
   CONTEST: {
     INDEX: (contestId: string) =>
-      joinPaths(CONTESTS_API_PATH_BASE_SEGMENT, contestId),
-    PROBLEM: {
-      INDEX: (contestId: string, problemLevel: string) =>
-        joinPaths(CONTESTS_API_PATH_BASE_SEGMENT, contestId, problemLevel),
-    },
-    CHECK_SOLUTION: (contestId: string, problemLevel: string) =>
-      joinPaths(
-        CONTESTS_API_PATH_BASE_SEGMENT,
-        contestId,
-        problemLevel,
-        'check-solution'
-      ),
+      joinPaths(CONTEST_API_PATH_BASE_SEGMENT, contestId),
+    REGISTER_USER: (contestId: string) =>
+      joinPaths(CONTEST_API_PATH_BASE_SEGMENT, contestId, 'register-user'),
   },
+} as const;
+
+export const KEEP_UNUSED_DATA_FOR = {
+  GLOBAL: 10 * 60, // 10 minutes
+  CONTEST: 60 * 60, // 60 minutes
+};
+
+export const CONTEST_TAGS = {
+  CONTEST: 'contest',
+  CONTESTS_LIST: 'constestsList',
 } as const;
