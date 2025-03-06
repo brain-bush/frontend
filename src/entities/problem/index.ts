@@ -6,11 +6,30 @@ export type {
   ProblemSolutionCheckResult,
   ProblemForList,
   Problem,
+  ProblemIdParams,
+  GetProblemsListRequest,
+  GetProblemRequest,
+  GetProblemSolutionsRequest,
+  GetProblemsListResponse,
+  GetProblemResponse,
+  GetProblemSolutionsResponse,
+  ProblemParams,
+  ProblemParamsWrapper,
 } from './types';
 
 export {
-  problemApi,
   PROBLEM_REDUCER_API_PATH,
-  checkProblemSolutionMutation,
+  problemApi,
   selectCheckProblemSolution,
+  checkProblemSolutionMutation,
+  useGetProblemQuery,
+  useGetProblemSolutionsQuery,
+  useGetProblemsListQuery,
 } from './api';
+
+export {
+  mockCheckProblemSolutionResponse,
+  mockGetProblemsListResponse,
+  mockGetProblemResponse,
+  mockGetProblemSolutionsResponse,
+} from './mock';
