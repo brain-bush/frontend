@@ -1,4 +1,5 @@
 import { authApi, authReducer, AUTH_REDUCER_PATH } from '@/entities/auth';
+import { contestApi } from '@/entities/contest';
 import { problemApi } from '@/entities/problem';
 import { userApi } from '@/entities/user';
 import { combineReducers, configureStore } from '@reduxjs/toolkit';
@@ -8,6 +9,7 @@ const mainReducer = combineReducers({
   [authApi.reducerPath]: authApi.reducer,
   [userApi.reducerPath]: userApi.reducer,
   [problemApi.reducerPath]: problemApi.reducer,
+  [contestApi.reducerPath]: contestApi.reducer,
 });
 
 export const makeStore = () =>
@@ -17,6 +19,7 @@ export const makeStore = () =>
       getDefaultMiddleware().concat(
         authApi.middleware,
         userApi.middleware,
-        problemApi.middleware
+        problemApi.middleware,
+        contestApi.middleware
       ),
   });
