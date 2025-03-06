@@ -1,3 +1,4 @@
+import type { UppercaseLetter } from '../types';
 import { joinPaths } from '../lib';
 
 const REGISTER_ROUTER_SEGMENT = 'register';
@@ -18,7 +19,7 @@ export const ROUTER_PATHS = {
   CONTESTS: 'contests',
   CONTEST: {
     INDEX: (id: string) => joinPaths(CONTEST_ROUTER_SEGMENT, id),
-    PROBLEM: (contestId: string, problemLevel: string) =>
+    PROBLEM: (contestId: string, problemLevel: UppercaseLetter) =>
       joinPaths(CONTEST_ROUTER_SEGMENT, contestId, 'problem', problemLevel),
   },
 } as const;
