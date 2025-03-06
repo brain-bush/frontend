@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import { ActivityStats } from './activityStats.component';
-import { faker } from '@faker-js/faker';
+import { getMockUserActivityStats } from '../../mock';
 
 const meta = {
   component: ActivityStats,
@@ -10,11 +10,7 @@ const meta = {
     layout: 'centered',
   },
   args: {
-    stats: {
-      totalSent: faker.number.int({ max: 1000 }),
-      maxSeries: faker.number.int({ max: 1000 }),
-      totalActiveDays: faker.number.int({ max: 1000 }),
-    },
+    stats: getMockUserActivityStats(),
   },
 } satisfies Meta<typeof ActivityStats>;
 
