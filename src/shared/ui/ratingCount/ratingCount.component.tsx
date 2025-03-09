@@ -1,6 +1,6 @@
 import type { RatingCountProps } from './ratingCount.types';
 import { CrownOutlined } from '@ant-design/icons';
-import { IconText } from '../';
+import { IconText } from '../iconText/iconText.component';
 import { separateNumber, cn } from '../../lib';
 import styles from './ratingCount.module.scss';
 
