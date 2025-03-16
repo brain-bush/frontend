@@ -3,25 +3,20 @@ import { Button, Dropdown, Space } from 'antd';
 import { items } from './items';
 import type { LangDropdownProps } from './languageDropdown.types';
 
-export const LanguageDropdown = ({
-  language,
-  clickHandler,
-}: LangDropdownProps) => {
+export const LanguageDropdown = ({ language, onClick }: LangDropdownProps) => {
   const menuProps = {
     items,
-    onClick: clickHandler,
+    onClick: onClick,
   };
 
   return (
-    <>
-      <Dropdown menu={menuProps} trigger={['click']}>
-        <Button>
-          <Space>
-            <DownOutlined />
-            {language}
-          </Space>
-        </Button>
-      </Dropdown>
-    </>
+    <Dropdown menu={menuProps} trigger={['click']}>
+      <Button>
+        <Space>
+          <DownOutlined />
+          {language}
+        </Space>
+      </Button>
+    </Dropdown>
   );
 };
