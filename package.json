@@ -39,6 +39,7 @@
     "camelize-ts": "^3.0.0",
     "clsx": "^2.1.1",
     "date-fns": "^4.1.0",
+    "monaco-editor": "^0.52.2",
     "next": "15.1.5",
     "next-ws": "^2.0.1",
     "normalize-scss": "^8.0.0",
