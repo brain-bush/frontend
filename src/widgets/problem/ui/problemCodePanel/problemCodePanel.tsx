@@ -1,24 +1,23 @@
+'use client';
+
 import { Button, Flex } from 'antd';
-import { LanguageDropdown } from '../ui/languageDropdown';
+import { LanguageDropdown } from '../languageDropdown';
 import { PaperClipOutlined, QuestionCircleOutlined } from '@ant-design/icons';
 import { CodeEditor } from '@/shared/ui/codeEditor';
-import type { ProblemCodePanelProps } from './problemCodePanel.types';
+import styles from './problemCodePanel.module.scss';
+import { useState } from 'react';
+import type { MenuProps } from 'antd/lib';
 
-export const ProblemCodePanel = ({
-  handleDropdownClick,
-  language,
-}: ProblemCodePanelProps) => {
+export const ProblemCodePanel = () => {
+  const [language, setLanguage] = useState('JavaScript');
+
+  const handleDropdownClick: MenuProps['onClick'] = (event) => {
+    setLanguage(event.key);
+    console.log('click', event);
+  };
+
   return (
-    <div
-      style={{
-        display: 'flex',
-        flexDirection: 'column',
-        height: '100%',
-        background: '#fff',
-        borderRadius: '8px',
-        padding: '1em',
-        gap: '1em',
-      }}>
+    <div className={styles.container}>
       <Flex justify="space-between">
         <LanguageDropdown
           language={language}
