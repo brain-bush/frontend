@@ -1,14 +1,10 @@
 import { Tabs } from 'antd';
-import { tabsItems } from '../TabSelect/items';
+import { tabsItems } from '../tabSelect/items';
+import styles from './problemTabsPanel.module.scss';
 
 export const ProblemTabsPanel = () => {
   return (
-    <div
-      style={{
-        height: '100%',
-        background: '#fff',
-        borderRadius: '8px',
-      }}>
+    <div className={styles.container}>
       <Tabs
         defaultActiveKey={tabsItems![0].key ?? '1'}
         type="card"

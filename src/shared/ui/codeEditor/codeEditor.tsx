@@ -1,4 +1,4 @@
-import { Editor } from '@monaco-editor/react';
+import { Editor, loader } from '@monaco-editor/react';
 import React from 'react';
 import type { CodeEditorProps } from './codeEditor.types';
 import styles from './codeEditor.module.scss';
@@ -9,17 +9,16 @@ export const CodeEditor = ({
   width = '100%',
   height = '90%',
 }: CodeEditorProps) => {
-  const beforeMount = (monaco: typeof Monaco) => {
+  loader.init().then((monaco: typeof Monaco) => {
     monaco.editor.defineTheme('light-custom', {
       base: 'vs',
       inherit: true,
       rules: [],
       colors: {
-        'editorLineNumber.background': '#f0f0f0', // цвет фона номеров строк
-        'editorLineNumber.foreground': '#000000', // цвет текста номеров строк
+        'editorGutter.background': '#ededed',
       },
     });
-  };
+  });
 
   return (
     <>
@@ -34,7 +33,6 @@ export const CodeEditor = ({
         }}
         height={height}
         width={width}
-        beforeMount={beforeMount}
       />
     </>
   );
