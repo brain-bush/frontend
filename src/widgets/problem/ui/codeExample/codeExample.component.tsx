@@ -1,8 +1,8 @@
 import React from 'react';
-import type { CodeExampleProps } from './codeExample.types';
+import type { DefaultProps } from './codeExample.types';
 import styles from './codeExample.module.scss';
 
-export const CodeExample = ({ title, children }: CodeExampleProps) => {
+export const CodeExample = ({ title, children }: DefaultProps) => {
   return (
     <div style={{ width: '100%' }}>
       <div className={styles.title}>{title}</div>
