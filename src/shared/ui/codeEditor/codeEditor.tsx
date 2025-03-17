@@ -1,5 +1,4 @@
 import { Editor, loader } from '@monaco-editor/react';
-import React from 'react';
 import type { CodeEditorProps } from './codeEditor.types';
 import styles from './codeEditor.module.scss';
 import type Monaco from 'monaco-editor';

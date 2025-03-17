@@ -1,0 +1,1 @@
+export { tabsItems } from './items';

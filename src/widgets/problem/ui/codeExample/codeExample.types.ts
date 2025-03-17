@@ -1,4 +1,4 @@
-export type CodeExampleProps = {
+export type DefaultProps = {
   title: string;
   children: React.ReactNode;
 };
