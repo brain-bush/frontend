@@ -1,5 +1,5 @@
 import { Tabs } from 'antd';
-import { tabsItems } from '../tabSelect/items';
+import { tabsItems } from '../tabSelect1/items';
 import styles from './problemTabsPanel.module.scss';
 
 export const ProblemTabsPanel = () => {
