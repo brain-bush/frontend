@@ -1,8 +1,7 @@
 import type { ProblemProps } from './problem.types';
 import { Splitter } from 'antd';
 import Panel from 'antd/lib/splitter/Panel';
-import { ProblemTabsPanel } from './ui/problemTabsPanel';
-import { ProblemCodePanel } from './ui/problemCodePanel';
+import { ProblemTabsPanel, ProblemCodePanel } from './index';
 
 export const Problem = ({ className }: ProblemProps) => {
   return (
