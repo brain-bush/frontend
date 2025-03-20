@@ -1,6 +1,6 @@
 import type { MenuProps } from 'antd';
 
-export type LangDropdownProps = {
+export type LanguageDropdownProps = {
   language: string;
   onClick: MenuProps['onClick'];
 };

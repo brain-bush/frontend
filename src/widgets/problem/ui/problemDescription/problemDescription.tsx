@@ -1,7 +1,6 @@
 import { Alert, Divider, Tag } from 'antd';
 import Paragraph from 'antd/es/typography/Paragraph';
 import Title from 'antd/es/typography/Title';
-import React from 'react';
 import { CodeExample } from '../codeExample';
 import styles from './problemDescription.module.scss';
 
