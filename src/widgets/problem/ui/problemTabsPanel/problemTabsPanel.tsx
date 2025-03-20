@@ -6,9 +6,9 @@ export const ProblemTabsPanel = () => {
   return (
     <div className={styles.container}>
       <Tabs
+        className={styles.tabs}
         defaultActiveKey={tabsItems![0].key ?? '1'}
         type="card"
-        style={{ marginBottom: 32 }}
         items={tabsItems}
       />
     </div>

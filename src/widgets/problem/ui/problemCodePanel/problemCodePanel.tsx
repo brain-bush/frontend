@@ -1,12 +1,13 @@
 'use client';
 
+import { useState } from 'react';
 import { Button, Flex } from 'antd';
-import { LanguageDropdown } from '../languageDropdown';
 import { PaperClipOutlined, QuestionCircleOutlined } from '@ant-design/icons';
+import type { MenuProps } from 'antd/lib';
+import { LanguageDropdown } from '../languageDropdown';
 import { CodeEditor } from '@/shared/ui/codeEditor';
 import styles from './problemCodePanel.module.scss';
-import { useState } from 'react';
-import type { MenuProps } from 'antd/lib';
+import { ProblemCodePanelConfigProvider } from '.';
 
 export const ProblemCodePanel = () => {
   const [language, setLanguage] = useState('JavaScript');
@@ -27,20 +28,19 @@ export const ProblemCodePanel = () => {
         </Button>
       </Flex>
 
-      <div style={{ height: '100%' }}>
+      <div className={styles.codeContainer}>
         <CodeEditor
           width="100%"
           height="80%"
           language={language.toLowerCase()}></CodeEditor>
       </div>
-      <Flex justify="flex-end" gap={'5px'} style={{ height: '7%' }}>
+      <Flex justify="flex-end" gap={'5px'} className={styles.bottomContainer}>
         <Button icon={<PaperClipOutlined />}></Button>
-        <Button
-          color="default"
-          variant="solid"
-          style={{ backgroundColor: '#555555' }}>
-          Отправить
-        </Button>
+        <ProblemCodePanelConfigProvider>
+          <Button color="primary" variant="solid">
+            Отправить
+          </Button>
+        </ProblemCodePanelConfigProvider>
       </Flex>
     </div>
   );
