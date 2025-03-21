@@ -1,0 +1,28 @@
+.container {
+  padding-left: 15px;
+  padding-right: 15px;
+}
+
+.alert {
+  max-height: 40px;
+}
+
+.titleContainer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.tagContainer {
+  margin-bottom: 5px;
+}
+
+.divider {
+  margin: 5px;
+}
+
+.codeExampleContainer {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
