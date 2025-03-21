@@ -1,1 +1,1 @@
-export { ProblemTabsPanel } from './problemTabsPanel';
+export { ProblemTabsPanel } from './problemTabsPanel.component';

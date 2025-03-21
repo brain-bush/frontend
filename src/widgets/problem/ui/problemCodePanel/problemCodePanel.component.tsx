@@ -1,13 +1,13 @@
 'use client';
 
+import type { MenuProps } from 'antd/lib';
 import { useState } from 'react';
 import { Button, Flex } from 'antd';
 import { PaperClipOutlined, QuestionCircleOutlined } from '@ant-design/icons';
-import type { MenuProps } from 'antd/lib';
 import { LanguageDropdown } from '../languageDropdown';
-import { CodeEditor } from '@/shared/ui/codeEditor';
+import { CodeEditor } from '@/shared/ui';
+import { SendCodeBtnConfigProvider } from './problemCodePanel.providers';
 import styles from './problemCodePanel.module.scss';
-import { ProblemCodePanelConfigProvider } from '.';
 
 export const ProblemCodePanel = () => {
   const [language, setLanguage] = useState('JavaScript');
@@ -18,30 +18,26 @@ export const ProblemCodePanel = () => {
   };
 
   return (
-    <div className={styles.container}>
+    <Flex gap="small" vertical className={styles.container}>
       <Flex justify="space-between">
         <LanguageDropdown
           language={language}
           onClick={handleDropdownClick}></LanguageDropdown>
-        <Button type="dashed" icon={<QuestionCircleOutlined />}>
-          Задать вопрос
-        </Button>
+        <Button icon={<QuestionCircleOutlined />}>Задать вопрос</Button>
       </Flex>
-
       <div className={styles.codeContainer}>
         <CodeEditor
           width="100%"
-          height="80%"
-          language={language.toLowerCase()}></CodeEditor>
+          height="93%"
+          language={language.toLowerCase()}
+        />
       </div>
-      <Flex justify="flex-end" gap={'5px'} className={styles.bottomContainer}>
-        <Button icon={<PaperClipOutlined />}></Button>
-        <ProblemCodePanelConfigProvider>
-          <Button color="primary" variant="solid">
-            Отправить
-          </Button>
-        </ProblemCodePanelConfigProvider>
+      <Flex justify="flex-end" gap={'small'} className={styles.bottomContainer}>
+        <Button icon={<PaperClipOutlined />} size="large" />
+        <SendCodeBtnConfigProvider>
+          <Button size="large">Отправить</Button>
+        </SendCodeBtnConfigProvider>
       </Flex>
-    </div>
+    </Flex>
   );
 };
