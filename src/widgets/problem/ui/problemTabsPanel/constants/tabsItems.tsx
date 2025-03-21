@@ -1,5 +1,5 @@
-import { ProblemDescription } from '../problemDescription';
 import type { TabsProps } from 'antd';
+import { ProblemDescription } from '../../problemDescription';
 
 export const tabsItems: TabsProps['items'] = [
   {
@@ -12,4 +12,4 @@ export const tabsItems: TabsProps['items'] = [
     label: 'Отправленные решения',
     children: 'Вставить компонент отправленные решения сюда',
   },
-];
+] as const;

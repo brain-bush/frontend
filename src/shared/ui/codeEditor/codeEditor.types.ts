@@ -1,5 +1,3 @@
-export type CodeEditorProps = {
-  language: string;
-  width: string;
-  height: string;
-};
+import type { EditorProps } from '@monaco-editor/react';
+
+export type CodeEditorProps = EditorProps;

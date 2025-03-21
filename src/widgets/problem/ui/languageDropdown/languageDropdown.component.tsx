@@ -1,7 +1,7 @@
+import type { LanguageDropdownProps } from './languageDropdown.types';
 import { DownOutlined } from '@ant-design/icons';
 import { Button, Dropdown, Space } from 'antd';
 import { items } from './items';
-import type { LanguageDropdownProps } from './languageDropdown.types';
 
 export const LanguageDropdown = ({
   language,
@@ -9,7 +9,7 @@ export const LanguageDropdown = ({
 }: LanguageDropdownProps) => {
   const menuProps = {
     items,
-    onClick: onClick,
+    onClick,
   };
 
   return (

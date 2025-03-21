@@ -1,9 +1,14 @@
-import type { DefaultProps } from './codeExample.types';
+import type { CodeExampleProps } from './codeExample.types';
+import { cn } from '@/shared/lib';
 import styles from './codeExample.module.scss';
 
-export const CodeExample = ({ title, children }: DefaultProps) => {
+export const CodeExample = ({
+  title,
+  children,
+  className,
+}: CodeExampleProps) => {
   return (
-    <div className={styles.container}>
+    <div className={cn(styles.container, className)}>
       <div className={styles.title}>{title}</div>
       <div className={styles.content}>{children}</div>
     </div>

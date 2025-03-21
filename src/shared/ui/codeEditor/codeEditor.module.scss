@@ -1,6 +1,11 @@
+@use '../../../shared/styles/variables' as vars;
+@use 'sass:map';
+
 .solutionName {
+  font-family: map.get(vars.$font-families, third-family);
+  line-height: 1.3;
   background-color: #d9d9d9;
-  padding: 3px;
-  border-top-left-radius: 5px;
-  border-top-right-radius: 5px;
+  padding: 8px 12px;
+  border-top-left-radius: 8px;
+  border-top-right-radius: 8px;
 }
