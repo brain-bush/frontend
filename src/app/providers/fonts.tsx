@@ -1,10 +1,17 @@
 import type { DefaultProps } from '@/shared/types';
-import { Inter } from 'next/font/google';
+import { Inter, Courier_Prime } from 'next/font/google';
+import { cn } from '@/shared/lib';
 
 const inter = Inter({
   subsets: ['latin'],
 });
 
+const courierPrime = Courier_Prime({ weight: '400' });
+
 export const FontsProvider = ({ children }: DefaultProps) => {
-  return <div className={inter.className}>{children}</div>;
+  return (
+    <div className={cn(inter.className, courierPrime.className)}>
+      {children}
+    </div>
+  );
 };
