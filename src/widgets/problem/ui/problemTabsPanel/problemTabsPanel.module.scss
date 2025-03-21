@@ -1,0 +1,10 @@
+@use '../../../../shared/styles/mixins' as mixins;
+
+.container {
+  height: 100%;
+  @include mixins.card;
+}
+
+.tabs {
+  margin-bottom: 32;
+}
