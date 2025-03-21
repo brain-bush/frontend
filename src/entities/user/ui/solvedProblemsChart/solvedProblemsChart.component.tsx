@@ -1,3 +1,5 @@
+'use client';
+
 import type { SolvedProblemsChartProps } from './solvedProblemsChart.types';
 import type { PieConfig } from '@ant-design/plots';
 import { Pie } from '@ant-design/plots';
