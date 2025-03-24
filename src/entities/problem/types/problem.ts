@@ -1,18 +1,19 @@
 import type {
+  LanguageId,
   ProblemForList,
   ProblemResources,
-  ProblemSolutionTest,
+  ProblemTest,
 } from '../types';
 
 export type Problem = ProblemForList & {
   description: string;
-  acceptedLanguages: string[];
+  acceptedLanguages: LanguageId[];
   tags: string[];
   restrictions: string[];
-  tests: ProblemSolutionTest[];
+  tests: ProblemTest[];
   limits: ProblemResources;
   defaultCode: {
-    language: string;
+    languageId: LanguageId;
     code: string;
   };
 };

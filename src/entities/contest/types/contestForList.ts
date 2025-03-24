@@ -2,7 +2,7 @@ import type { ISODate } from '@/shared/types';
 import type { ContestStatus } from '../types';
 
 export type ContestForList = {
-  id: string;
+  contestId: number;
   start: ISODate;
   end: ISODate;
   status: ContestStatus;

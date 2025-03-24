@@ -1,15 +1,24 @@
 import type { TabsProps } from 'antd';
-import { ProblemDescription } from '../../problemDescription';
+import { ProblemDescription, ProblemSolutionsPanel } from '../../';
+import styles from '../problemTabsPanel.module.scss';
 
 export const tabsItems: TabsProps['items'] = [
   {
     key: '1',
     label: 'Описание',
-    children: <ProblemDescription />,
+    children: (
+      <div className={styles.tabContainer}>
+        <ProblemDescription />
+      </div>
+    ),
   },
   {
     key: '2',
     label: 'Отправленные решения',
-    children: 'Вставить компонент отправленные решения сюда',
+    children: (
+      <div className={styles.tabContainer}>
+        <ProblemSolutionsPanel />
+      </div>
+    ),
   },
 ] as const;

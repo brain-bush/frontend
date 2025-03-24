@@ -29,7 +29,9 @@ export const contestApi = createApi({
     }),
     getContest: builder.query<GetContestResponse, GetContestRequest>({
       query: (contestId) =>
-        createApiRequest({ url: CONTEST_API_PATHS.CONTEST.INDEX(contestId) }),
+        createApiRequest({
+          url: CONTEST_API_PATHS.CONTEST.INDEX(contestId.toString()),
+        }),
       providesTags: () => [
         {
           type: CONTEST_TAGS.CONTEST,
@@ -42,7 +44,7 @@ export const contestApi = createApi({
     >({
       query: (contestId) =>
         createApiRequest({
-          url: CONTEST_API_PATHS.CONTEST.REGISTER_USER(contestId),
+          url: CONTEST_API_PATHS.CONTEST.REGISTER_USER(contestId.toString()),
           method: METHODS.POST,
         }),
       // закомментировать если данные моковые
@@ -58,7 +60,9 @@ export const contestApi = createApi({
             'getContestsList',
             undefined,
             (draft) => {
-              const contest = draft.find((c) => c.id === contestId);
+              const contest = draft.find(
+                (draftContest) => draftContest.contestId === contestId
+              );
               if (contest) {
                 contest.isUserRegistered = true;
               }

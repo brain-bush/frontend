@@ -8,7 +8,7 @@ export const getMockContestForList = (): ContestForList => {
   contestEnd.setHours(contestEnd.getHours() + 3);
 
   return {
-    id: faker.number.int().toString(),
+    contestId: faker.number.int(),
     start: contestStart.toISOString(),
     end: contestEnd.toISOString(),
     status: faker.helpers.arrayElement(contestStatuses),

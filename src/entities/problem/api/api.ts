@@ -33,7 +33,7 @@ export const problemApi = createApi({
       query: (problemIdParams) =>
         createApiRequest({
           url: PROBLEM_API_PATHS.PROBLEM(
-            problemIdParams.contestId,
+            problemIdParams.contestId.toString(),
             problemIdParams.problemLevel
           ),
         }),
@@ -41,7 +41,7 @@ export const problemApi = createApi({
         {
           type: PROBLEM_TAGS.PROBLEM,
           id: joinPaths(
-            problemIdParams.contestId,
+            problemIdParams.contestId.toString(),
             problemIdParams.problemLevel
           ),
         },
@@ -54,12 +54,12 @@ export const problemApi = createApi({
     >({
       query: (contestId) =>
         createApiRequest({
-          url: PROBLEM_API_PATHS.PROBLEMS_LIST(contestId),
+          url: PROBLEM_API_PATHS.PROBLEMS_LIST(contestId.toString()),
         }),
       providesTags: (_result, _error, contestId) => [
         {
           type: PROBLEM_TAGS.PROBLEMS_LIST,
-          id: joinPaths(contestId),
+          id: joinPaths(contestId.toString()),
         },
       ],
       keepUnusedDataFor: KEEP_UNUSED_DATA_FOR.PROBLEMS_LIST,
@@ -71,7 +71,7 @@ export const problemApi = createApi({
       query: (problemIdParams) =>
         createApiRequest({
           url: PROBLEM_API_PATHS.SOLUTIONS(
-            problemIdParams.contestId,
+            problemIdParams.contestId.toString(),
             problemIdParams.problemLevel
           ),
         }),
@@ -79,7 +79,7 @@ export const problemApi = createApi({
         {
           type: PROBLEM_TAGS.PROBLEM_SOLUTIONS,
           id: joinPaths(
-            problemIdParams.contestId,
+            problemIdParams.contestId.toString(),
             problemIdParams.problemLevel
           ),
         },
@@ -95,7 +95,7 @@ export const problemApi = createApi({
         {
           type: PROBLEM_TAGS.PROBLEM_SOLUTIONS,
           id: joinPaths(
-            solutionRequest.contestId,
+            solutionRequest.contestId.toString(),
             solutionRequest.problemLevel
           ),
         },
@@ -141,7 +141,7 @@ export const problemApi = createApi({
 
         const ws = new WebSocket(
           PROBLEM_API_PATHS.CHECK_SOLUTION_WS(
-            solutionRequest.contestId,
+            solutionRequest.contestId.toString(),
             solutionRequest.problemLevel
           )
         );
@@ -198,13 +198,10 @@ const {
   useGetProblemsListQuery,
 } = problemApi;
 
-const {
-  select: selectCheckProblemSolution,
-  initiate: checkProblemSolutionMutation,
-} = problemApi.endpoints.checkProblemSolution;
+const { initiate: checkProblemSolutionMutation } =
+  problemApi.endpoints.checkProblemSolution;
 
 export {
-  selectCheckProblemSolution,
   checkProblemSolutionMutation,
   useGetProblemQuery,
   useGetProblemSolutionsQuery,
