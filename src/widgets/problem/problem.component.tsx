@@ -7,8 +7,8 @@ import styles from './problem.module.scss';
 
 export const Problem = ({ className }: ProblemProps) => {
   return (
-    <Splitter className={cn(styles.container, className)}>
-      <Panel min="30%">
+    <Splitter lazy className={cn(styles.container, className)}>
+      <Panel min="40%">
         <ProblemTabsPanel />
       </Panel>
       <Panel min="30%">
