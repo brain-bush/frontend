@@ -1,4 +1,4 @@
-export type ProblemSolutionTest = {
+export type ProblemTest = {
   input: string;
   output: string;
 };

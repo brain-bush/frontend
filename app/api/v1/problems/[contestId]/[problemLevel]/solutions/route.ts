@@ -9,6 +9,6 @@ export const GET = async (
   const { contestId, problemLevel } = await params;
 
   return Response.json(
-    mockGetProblemSolutionsResponse(contestId, problemLevel)
+    mockGetProblemSolutionsResponse(parseInt(contestId), problemLevel)
   );
 };

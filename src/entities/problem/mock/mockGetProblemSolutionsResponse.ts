@@ -4,9 +4,9 @@ import { faker } from '@faker-js/faker';
 import { getMockProblemSolution } from './utils';
 
 export const mockGetProblemSolutionsResponse = (
-  contestId: string,
+  contestId: number,
   problemlevel: UppercaseLetter
 ): GetProblemSolutionsResponse =>
-  Array.from({ length: faker.number.int({ min: 2, max: 8 }) }, () =>
+  Array.from({ length: faker.number.int({ min: 20, max: 25 }) }, () =>
     getMockProblemSolution(contestId, problemlevel)
   );

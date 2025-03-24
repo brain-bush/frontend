@@ -1,5 +1,6 @@
 import type { ISODate } from '@/shared/types';
 import type {
+  LanguageId,
   ProblemIdParams,
   ProblemResources,
   ProblemSolutionCheckResult,
@@ -8,7 +9,7 @@ import type {
 export type ProblemSolution = ProblemIdParams & {
   date: ISODate;
   code: string;
-  language: string;
+  languageId: LanguageId;
   checkResult: ProblemSolutionCheckResult;
   resourcesWasted?: ProblemResources;
 };
