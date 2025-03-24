@@ -20,7 +20,6 @@ export const CodeEditor = ({ ...props }: CodeEditorProps) => {
       <div className={styles.solutionName}>Solution</div>
       <Editor
         theme="light-custom"
-        value={`function hello() {\n  console.log('Hello, world!');\n}`}
         options={{
           lineNumbers: 'on',
           minimap: { enabled: false },

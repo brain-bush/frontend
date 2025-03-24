@@ -1,9 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/react';
-import { BackToContestLink } from './backToContestLink.component';
+import { BackToContestLink } from './backLink.component';
 
 const meta = {
   component: BackToContestLink,
-  title: 'Features/Contest/BackToContestLink',
+  title: 'Features/Contest/BackLink',
   tags: ['autodocs'],
   parameters: {
     layout: 'centered',
