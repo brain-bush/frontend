@@ -1,1 +1,1 @@
-export { LoginPanel } from './loginPanel';
+export { LoginPanel } from './loginPanel.component';

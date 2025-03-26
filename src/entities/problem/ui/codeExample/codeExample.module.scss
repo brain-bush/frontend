@@ -1,0 +1,19 @@
+@use '../../../../shared/styles/variables' as vars;
+@use 'sass:map';
+
+.container {
+  font-family: map.get(vars.$font-families, third-family);
+  width: 100%;
+  border-radius: 8px;
+  border: 1px solid #d9d9d9;
+  overflow: hidden;
+}
+
+.title {
+  background-color: #d9d9d9;
+  padding: 8px 12px;
+}
+
+.content {
+  padding: 8px 12px;
+}

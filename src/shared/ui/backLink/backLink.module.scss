@@ -1,0 +1,9 @@
+@use '../../styles/mixins' as mixins;
+
+.iconText {
+  color: #000;
+
+  svg {
+    @include mixins.size(18px);
+  }
+}

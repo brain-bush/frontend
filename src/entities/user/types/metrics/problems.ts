@@ -3,7 +3,7 @@ export type ProblemDifficultyStats = {
   solved: number; // Количество решенных проблем данной сложности
 };
 
-export type Problems = {
+export type ProblemsUserMetric = {
   total: number; // Общее количество проблем
   totalSolved: number; // Решенные проблемы
   attempts: number; // Количество попыток

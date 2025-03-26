@@ -1,10 +1,22 @@
 @use '../../../../shared/styles/mixins' as mixins;
 
 .container {
+  @include mixins.card($padding: 0);
+  position: relative;
+  overflow: hidden;
   height: 100%;
-  @include mixins.card;
 }
 
-.tabs {
-  margin-bottom: 32;
+.tabBarBg {
+  position: absolute;
+  top: 0;
+  background-color: #ededed;
+  height: 40px;
+  width: 100%;
+}
+
+.tabContainer {
+  min-height: calc(488px + 40px + 8px + 8px + 24px);
+  height: calc(100dvh - 24px - 24px - 40px - 16px - 40px);
+  overflow: auto;
 }

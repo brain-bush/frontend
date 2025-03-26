@@ -1,4 +1,5 @@
 export type ProblemSolutionCheckResult =
+  | 'checking'
   | 'OK'
   | 'CE'
   | 'WA'
@@ -8,4 +9,5 @@ export type ProblemSolutionCheckResult =
   | 'OL'
   | 'RE'
   | 'PCF'
-  | 'IL';
+  | 'IL'
+  | 'error';

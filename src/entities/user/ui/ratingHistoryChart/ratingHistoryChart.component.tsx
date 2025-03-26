@@ -1,3 +1,5 @@
+'use client';
+
 import type { ColumnConfig } from '@ant-design/plots';
 import type { RatingHistoryChartProps } from './ratingHistoryChart.types';
 import { Column } from '@ant-design/plots';

@@ -3,8 +3,9 @@ export type { Rating } from './rating';
 export type {
   UserMetrics,
   Activity,
-  Problems,
+  ProblemsUserMetric,
   ProblemDifficultyStats,
   RatingHistory,
   ActivityLevel,
+  ActivityEntry,
 } from './metrics';

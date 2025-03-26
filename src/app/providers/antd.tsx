@@ -1,5 +1,3 @@
-'use client';
-
 import type { DefaultProps } from '@/shared/types';
 import { AntdRegistry } from '@ant-design/nextjs-registry';
 import { ConfigProvider } from 'antd';

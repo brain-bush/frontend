@@ -1,35 +1,150 @@
 import type {
+  GetProblemsListRequest,
+  GetProblemRequest,
+  GetProblemSolutionsRequest,
   CheckProblemSolutionRequest,
+  GetProblemsListResponse,
+  GetProblemResponse,
+  GetProblemSolutionsResponse,
   CheckProblemSolutionResponse,
+  ProblemSolution,
 } from '../types';
 import { createApi } from '@reduxjs/toolkit/query/react';
-import { PROBLEM_REDUCER_API_PATH, PROBLEM_API_PATHS } from './constants';
-import { baseQuery, BASE_WS_API_URL } from '@/shared/api';
-import { joinPaths } from '@/shared/lib';
+import {
+  PROBLEM_REDUCER_API_PATH,
+  PROBLEM_API_PATHS,
+  KEEP_UNUSED_DATA_FOR,
+  PROBLEM_TAGS,
+} from './constants';
+import { baseQuery } from '@/shared/api';
+import { createApiRequest, joinPaths } from '@/shared/lib';
+
+const PROBLEM_TAG_TYPES = Object.values(PROBLEM_TAGS);
 
 export const problemApi = createApi({
   reducerPath: PROBLEM_REDUCER_API_PATH,
   baseQuery: baseQuery,
+  keepUnusedDataFor: KEEP_UNUSED_DATA_FOR.GLOBAL,
+  refetchOnFocus: true,
+  refetchOnReconnect: true,
+  tagTypes: PROBLEM_TAG_TYPES,
   endpoints: (builder) => ({
-    checkProblemSolution: builder.query<
+    getProblem: builder.query<GetProblemResponse, GetProblemRequest>({
+      query: (problemIdParams) =>
+        createApiRequest({
+          url: PROBLEM_API_PATHS.PROBLEM(
+            problemIdParams.contestId.toString(),
+            problemIdParams.problemLevel
+          ),
+        }),
+      providesTags: (_result, _error, problemIdParams) => [
+        {
+          type: PROBLEM_TAGS.PROBLEM,
+          id: joinPaths(
+            problemIdParams.contestId.toString(),
+            problemIdParams.problemLevel
+          ),
+        },
+      ],
+      keepUnusedDataFor: KEEP_UNUSED_DATA_FOR.PROBLEM,
+    }),
+    getProblemsList: builder.query<
+      GetProblemsListResponse,
+      GetProblemsListRequest
+    >({
+      query: (contestId) =>
+        createApiRequest({
+          url: PROBLEM_API_PATHS.PROBLEMS_LIST(contestId.toString()),
+        }),
+      providesTags: (_result, _error, contestId) => [
+        {
+          type: PROBLEM_TAGS.PROBLEMS_LIST,
+          id: joinPaths(contestId.toString()),
+        },
+      ],
+      keepUnusedDataFor: KEEP_UNUSED_DATA_FOR.PROBLEMS_LIST,
+    }),
+    getProblemSolutions: builder.query<
+      GetProblemSolutionsResponse,
+      GetProblemSolutionsRequest
+    >({
+      query: (problemIdParams) =>
+        createApiRequest({
+          url: PROBLEM_API_PATHS.SOLUTIONS(
+            problemIdParams.contestId.toString(),
+            problemIdParams.problemLevel
+          ),
+        }),
+      providesTags: (_result, _error, problemIdParams) => [
+        {
+          type: PROBLEM_TAGS.PROBLEM_SOLUTIONS,
+          id: joinPaths(
+            problemIdParams.contestId.toString(),
+            problemIdParams.problemLevel
+          ),
+        },
+      ],
+    }),
+    checkProblemSolution: builder.mutation<
       CheckProblemSolutionResponse,
       CheckProblemSolutionRequest
     >({
       queryFn: () => ({ data: {} as CheckProblemSolutionResponse }),
+      // закомментировать если данные моковые
+      invalidatesTags: (_result, _error, solutionRequest) => [
+        {
+          type: PROBLEM_TAGS.PROBLEM_SOLUTIONS,
+          id: joinPaths(
+            solutionRequest.contestId.toString(),
+            solutionRequest.problemLevel
+          ),
+        },
+      ],
+      // закомментировать если данные моковые
       async onCacheEntryAdded(
         solutionRequest,
-        { updateCachedData, cacheDataLoaded, cacheEntryRemoved }
+        { dispatch, cacheDataLoaded, cacheEntryRemoved }
       ) {
-        const ws = new WebSocket(
-          joinPaths(
-            BASE_WS_API_URL,
-            PROBLEM_API_PATHS.PROBLEM.CHECK_SOLUTION(
-              solutionRequest.contestId,
-              solutionRequest.problemLevel
+        // eslint-disable-next-line no-unused-vars
+        const updateCache = (updater: (draft: ProblemSolution[]) => void) => {
+          dispatch(
+            problemApi.util.updateQueryData(
+              'getProblemSolutions',
+              {
+                contestId: solutionRequest.contestId,
+                problemLevel: solutionRequest.problemLevel,
+              },
+              updater
             )
+          );
+        };
+        const findTargetSolutionIndex = (draft: ProblemSolution[]) =>
+          draft.findIndex((solution) => solution.date === solutionRequest.date);
+
+        const updateCacheWithError = () => {
+          updateCache((draft) => {
+            const targetSolutionIndex = findTargetSolutionIndex(draft);
+
+            if (targetSolutionIndex !== -1) {
+              draft[targetSolutionIndex].checkResult = 'error';
+            }
+          });
+        };
+
+        updateCache((draft) => {
+          const targetSolution: ProblemSolution = {
+            ...solutionRequest,
+            checkResult: 'checking',
+          };
+          draft.push(targetSolution);
+        });
+
+        const ws = new WebSocket(
+          PROBLEM_API_PATHS.CHECK_SOLUTION_WS(
+            solutionRequest.contestId.toString(),
+            solutionRequest.problemLevel
           )
         );
-
         try {
           await cacheDataLoaded;
 
@@ -44,10 +159,18 @@ export const problemApi = createApi({
                 const data: CheckProblemSolutionResponse = JSON.parse(
                   event.data
                 );
-                updateCachedData((draft) => {
-                  draft.result = data.result;
+
+                updateCache((draft) => {
+                  const targetSolutionIndex = findTargetSolutionIndex(draft);
+
+                  if (targetSolutionIndex !== -1) {
+                    draft[targetSolutionIndex].checkResult = data.result;
+                    draft[targetSolutionIndex].resourcesWasted =
+                      data.resourcesWasted;
+                  }
                 });
               } catch (err) {
+                updateCacheWithError();
                 console.error('WebSocket message parsing error:', err);
               } finally {
                 ws.close();
@@ -58,8 +181,10 @@ export const problemApi = createApi({
           ws.send(JSON.stringify(solutionRequest));
           await cacheEntryRemoved;
         } catch (error) {
+          updateCacheWithError();
           console.error('WebSocket error:', error);
         } finally {
+          await cacheEntryRemoved;
           ws.close();
         }
       },
@@ -67,7 +192,18 @@ export const problemApi = createApi({
   }),
 });
 
-export const {
-  select: selectCheckProblemSolution,
-  initiate: checkProblemSolutionMutation,
-} = problemApi.endpoints.checkProblemSolution;
+const {
+  useGetProblemQuery,
+  useGetProblemSolutionsQuery,
+  useGetProblemsListQuery,
+} = problemApi;
+
+const { initiate: checkProblemSolutionMutation } =
+  problemApi.endpoints.checkProblemSolution;
+
+export {
+  checkProblemSolutionMutation,
+  useGetProblemQuery,
+  useGetProblemSolutionsQuery,
+  useGetProblemsListQuery,
+};

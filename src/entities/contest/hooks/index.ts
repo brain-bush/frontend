@@ -1,0 +1,1 @@
+export { useProblemIdParams } from './useContestParams';

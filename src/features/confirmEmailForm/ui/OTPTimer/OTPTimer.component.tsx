@@ -1,3 +1,5 @@
+'use client';
+
 import { useEffect, useState } from 'react';
 import { useAppDispatch } from '@/shared/model';
 import { actions, useEmailToConfirm } from '@/entities/auth';

@@ -4,10 +4,11 @@ export type {
   Rating,
   UserMetrics,
   Activity,
-  Problems,
+  ProblemsUserMetric,
   ProblemDifficultyStats,
   ActivityLevel,
   RatingHistory,
+  ActivityEntry,
 } from './types';
 
 export {
@@ -24,3 +25,12 @@ export {
 export { getFullName } from './lib';
 
 export { userApi, USER_TAGS, USER_API_PATH_BASE_SEGMENT } from './api';
+
+export {
+  getMockUser,
+  getMockUserMetrics,
+  getMockUserRatingHistoryUserMetric,
+  getMockUserActivities,
+  getMockUserActivityStats,
+  getMockUserSocials,
+} from './mock';
