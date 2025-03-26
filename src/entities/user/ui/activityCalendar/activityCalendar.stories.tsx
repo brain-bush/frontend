@@ -1,7 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import { ActivityCalendar } from './activityCalendar.component';
-import { faker } from '@faker-js/faker';
-import type { ActivityLevel } from '../../types';
+import { getMockUserActivities } from '../../mock/utils';
 
 const meta = {
   component: ActivityCalendar,
@@ -11,18 +10,7 @@ const meta = {
     layout: 'centered',
   },
   args: {
-    activities: [
-      {
-        date: faker.date.past().toISOString(),
-        count: faker.number.int({ max: 1000 }),
-        level: faker.number.int({ min: 0, max: 4 }) as ActivityLevel,
-      },
-      {
-        date: faker.date.past().toISOString(),
-        count: faker.number.int({ max: 1000 }),
-        level: faker.number.int({ min: 0, max: 4 }) as ActivityLevel,
-      },
-    ],
+    activities: getMockUserActivities(),
   },
 } satisfies Meta<typeof ActivityCalendar>;
 

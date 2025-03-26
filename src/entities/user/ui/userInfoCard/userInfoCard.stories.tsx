@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import { UserInfoCard } from './userInfoCard.component';
-import { faker } from '@faker-js/faker';
+import { getMockUser } from '../../mock';
 
 const meta = {
   component: UserInfoCard,
@@ -10,17 +10,7 @@ const meta = {
     layout: 'centered',
   },
   args: {
-    user: {
-      firstName: faker.person.firstName(),
-      lastName: faker.person.lastName(),
-      nickname: faker.person.middleName(),
-      avatar: faker.image.avatar(),
-      rating: faker.number.int({ max: 1000 }),
-      socials: {
-        github: faker.internet.url(),
-        email: faker.internet.email(),
-      },
-    },
+    user: getMockUser('Artem'),
   },
 } satisfies Meta<typeof UserInfoCard>;
 

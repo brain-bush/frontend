@@ -1,9 +1,6 @@
-import type {
-  CheckProblemSolutionResponse,
-  CheckProblemSolutionRequest,
-} from '@/entities/problem';
+import type { CheckProblemSolutionRequest } from '@/entities/problem';
 import type { WebSocket } from 'ws';
-import { faker } from '@faker-js/faker';
+import { mockCheckProblemSolutionResponse } from '@/entities/problem';
 
 export function GET() {
   const headers = new Headers();
@@ -21,14 +18,7 @@ export function SOCKET(ws: WebSocket) {
       const parsedMessage: CheckProblemSolutionRequest = JSON.parse(message);
       console.log('recieved', parsedMessage);
       setTimeout(() => {
-        const rand = Math.random();
-        const response: CheckProblemSolutionResponse = {
-          result: rand > 0.5 ? 'OK' : 'WA',
-          resourcesWasted: {
-            memory: faker.number.int(),
-            time: faker.number.int(),
-          },
-        };
+        const response = mockCheckProblemSolutionResponse();
         console.log('send', response);
         ws.send(JSON.stringify(response));
       }, 3000);

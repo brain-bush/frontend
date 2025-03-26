@@ -1,1 +1,0 @@
-export { BackToContestLink } from './backToContestLink';

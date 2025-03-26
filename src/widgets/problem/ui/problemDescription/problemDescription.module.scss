@@ -1,28 +1,27 @@
 .container {
-  padding-left: 15px;
-  padding-right: 15px;
-}
-
-.alert {
-  max-height: 40px;
-}
-
-.titleContainer {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.tagContainer {
-  margin-bottom: 5px;
+  padding: 24px;
+  background-color: #fff;
 }
 
 .divider {
-  margin: 5px;
+  margin-block: 8px;
 }
 
-.codeExampleContainer {
-  display: flex;
-  gap: 10px;
-  margin-bottom: 20px;
+.problemTitle {
+  margin-top: 0;
+}
+
+.description {
+  margin-top: 24px;
+}
+
+.tags {
+  list-style: none;
+  margin-block: 0;
+  padding-left: 0;
+  line-height: 2;
+}
+
+.tagContainer {
+  display: inline;
 }
