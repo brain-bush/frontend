@@ -7,7 +7,7 @@ export type GetContestsListResponse = ContestForList[];
 export type GetContestResponse = Contest;
 
 export type GetContestMonitorResponse = {
-  username: string;
+  nickname: string;
   avatar: string;
   problems: {
     level: UppercaseLetter;
