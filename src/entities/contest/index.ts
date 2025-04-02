@@ -3,12 +3,18 @@ export type {
   ContestForList,
   GetContestResponse,
   GetContestsListResponse,
+  GetContestMonitorResponse,
   GetContestRequest,
   RegisterUserForContestRequest,
+  GetContestMonitorRequest,
   ContestParams,
   ContestParamsWrapper,
 } from './types';
 
-export { contestApi, CONTEST_REDUCER_API_PATH } from './api';
+export {
+  contestApi,
+  CONTEST_REDUCER_API_PATH,
+  useGetContestMonitorQuery,
+} from './api';
 
 export { mockGetContestsListResponse, mockGetContestResponse } from './mock';
