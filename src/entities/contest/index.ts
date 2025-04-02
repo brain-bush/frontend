@@ -17,4 +17,8 @@ export {
   useGetContestMonitorQuery,
 } from './api';
 
-export { mockGetContestsListResponse, mockGetContestResponse } from './mock';
+export {
+  mockGetContestsListResponse,
+  mockGetContestResponse,
+  mockGetContestMonitorResponse,
+} from './mock';
