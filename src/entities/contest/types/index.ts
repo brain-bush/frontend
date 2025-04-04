@@ -1,8 +1,13 @@
-export type { GetContestResponse, GetContestsListResponse } from './responses';
+export type {
+  GetContestResponse,
+  GetContestsListResponse,
+  GetContestMonitorResponse,
+} from './responses';
 
 export type {
   GetContestRequest,
   RegisterUserForContestRequest,
+  GetContestMonitorRequest,
 } from './requests';
 
 export type { ContestParams, ContestParamsWrapper } from './params';

@@ -3,12 +3,15 @@ import type {
   GetContestResponse,
   GetContestRequest,
   RegisterUserForContestRequest,
+  GetContestMonitorRequest,
+  GetContestMonitorResponse,
 } from '../types';
 import { createApi } from '@reduxjs/toolkit/query/react';
 import {
   CONTEST_REDUCER_API_PATH,
   CONTEST_API_PATHS,
   CONTEST_TAGS,
+  KEEP_UNUSED_DATA_FOR,
 } from './constants';
 import { baseQuery, createApiRequest, METHODS } from '@/shared/api';
 
@@ -18,6 +21,7 @@ export const contestApi = createApi({
   reducerPath: CONTEST_REDUCER_API_PATH,
   baseQuery: baseQuery,
   tagTypes: CONTEST_TAG_TYPES,
+  keepUnusedDataFor: KEEP_UNUSED_DATA_FOR.GLOBAL,
   endpoints: (builder) => ({
     getContestsList: builder.query<GetContestsListResponse, void>({
       query: () => createApiRequest({ url: CONTEST_API_PATHS.CONTESTS_LIST }),
@@ -37,6 +41,22 @@ export const contestApi = createApi({
           type: CONTEST_TAGS.CONTEST,
         },
       ],
+      keepUnusedDataFor: KEEP_UNUSED_DATA_FOR.CONTEST,
+    }),
+    getContestMonitor: builder.query<
+      GetContestMonitorResponse,
+      GetContestMonitorRequest
+    >({
+      query: (contestId) =>
+        createApiRequest({
+          url: CONTEST_API_PATHS.CONTEST.MONITOR(contestId.toString()),
+        }),
+      providesTags: () => [
+        {
+          type: CONTEST_TAGS.MONITOR,
+        },
+      ],
+      keepUnusedDataFor: KEEP_UNUSED_DATA_FOR.MONITOR,
     }),
     registerUserForContest: builder.mutation<
       void,
@@ -75,14 +95,19 @@ export const contestApi = createApi({
   }),
 });
 
-const { useGetContestQuery, useGetContestsListQuery } = contestApi;
+const {
+  useGetContestsListQuery,
+  useGetContestQuery,
+  useGetContestMonitorQuery,
+} = contestApi;
 
 const { registerUserForContest } = contestApi.endpoints;
 
 const registerUserForContestMutation = registerUserForContest.initiate;
 
 export {
-  useGetContestQuery,
   useGetContestsListQuery,
+  useGetContestQuery,
+  useGetContestMonitorQuery,
   registerUserForContestMutation,
 };

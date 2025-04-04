@@ -11,15 +11,19 @@ export const CONTEST_API_PATHS = {
       joinPaths(CONTEST_API_PATH_BASE_SEGMENT, contestId),
     REGISTER_USER: (contestId: string) =>
       joinPaths(CONTEST_API_PATH_BASE_SEGMENT, contestId, 'register-user'),
+    MONITOR: (contestId: string) =>
+      joinPaths(CONTEST_API_PATH_BASE_SEGMENT, contestId, 'monitor'),
   },
 } as const;
 
 export const KEEP_UNUSED_DATA_FOR = {
   GLOBAL: 10 * 60, // 10 minutes
   CONTEST: 60 * 60, // 60 minutes
+  MONITOR: 0 * 60, // dont cache
 };
 
 export const CONTEST_TAGS = {
   CONTEST: 'contest',
+  MONITOR: 'contestMonitor',
   CONTESTS_LIST: 'constestsList',
 } as const;
