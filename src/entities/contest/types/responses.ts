@@ -19,4 +19,4 @@ export type GetContestMonitorResponse = {
     solvers: number;
     attempters: number;
   }[];
-};
+}[];
