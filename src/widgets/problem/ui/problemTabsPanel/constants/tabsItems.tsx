@@ -4,7 +4,7 @@ import styles from '../problemTabsPanel.module.scss';
 
 export const tabsItems: TabsProps['items'] = [
   {
-    key: '1',
+    key: 'description',
     label: 'Описание',
     children: (
       <div className={styles.tabContainer}>
@@ -13,7 +13,7 @@ export const tabsItems: TabsProps['items'] = [
     ),
   },
   {
-    key: '2',
+    key: 'solutions',
     label: 'Отправленные решения',
     children: (
       <div className={styles.tabContainer}>
