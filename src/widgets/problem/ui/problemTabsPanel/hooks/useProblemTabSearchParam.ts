@@ -2,7 +2,7 @@
 
 import { useSearchParams, useRouter } from 'next/navigation';
 import { useState, useCallback, useEffect } from 'react';
-import { PROBLEM_SEARCH_PARAMS } from '@/entities/problem/constants';
+import { PROBLEM_SEARCH_PARAMS } from '@/entities/problem';
 import { tabsItems } from '../constants';
 
 export const useProblemTabSearchParam = () => {
