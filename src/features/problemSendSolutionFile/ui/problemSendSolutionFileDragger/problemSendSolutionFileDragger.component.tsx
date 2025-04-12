@@ -50,12 +50,7 @@ export const ProblemSendSolutionFileDragger = ({
   return (
     <>
       {contextHolder}
-      <Dragger
-        height={260}
-        maxCount={1}
-        // beforeUpload={(file) => {}}
-        onChange={handleChange}
-        {...props}>
+      <Dragger height={260} maxCount={1} onChange={handleChange} {...props}>
         <Flex vertical gap="middle">
           <div>
             <Button size="large">Выбрать файл</Button>
