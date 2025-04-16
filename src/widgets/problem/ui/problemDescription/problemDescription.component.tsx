@@ -2,23 +2,14 @@
 
 import { Divider, Flex, Tag } from 'antd';
 import { SuccessAlert } from '@/shared/ui';
-import {
-  useGetProblemQuery,
-  useProblemParams,
-  CodeExample,
-} from '@/entities/problem';
+import { CodeExample, useProblem } from '@/entities/problem';
 import { ProblemDifficultyTag } from '@/features/problemDifficultyTag';
 import Paragraph from 'antd/es/typography/Paragraph';
 import Title from 'antd/es/typography/Title';
 import styles from './problemDescription.module.scss';
 
 export const ProblemDescription = () => {
-  const { contestId, problemLevel } = useProblemParams();
-
-  const { data: problem } = useGetProblemQuery({
-    contestId,
-    problemLevel,
-  });
+  const { data: problem } = useProblem();
 
   if (!problem) {
     return null;

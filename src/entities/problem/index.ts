@@ -35,12 +35,13 @@ export {
   mockGetProblemSolutionsResponse,
 } from './mock';
 
-export { useProblemParams } from './hooks';
+export { useProblemParams, useCheckProblemSolution, useProblem } from './hooks';
 
 export {
   SOLUTION_CHECK_RESULT_MESSAGES,
   LANGUAGES,
   DEFAULT_LANGUAGE_ID,
+  PROBLEM_SEARCH_PARAMS,
 } from './constants';
 
 export { LanguageDropdown, CodeExample } from './ui';
