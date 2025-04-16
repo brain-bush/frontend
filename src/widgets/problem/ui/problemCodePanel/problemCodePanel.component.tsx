@@ -25,7 +25,18 @@ export const ProblemCodePanel = () => {
   const [languageId, setLanguageId] = useState<LanguageId>(DEFAULT_LANGUAGE_ID);
   const [code, setCode] = useState<string>('');
 
+
   const { checkProblemSolution } = useCheckProblemSolution(code, languageId);
+
+  const handleCheckCode = useCallback((): void => {
+    const request: CheckProblemSolutionRequest = {
+      contestId: contestId,
+      problemLevel,
+      code,
+      languageId,
+      date: new Date().toISOString(),
+    };
+
 
   const { contextHolder, openNotification } =
     useSendProblemSolutionNotification();
