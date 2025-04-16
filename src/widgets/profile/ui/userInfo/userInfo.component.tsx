@@ -2,7 +2,6 @@
 
 import type { UserInfoProps } from './userInfo.types';
 import { Flex } from 'antd';
-import { UserInfoConfigProvider } from './userInfo.providers';
 import { EditProfileBtn, UserInfoCard, UserSocialsList } from '@/entities/user';
 import { useIsCurrentUser, useProfileParams } from '@/features/profile/hooks';
 import { useGetUserProfileQuery } from '@/features/profile/api';
@@ -19,16 +18,14 @@ export const UserInfo = ({ className }: UserInfoProps) => {
   const isEditProfileBtnHidden = true;
 
   return (
-    <UserInfoConfigProvider>
-      <Flex vertical gap="large" className={className}>
-        <UserInfoCard user={user} />
-        {isCurrentUser && (
-          <>
-            <UserSocialsList socials={user.socials} nickname={user.nickname} />
-            {!isEditProfileBtnHidden && <EditProfileBtn />}
-          </>
-        )}
-      </Flex>
-    </UserInfoConfigProvider>
+    <Flex vertical gap="large" className={className}>
+      <UserInfoCard user={user} />
+      {isCurrentUser && (
+        <>
+          <UserSocialsList socials={user.socials} nickname={user.nickname} />
+          {!isEditProfileBtnHidden && <EditProfileBtn />}
+        </>
+      )}
+    </Flex>
   );
 };

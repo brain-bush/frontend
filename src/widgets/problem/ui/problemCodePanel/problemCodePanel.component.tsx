@@ -1,51 +1,34 @@
 'use client';
 
 import type { MenuProps } from 'antd/lib';
-import type {
-  CheckProblemSolutionRequest,
-  LanguageId,
-} from '@/entities/problem';
+import type { LanguageId } from '@/entities/problem';
+import type { EditorProps } from '@monaco-editor/react';
 import {
-  checkProblemSolutionMutation,
   DEFAULT_LANGUAGE_ID,
   LANGUAGES,
-  useGetProblemQuery,
-  useProblemParams,
+  useCheckProblemSolution,
+  useProblem,
 } from '@/entities/problem';
-import type { EditorProps } from '@monaco-editor/react';
-import { useCallback, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Button, Flex } from 'antd';
-import { PaperClipOutlined, QuestionCircleOutlined } from '@ant-design/icons';
+import { QuestionCircleOutlined } from '@ant-design/icons';
 import { LanguageDropdown } from '@/entities/problem';
 import { CodeEditor } from '@/shared/ui';
 import { SendCodeBtnConfigProvider } from './problemCodePanel.providers';
-import { useAppDispatch } from '@/shared/model';
+import { ProblemSendSolutionFileBtn } from '@/features/problemSendSolutionFile';
 import styles from './problemCodePanel.module.scss';
+import { useSendProblemSolutionNotification } from '../../hooks';
 
 export const ProblemCodePanel = () => {
-  const dispatch = useAppDispatch();
-
-  const { contestId, problemLevel } = useProblemParams();
-
-  const { data: problem, isLoading: isProblemLoading } = useGetProblemQuery({
-    contestId: contestId,
-    problemLevel,
-  });
+  const { data: problem, isLoading: isProblemLoading } = useProblem();
 
   const [languageId, setLanguageId] = useState<LanguageId>(DEFAULT_LANGUAGE_ID);
   const [code, setCode] = useState<string>('');
 
-  const handleCheckCode = useCallback((): void => {
-    const request: CheckProblemSolutionRequest = {
-      contestId: contestId,
-      problemLevel,
-      code,
-      languageId,
-      date: new Date().toISOString(),
-    };
+  const { checkProblemSolution } = useCheckProblemSolution(code, languageId);
 
-    dispatch(checkProblemSolutionMutation(request));
-  }, [dispatch, code, languageId, contestId, problemLevel]);
+  const { contextHolder, openNotification } =
+    useSendProblemSolutionNotification();
 
   useEffect(() => {
     if (problem) {
@@ -54,48 +37,58 @@ export const ProblemCodePanel = () => {
     }
   }, [problem]);
 
-  const handleDropdownClick: MenuProps['onClick'] = (event) => {
+  const handleSelectLanguage: MenuProps['onClick'] = (event) => {
     setLanguageId(Number(event.key) as LanguageId);
   };
 
   const handleChangeCode: EditorProps['onChange'] = (event) => {
-    if (event) {
+    if (event !== undefined) {
       setCode(event);
     }
   };
 
-  if (!problem) {
-    return null;
-  }
+  const handleCheckProblemSolution = () => {
+    checkProblemSolution();
+    openNotification();
+  };
 
   return (
-    <Flex gap="small" vertical className={styles.container}>
-      <Flex justify="space-between">
-        <LanguageDropdown
-          isLoading={isProblemLoading}
-          selectedLanguage={languageId}
-          languages={problem.acceptedLanguages}
-          onClick={handleDropdownClick}
-        />
-        <Button icon={<QuestionCircleOutlined />}>Задать вопрос</Button>
+    <>
+      {contextHolder}
+      <Flex gap="small" vertical className={styles.container}>
+        <Flex justify="space-between">
+          <LanguageDropdown
+            isLoading={isProblemLoading}
+            selectedLanguage={languageId}
+            languages={problem?.acceptedLanguages || []}
+            onClick={handleSelectLanguage}
+          />
+          <Button icon={<QuestionCircleOutlined />}>Задать вопрос</Button>
+        </Flex>
+        <div className={styles.codeContainer}>
+          <CodeEditor
+            width="100%"
+            height="93%"
+            onChange={handleChangeCode}
+            language={LANGUAGES[languageId].monacoName}
+            value={code}
+          />
+        </div>
+        <Flex
+          justify="flex-end"
+          gap={'small'}
+          className={styles.bottomContainer}>
+          <ProblemSendSolutionFileBtn onSendSolution={openNotification} />
+          <SendCodeBtnConfigProvider>
+            <Button
+              size="large"
+              disabled={!code}
+              onClick={handleCheckProblemSolution}>
+              Отправить
+            </Button>
+          </SendCodeBtnConfigProvider>
+        </Flex>
       </Flex>
-      <div className={styles.codeContainer}>
-        <CodeEditor
-          width="100%"
-          height="93%"
-          onChange={handleChangeCode}
-          language={LANGUAGES[languageId].monacoName}
-          value={code}
-        />
-      </div>
-      <Flex justify="flex-end" gap={'small'} className={styles.bottomContainer}>
-        <Button icon={<PaperClipOutlined />} size="large" />
-        <SendCodeBtnConfigProvider>
-          <Button size="large" onClick={handleCheckCode}>
-            Отправить
-          </Button>
-        </SendCodeBtnConfigProvider>
-      </Flex>
-    </Flex>
+    </>
   );
 };
