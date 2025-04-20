@@ -1,13 +1,10 @@
 'use client';
 
-import { GeneralLayout } from '@/shared/ui';
-import { Avatar, Flex, Table, TableColumnsType } from 'antd';
+import { Avatar, ConfigProvider, Flex, Table, TableColumnsType } from 'antd';
 import styles from './contestMonitor.module.scss';
 import { useGetContestMonitorQuery } from '@/entities/contest';
 import { useContestParams } from '@/entities/contest/hooks/useContestParams';
-import { url } from 'inspector';
 import { UppercaseLetter } from '@/shared/types';
-import { uppercaseLetters } from '@/shared/constants';
 
 interface FixedDataType {
   key: React.Key;
@@ -24,10 +21,6 @@ export const ContestMonitor = () => {
     return null;
   }
 
-  for (let item of table) {
-    console.log(item);
-  }
-
   const fixedColumns: TableColumnsType<FixedDataType> = [
     {
       title: '',
@@ -36,7 +29,7 @@ export const ContestMonitor = () => {
       width: 55,
     },
     {
-      title: 'Имя пользователя',
+      title: 'Положение участников',
       dataIndex: 'nickname',
       fixed: true,
       width: 237,
@@ -65,49 +58,82 @@ export const ContestMonitor = () => {
     }
   }
 
-  for (let task in tasksList) {
-    fixedColumns.push({ title: task, dataIndex: `${task}task`, width: 69 });
-  }
-
+  // Сортировака по букавам
   const sortedTaskList = [...tasksList].sort();
-  sortedTaskList.forEach((element) => {
+  console.log(sortedTaskList);
+  // Добавление несуществующих букв заданий
+  sortedTaskList.forEach((taskLetter) => {
     fixedColumns.push({
-      title: element,
-      dataIndex: `${element}task`,
+      title: taskLetter,
+      dataIndex: `${taskLetter}task`,
       width: 69,
     });
   });
 
-  const fixedDataSource = table.map<FixedDataType>((_, i) => ({
+  console.log(table);
+  const countAmountOfSolved = (letter: UppercaseLetter) => {
+    let sum = 0;
+    for (let user of table) {
+      for (let problem of user.problems) {
+        if (problem.level === letter) {
+          sum++;
+          break;
+        }
+      }
+    }
+    return sum;
+  };
+
+  // Заполнение ячеек данными о решениях
+  const fixedDataSource = table.map(({ nickname, avatar, problems }, i) => ({
     key: i,
     userIndex: i + 1,
-    nickname: _.nickname,
-    avatar: _.avatar,
-    // Atask: _.problems[i].level,
+    nickname,
+    avatar,
+    ...Object.fromEntries(
+      problems.map(({ level, value, solutionDate }) => {
+        return [`${level}task`, value];
+      })
+    ),
   }));
 
+  fixedColumns.push({ title: 'Очки', dataIndex: 'score', width: 90 });
+  fixedColumns.push({ title: 'Штраф', dataIndex: 'penalty', width: 90 });
+
   return (
-    <GeneralLayout>
+    <div style={{ padding: '24px' }}>
       <Flex vertical gap="small">
         <Table<FixedDataType>
           className={styles.customTable}
           columns={fixedColumns}
           dataSource={fixedDataSource}
           pagination={false}
-          scroll={{ x: 100, y: 750 }}
+          scroll={{ x: 'max-content', y: 750 }}
           bordered
           summary={() => (
             <Table.Summary fixed>
               <Table.Summary.Row>
                 <Table.Summary.Cell index={0}></Table.Summary.Cell>
                 <Table.Summary.Cell index={1}>
-                  This is a summary content
+                  <div>Количество решивших</div>
+                  <div>Количество попытавшихся</div>
                 </Table.Summary.Cell>
+                {/* Последняя строка */}
+                {sortedTaskList.map((item) => (
+                  <Table.Summary.Cell index={item.indexOf(item)}>
+                    <Flex vertical>
+                      <div>{`${countAmountOfSolved(item)}`}</div>
+                      <div>{`${table.length}`}</div>
+                    </Flex>
+                  </Table.Summary.Cell>
+                ))}
+                <Table.Summary.Cell index={98}></Table.Summary.Cell>
+                <Table.Summary.Cell index={99}></Table.Summary.Cell>
               </Table.Summary.Row>
             </Table.Summary>
           )}
         />
       </Flex>
-    </GeneralLayout>
+    </div>
   );
 };
