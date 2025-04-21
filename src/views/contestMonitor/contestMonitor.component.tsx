@@ -1,6 +1,6 @@
 'use client';
 
-import { Avatar, ConfigProvider, Flex, Table, TableColumnsType } from 'antd';
+import { Avatar, Flex, Table, TableColumnsType } from 'antd';
 import styles from './contestMonitor.module.scss';
 import { useGetContestMonitorQuery } from '@/entities/contest';
 import { useContestParams } from '@/entities/contest/hooks/useContestParams';
@@ -35,16 +35,10 @@ export const ContestMonitor = () => {
       width: 237,
       render(nickname, data) {
         return (
-          <div
-            style={{
-              display: 'flex',
-              flexDirection: 'row',
-              gap: '8px',
-              alignItems: 'center',
-            }}>
+          <Flex align="center" gap={8}>
             <Avatar src={data.avatar}></Avatar>
             <div>{nickname}</div>
-          </div>
+          </Flex>
         );
       },
     },
@@ -58,19 +52,7 @@ export const ContestMonitor = () => {
     }
   }
 
-  // Сортировака по букавам
-  const sortedTaskList = [...tasksList].sort();
-  console.log(sortedTaskList);
-  // Добавление несуществующих букв заданий
-  sortedTaskList.forEach((taskLetter) => {
-    fixedColumns.push({
-      title: taskLetter,
-      dataIndex: `${taskLetter}task`,
-      width: 69,
-    });
-  });
-
-  console.log(table);
+  // Подсчёт сколько человек решило задачу
   const countAmountOfSolved = (letter: UppercaseLetter) => {
     let sum = 0;
     for (let user of table) {
@@ -84,6 +66,39 @@ export const ContestMonitor = () => {
     return sum;
   };
 
+  // Сортировака по букавам
+  const sortedTaskList = [...tasksList].sort();
+
+  // Добавление букв заданий как столбцов
+  sortedTaskList.forEach((taskLetter) => {
+    fixedColumns.push({
+      title: (
+        <Flex
+          className={styles.taskColumns}
+          justify="space-around"
+          align="center">
+          <div>{taskLetter}</div>
+          <div>
+            {countAmountOfSolved(taskLetter)}/{table.length}
+          </div>
+        </Flex>
+      ),
+      dataIndex: `${taskLetter}task`,
+      width: 150,
+    });
+  });
+
+  function formatTime(isoDateString: string): string {
+    const date = new Date(isoDateString);
+    const hours = date.getHours();
+    const minutes = date.getMinutes();
+
+    // Format minutes to always have 2 digits (e.g., '05' instead of '5')
+    const formattedMinutes = minutes < 10 ? `0${minutes}` : minutes;
+
+    return `${hours}:${formattedMinutes}`;
+  }
+
   // Заполнение ячеек данными о решениях
   const fixedDataSource = table.map(({ nickname, avatar, problems }, i) => ({
     key: i,
@@ -92,7 +107,13 @@ export const ContestMonitor = () => {
     avatar,
     ...Object.fromEntries(
       problems.map(({ level, value, solutionDate }) => {
-        return [`${level}task`, value];
+        return [
+          `${level}task`,
+          <Flex vertical justify="center" align="center">
+            <div>{value}</div>
+            <div className={styles.resolveTime}>{formatTime(solutionDate)}</div>
+          </Flex>,
+        ];
       })
     ),
   }));
@@ -101,7 +122,7 @@ export const ContestMonitor = () => {
   fixedColumns.push({ title: 'Штраф', dataIndex: 'penalty', width: 90 });
 
   return (
-    <div style={{ padding: '24px' }}>
+    <div className={styles.container}>
       <Flex vertical gap="small">
         <Table<FixedDataType>
           className={styles.customTable}
@@ -116,14 +137,19 @@ export const ContestMonitor = () => {
                 <Table.Summary.Cell index={0}></Table.Summary.Cell>
                 <Table.Summary.Cell index={1}>
                   <div>Количество решивших</div>
-                  <div>Количество попытавшихся</div>
+                  <div className={styles.attemptersCount}>
+                    Количество попытавшихся
+                  </div>
                 </Table.Summary.Cell>
                 {/* Последняя строка */}
                 {sortedTaskList.map((item) => (
                   <Table.Summary.Cell index={item.indexOf(item)}>
                     <Flex vertical>
                       <div>{`${countAmountOfSolved(item)}`}</div>
-                      <div>{`${table.length}`}</div>
+                      <div
+                        className={
+                          styles.attemptersCount
+                        }>{`${table.length}`}</div>
                     </Flex>
                   </Table.Summary.Cell>
                 ))}
