@@ -143,7 +143,7 @@ export const ContestMonitor = () => {
                 </Table.Summary.Cell>
                 {/* Последняя строка */}
                 {sortedTaskList.map((item) => (
-                  <Table.Summary.Cell index={item.indexOf(item)}>
+                  <Table.Summary.Cell index={item.indexOf(item)} key={item}>
                     <Flex vertical>
                       <div>{`${countAmountOfSolved(item)}`}</div>
                       <div
