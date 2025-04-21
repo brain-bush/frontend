@@ -1,10 +1,11 @@
 'use client';
 
-import { Avatar, Flex, Table, TableColumnsType } from 'antd';
+import { Avatar, Flex, Table } from 'antd';
 import styles from './contestMonitor.module.scss';
 import { useGetContestMonitorQuery } from '@/entities/contest';
 import { useContestParams } from '@/entities/contest/hooks/useContestParams';
 import { UppercaseLetter } from '@/shared/types';
+import { TableColumnsType } from 'antd/lib';
 
 interface FixedDataType {
   key: React.Key;
@@ -46,8 +47,8 @@ export const ContestMonitor = () => {
 
   let tasksList = new Set<UppercaseLetter>();
 
-  for (let user of table) {
-    for (let problem of user.problems) {
+  for (const user of table) {
+    for (const problem of user.problems) {
       tasksList.add(problem.level);
     }
   }
@@ -55,8 +56,8 @@ export const ContestMonitor = () => {
   // Подсчёт сколько человек решило задачу
   const countAmountOfSolved = (letter: UppercaseLetter) => {
     let sum = 0;
-    for (let user of table) {
-      for (let problem of user.problems) {
+    for (const user of table) {
+      for (const problem of user.problems) {
         if (problem.level === letter) {
           sum++;
           break;
@@ -109,7 +110,7 @@ export const ContestMonitor = () => {
       problems.map(({ level, value, solutionDate }) => {
         return [
           `${level}task`,
-          <Flex vertical justify="center" align="center">
+          <Flex vertical justify="center" align="center" key={level}>
             <div>{value}</div>
             <div className={styles.resolveTime}>{formatTime(solutionDate)}</div>
           </Flex>,
