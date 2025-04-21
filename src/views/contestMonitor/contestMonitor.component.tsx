@@ -26,7 +26,7 @@ export const ContestMonitor = () => {
       title: '',
       dataIndex: 'userIndex',
       fixed: true,
-      width: 55,
+      width: 56,
     },
     {
       title: 'Положение участников',
