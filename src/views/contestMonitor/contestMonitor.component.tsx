@@ -4,8 +4,8 @@ import { Avatar, Flex, Table } from 'antd';
 import styles from './contestMonitor.module.scss';
 import { useGetContestMonitorQuery } from '@/entities/contest';
 import { useContestParams } from '@/entities/contest/hooks/useContestParams';
-import { UppercaseLetter } from '@/shared/types';
-import { TableColumnsType } from 'antd/lib';
+import type { UppercaseLetter } from '@/shared/types';
+import type { TableColumnsType } from 'antd';
 
 interface FixedDataType {
   key: React.Key;
@@ -45,7 +45,7 @@ export const ContestMonitor = () => {
     },
   ];
 
-  let tasksList = new Set<UppercaseLetter>();
+  const tasksList = new Set<UppercaseLetter>();
 
   for (const user of table) {
     for (const problem of user.problems) {
