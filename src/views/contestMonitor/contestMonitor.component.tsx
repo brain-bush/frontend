@@ -8,8 +8,8 @@ import {
 } from '@/entities/contest';
 import type { UppercaseLetter } from '@/shared/types';
 import type { TableColumnsType } from 'antd';
+import type { ContestMonitorTableFixedData } from './contestMonitor.types';
 import Text from 'antd/es/typography/Text';
-import { ContestMonitorTableFixedData } from './contestMonitor.types';
 
 export const ContestMonitor = () => {
   const { contestId } = useContestParams();
