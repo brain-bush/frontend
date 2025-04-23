@@ -2,16 +2,14 @@
 
 import { Avatar, Flex, Table } from 'antd';
 import styles from './contestMonitor.module.scss';
-import { useGetContestMonitorQuery } from '@/entities/contest';
-import { useContestParams } from '@/entities/contest/hooks/useContestParams';
+import {
+  useGetContestMonitorQuery,
+  useContestParams,
+} from '@/entities/contest';
 import type { UppercaseLetter } from '@/shared/types';
 import type { TableColumnsType } from 'antd';
-
-interface FixedDataType {
-  key: React.Key;
-  nickname: string;
-  avatar: string;
-}
+import Text from 'antd/es/typography/Text';
+import { ContestMonitorTableFixedData } from './contestMonitor.types';
 
 export const ContestMonitor = () => {
   const { contestId } = useContestParams();
@@ -22,7 +20,7 @@ export const ContestMonitor = () => {
     return null;
   }
 
-  const fixedColumns: TableColumnsType<FixedDataType> = [
+  const fixedColumns: TableColumnsType<ContestMonitorTableFixedData> = [
     {
       title: '',
       dataIndex: 'userIndex',
@@ -38,7 +36,7 @@ export const ContestMonitor = () => {
         return (
           <Flex align="center" gap={8}>
             <Avatar src={data.avatar}></Avatar>
-            <div>{nickname}</div>
+            <Text>{nickname}</Text>
           </Flex>
         );
       },
@@ -78,10 +76,10 @@ export const ContestMonitor = () => {
           className={styles.taskColumns}
           justify="space-around"
           align="center">
-          <div>{taskLetter}</div>
-          <div>
+          <Text>{taskLetter}</Text>
+          <Text>
             {countAmountOfSolved(taskLetter)}/{table.length}
-          </div>
+          </Text>
         </Flex>
       ),
       dataIndex: `${taskLetter}task`,
@@ -89,12 +87,12 @@ export const ContestMonitor = () => {
     });
   });
 
+  // Форматироавние таймера, чтобы показывал только часы с минутами
   function formatTime(isoDateString: string): string {
     const date = new Date(isoDateString);
     const hours = date.getHours();
     const minutes = date.getMinutes();
 
-    // Format minutes to always have 2 digits (e.g., '05' instead of '5')
     const formattedMinutes = minutes < 10 ? `0${minutes}` : minutes;
 
     return `${hours}:${formattedMinutes}`;
@@ -111,8 +109,10 @@ export const ContestMonitor = () => {
         return [
           `${level}task`,
           <Flex vertical justify="center" align="center" key={level}>
-            <div>{value}</div>
-            <div className={styles.resolveTime}>{formatTime(solutionDate)}</div>
+            <Text>{value}</Text>
+            <Text className={styles.resolveTime}>
+              {formatTime(solutionDate)}
+            </Text>
           </Flex>,
         ];
       })
@@ -125,8 +125,7 @@ export const ContestMonitor = () => {
   return (
     <div className={styles.container}>
       <Flex vertical gap="small">
-        <Table<FixedDataType>
-          className={styles.customTable}
+        <Table<ContestMonitorTableFixedData>
           columns={fixedColumns}
           dataSource={fixedDataSource}
           pagination={false}
@@ -137,20 +136,22 @@ export const ContestMonitor = () => {
               <Table.Summary.Row>
                 <Table.Summary.Cell index={0}></Table.Summary.Cell>
                 <Table.Summary.Cell index={1}>
-                  <div>Количество решивших</div>
-                  <div className={styles.attemptersCount}>
-                    Количество попытавшихся
-                  </div>
+                  <Flex vertical>
+                    <Text>Количество решивших</Text>
+                    <Text className={styles.attemptersCount}>
+                      Количество попытавшихся
+                    </Text>
+                  </Flex>
                 </Table.Summary.Cell>
                 {/* Последняя строка */}
                 {sortedTaskList.map((item) => (
-                  <Table.Summary.Cell index={item.indexOf(item)} key={item}>
+                  <Table.Summary.Cell index={item.indexOf(item) + 2} key={item}>
                     <Flex vertical>
-                      <div>{`${countAmountOfSolved(item)}`}</div>
-                      <div
+                      <Text>{`${countAmountOfSolved(item)}`}</Text>
+                      <Text
                         className={
                           styles.attemptersCount
-                        }>{`${table.length}`}</div>
+                        }>{`${table.length}`}</Text>
                     </Flex>
                   </Table.Summary.Cell>
                 ))}

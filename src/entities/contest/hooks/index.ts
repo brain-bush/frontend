@@ -1,1 +1,1 @@
-export { useProblemIdParams } from './useContestParams';
+export { useContestParams } from "./useContestParams";
