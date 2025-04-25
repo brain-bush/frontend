@@ -1,1 +1,1 @@
-export { useContestParams } from "./useContestParams";
+export { useContestParams } from './useContestParams';
