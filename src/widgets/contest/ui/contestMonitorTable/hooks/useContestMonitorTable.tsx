@@ -1,0 +1,146 @@
+'use client';
+
+import type { TableColumnsType } from 'antd';
+import type { ContestMonitorTableFixedData } from '../types';
+import { Avatar, Flex } from 'antd';
+import { CenteredCell } from '@/shared/ui';
+import {
+  useGetContestMonitorQuery,
+  useContestParams,
+  useGetContestQuery,
+} from '@/entities/contest';
+import { getFormattedProblemSolutionTime } from '@/entities/problem';
+import Text from 'antd/es/typography/Text';
+
+export const useContestMonitorTable = () => {
+  const { contestId } = useContestParams();
+
+  const { data: monitor } = useGetContestMonitorQuery(contestId);
+  const { data: contest } = useGetContestQuery(contestId);
+
+  if (!monitor || !contest) {
+    return null;
+  }
+
+  const { users, problemsSummary } = monitor;
+
+  const fixedColumns: TableColumnsType<ContestMonitorTableFixedData> = [
+    {
+      title: '',
+      dataIndex: 'userIndex',
+      fixed: true,
+      width: 56,
+      render(index) {
+        return (
+          <CenteredCell>
+            <Text>{index}</Text>
+          </CenteredCell>
+        );
+      },
+    },
+    {
+      title: (
+        <CenteredCell>
+          <Text type="secondary" style={{ fontWeight: '400' }}>
+            Положение участников
+          </Text>
+        </CenteredCell>
+      ),
+      dataIndex: 'nickname',
+      fixed: true,
+      width: 237,
+      render(nickname, data) {
+        return (
+          <Flex align="center" gap="small">
+            <Avatar src={data.avatar}></Avatar>
+            <Text>{nickname}</Text>
+          </Flex>
+        );
+      },
+    },
+  ];
+
+  // Pushing problems columns
+  problemsSummary.forEach((problemSummary) => {
+    const level = problemSummary.level;
+
+    fixedColumns.push({
+      title: (
+        <CenteredCell>
+          <Text type="secondary" style={{ fontWeight: '400' }}>
+            {level}
+          </Text>
+        </CenteredCell>
+      ),
+      dataIndex: `problem${level}`,
+      width: 150,
+    });
+  });
+
+  // Pushing last 2 columns (score and penalty)
+  fixedColumns.push({
+    title: (
+      <Text type="secondary" style={{ fontWeight: '400' }}>
+        Очки
+      </Text>
+    ),
+    align: 'center',
+    dataIndex: 'score',
+    width: 90,
+    render(value) {
+      return (
+        <CenteredCell>
+          <Text>{value}</Text>
+        </CenteredCell>
+      );
+    },
+  });
+  fixedColumns.push({
+    title: (
+      <Text type="secondary" style={{ fontWeight: '400' }}>
+        Штраф
+      </Text>
+    ),
+    align: 'center',
+    dataIndex: 'penalty',
+    width: 90,
+    render() {
+      return (
+        <CenteredCell>
+          <Text>{'-'}</Text>
+        </CenteredCell>
+      );
+    },
+  });
+
+  // Data for solutions (rows)
+  const fixedDataSource = users.map(({ nickname, avatar, problems }, i) => ({
+    key: i,
+    userIndex: i + 1,
+    nickname,
+    avatar,
+    ...Object.fromEntries(
+      problems.map(({ level, score, solutionDate }) => {
+        return [
+          `problem${level}`,
+          <Flex
+            vertical
+            justify="center"
+            align="center"
+            key={`problem${level}`}>
+            <Text>{score}</Text>
+            <Text type="secondary">
+              {getFormattedProblemSolutionTime(contest.start, solutionDate)}
+            </Text>
+          </Flex>,
+        ];
+      })
+    ),
+  }));
+
+  return {
+    columns: fixedColumns,
+    dataSource: fixedDataSource,
+    problemsSummary,
+  };
+};
