@@ -6,20 +6,19 @@ import Sider from 'antd/es/layout/Sider';
 import styles from './generalLayout.module.scss';
 
 export const GeneralLayout = ({
-  sider,
-  siderType = 'left',
+  sider = {},
   width = 'xl',
   children,
   className,
 }: GeneralLayoutProps) => {
-  const hasSider = Boolean(sider);
+  const hasSider = Boolean(sider.toRender);
 
   return (
     <Layout
       hasSider={hasSider}
       className={cn(
         styles.container,
-        styles[siderType],
+        sider.type && styles[sider.type],
         styles[width],
         className
       )}>
@@ -29,7 +28,7 @@ export const GeneralLayout = ({
           className={styles.sider}
           collapsed
           collapsedWidth={296}>
-          {sider}
+          {sider.toRender}
         </Sider>
       )}
       <Content>{children}</Content>

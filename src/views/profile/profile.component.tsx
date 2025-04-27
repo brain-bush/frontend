@@ -3,7 +3,7 @@ import { GeneralLayout } from '@/shared/ui';
 
 export const Profile = () => {
   return (
-    <GeneralLayout sider={<UserInfo />} siderType="left">
+    <GeneralLayout sider={{ toRender: <UserInfo />, type: 'left' }}>
       <UserAnalytics />
     </GeneralLayout>
   );
