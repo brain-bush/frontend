@@ -1,26 +1,33 @@
 import type { GetContestMonitorResponse } from '../types';
 import { uppercaseLetters } from '@/shared/constants';
+import type { UppercaseLetter } from '@/shared/types';
 import { faker } from '@faker-js/faker';
 
-export const mockGetContestMonitorResponse = (): GetContestMonitorResponse =>
-  Array.from({ length: faker.number.int({ max: 50 }) }, () => {
-    const problemLevels = Array.from(
-      { length: faker.number.int({ min: 1, max: 12 }) },
-      () => faker.helpers.arrayElement(uppercaseLetters)
-    );
+export const mockGetContestMonitorResponse = (): GetContestMonitorResponse => {
+  const problemLevels = Array.from(
+    { length: faker.number.int({ min: 5, max: 18 }) },
+    () => faker.helpers.arrayElement(uppercaseLetters)
+  );
+  const problemLevelsSet = new Set<UppercaseLetter>(problemLevels);
+  const problemLevelsUnique = Array.from(problemLevelsSet);
 
-    return {
-      nickname: faker.internet.displayName(),
-      avatar: faker.image.avatar(),
-      problems: problemLevels.map((level) => ({
-        level,
-        value: faker.number.int({ max: 99999 }),
-        solutionDate: faker.date.past().toISOString(),
-      })),
-      totalProblemStats: problemLevels.map((level) => ({
-        level,
-        solvers: faker.number.int({ max: 9999 }),
-        attempters: faker.number.int({ max: 9999 }),
-      })),
-    };
-  });
+  return {
+    users: Array.from({ length: faker.number.int({ max: 50 }) }, () => {
+      return {
+        nickname: faker.internet.displayName(),
+        avatar: faker.image.avatar(),
+        problems: problemLevelsUnique.map((level) => ({
+          level,
+          score: faker.number.int({ max: 99999 }),
+          solutionDate: faker.date.past().toISOString(),
+        })),
+        totalScore: faker.number.int({ max: 99999 }),
+      };
+    }),
+    problemsSummary: problemLevelsUnique.map((level) => ({
+      level,
+      solvers: faker.number.int({ max: 9999 }),
+      attempters: faker.number.int({ max: 9999 }),
+    })),
+  };
+};
