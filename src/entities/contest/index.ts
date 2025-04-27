@@ -1,6 +1,8 @@
 export type {
   Contest,
   ContestForList,
+  ContestMonitorUser,
+  ContestMonitorProblemSummary,
   ContestParams,
   ContestParamsWrapper,
   GetContestMonitorRequest,
@@ -15,6 +17,7 @@ export {
   CONTEST_REDUCER_API_PATH,
   contestApi,
   useGetContestMonitorQuery,
+  useGetContestQuery,
 } from './api';
 
 export {
