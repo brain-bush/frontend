@@ -44,3 +44,5 @@ export {
 } from './constants';
 
 export { LanguageDropdown, CodeExample } from './ui';
+
+export { getFormattedProblemSolutionTime } from './lib';
