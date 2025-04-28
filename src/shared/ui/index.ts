@@ -14,3 +14,4 @@ export { SuccessAlert } from './successAlert';
 export { CodeEditor } from './codeEditor';
 export { Loader } from './loader';
 export { BackLink } from './backLink';
+export { CenteredCell } from './centeredCell';

@@ -1,6 +1,10 @@
 import { GeneralLayout } from '@/shared/ui';
-// import styles from './contests.module.scss';
+import { ContestMonitorTable } from '@/widgets/contest';
 
 export const ContestMonitor = () => {
-  return <GeneralLayout></GeneralLayout>;
+  return (
+    <GeneralLayout width="xxl">
+      <ContestMonitorTable />
+    </GeneralLayout>
+  );
 };
