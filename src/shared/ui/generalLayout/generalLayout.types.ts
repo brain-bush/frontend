@@ -1,7 +1,9 @@
 import type { DefaultProps } from '../../types';
 
 export type GeneralLayoutProps = DefaultProps & {
-  sider?: React.ReactNode;
-  siderType?: 'left' | 'right';
-  width?: 'xxl' | 'xl';
+  sider?: {
+    toRender?: React.ReactNode;
+    type?: 'left' | 'right';
+  };
+  width?: 'xxl' | 'xl' | 'full';
 };
