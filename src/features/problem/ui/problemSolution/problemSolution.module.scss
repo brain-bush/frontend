@@ -1,0 +1,38 @@
+@use '../../../../shared/styles/mixins' as mixins;
+
+.container {
+  min-height: 48px;
+  flex-shrink: 0;
+}
+
+.iconText {
+  color: #000;
+}
+
+.element {
+  padding-inline: 20px;
+}
+
+.iconWrapper {
+  height: 24px;
+  svg {
+    @include mixins.size(24px);
+  }
+}
+
+.checkResult {
+  width: 62px;
+  flex-shrink: 0;
+}
+
+.checkResultText {
+  white-space: nowrap;
+}
+
+.message {
+  padding-block: 4px;
+}
+
+.date {
+  white-space: nowrap;
+}

@@ -15,5 +15,6 @@ export type { ContestParams, ContestParamsWrapper } from './params';
 export type { ContestForList } from './contestForList';
 export type { Contest } from './contest';
 export type { ContestStatus } from './contestStatus';
+export type { ContestId } from './contestId';
 export type { ContestMonitorUser } from './contestMonitorUser';
 export type { ContestMonitorProblemSummary } from './contestMonitorProblemSummary';
