@@ -1,6 +1,11 @@
 export type { ProfileParamsWrapper, GetUserProfileResponse } from './types';
 
-export { UserActivity, RatingHistory, SolvedProblemsCount } from './ui';
+export {
+  UserActivity,
+  RatingHistory,
+  SolvedProblemsCount,
+  LogoutBtn,
+} from './ui';
 
 export { mockGetUserProfileResponse } from './mock';
 
