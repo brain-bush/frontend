@@ -21,5 +21,6 @@ export const ROUTER_PATHS = {
     INDEX: (id: string) => joinPaths(CONTEST_ROUTER_SEGMENT, id),
     PROBLEM: (contestId: string, problemLevel: UppercaseLetter) =>
       joinPaths(CONTEST_ROUTER_SEGMENT, contestId, 'problem', problemLevel),
+    MONITOR: (id: string) => joinPaths(CONTEST_ROUTER_SEGMENT, id, 'monitor'),
   },
 } as const;

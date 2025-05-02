@@ -24,3 +24,29 @@ export const SecondaryButtonConfigProvider = ({ children }: DefaultProps) => {
     </ConfigProvider>
   );
 };
+
+export const InversedSecondaryButtonConfigProvider = ({
+  children,
+}: DefaultProps) => {
+  return (
+    <ConfigProvider
+      theme={{
+        token: {},
+        components: {
+          Button: {
+            defaultBg: '#d8d8d8',
+            defaultHoverBg: '#d8d8d8',
+            defaultActiveBg: '#d8d8d8',
+            defaultColor: 'rgba(0, 0, 0, 0.88)',
+            defaultHoverColor: 'rgba(0, 0, 0, 0.88)',
+            defaultActiveColor: 'rgba(0, 0, 0, 0.88)',
+            defaultHoverBorderColor: 'none',
+            defaultActiveBorderColor: 'none',
+            colorTextDisabled: 'rgba(0, 0, 0, 0.5)',
+          },
+        },
+      }}>
+      {children}
+    </ConfigProvider>
+  );
+};
