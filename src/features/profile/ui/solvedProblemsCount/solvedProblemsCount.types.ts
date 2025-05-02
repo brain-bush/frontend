@@ -1,5 +1,5 @@
-import type { Problems } from '@/entities/user';
+import type { ProblemsUserMetric } from '@/entities/user';
 
 export type SolvedProblemsCountProps = {
-  problems: Problems;
+  problems: ProblemsUserMetric;
 };
