@@ -1,0 +1,1 @@
+export { getTimerStr } from './getTimerStr';

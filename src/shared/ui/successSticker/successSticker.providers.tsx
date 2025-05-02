@@ -1,7 +1,7 @@
 import type { DefaultProps } from '../../types';
 import { ConfigProvider } from 'antd';
 
-export const SuccessAlertConfigProvider = ({ children }: DefaultProps) => {
+export const SuccessStickerConfigProvider = ({ children }: DefaultProps) => {
   return (
     <ConfigProvider
       theme={{
