@@ -1,0 +1,22 @@
+@use '../../../../shared/styles/mixins' as mixins;
+
+.container.container {
+  @include mixins.card($padding: 8px 12px);
+}
+
+.toBackBtnIconText {
+  color: #000;
+}
+
+.startCol {
+  justify-self: start;
+}
+
+.centerCol {
+  justify-self: center;
+}
+
+.endCol {
+  justify-self: end;
+  text-align: end;
+}

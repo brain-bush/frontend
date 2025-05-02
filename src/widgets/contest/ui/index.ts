@@ -1,2 +1,3 @@
-export { ContestHeaderPanel } from './contestHeaderPanel';
 export { ContestMonitorTable } from './contestMonitorTable';
+export { ContestPanel } from './contestPanel';
+export { ContestsPanel } from './contestsPanel';

@@ -1,7 +1,6 @@
 import { Content, Footer } from 'antd/es/layout/layout';
-import { AuthHeader } from '@/widgets/authHeader';
-import { LoginPanel } from '@/widgets/loginPanel';
-import { OauthPanel } from '@/features/oauth';
+import { AuthHeader, LoginPanel } from '@/widgets/auth';
+import { OauthPanel } from '@/features/auth';
 
 export const Login = () => {
   return (
