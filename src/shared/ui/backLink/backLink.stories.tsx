@@ -1,17 +1,17 @@
 import type { Meta, StoryObj } from '@storybook/react';
-import { BackToContestLink } from './backLink.component';
+import { BackLink } from './backLink.component';
 
 const meta = {
-  component: BackToContestLink,
+  component: BackLink,
   title: 'Features/Contest/BackLink',
   tags: ['autodocs'],
   parameters: {
     layout: 'centered',
   },
   args: {},
-} satisfies Meta<typeof BackToContestLink>;
+} satisfies Meta<typeof BackLink>;
 
 export default meta;
-type Story = StoryObj<typeof BackToContestLink>;
+type Story = StoryObj<typeof BackLink>;
 
 export const Default: Story = {};
