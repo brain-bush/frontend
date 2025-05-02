@@ -14,6 +14,7 @@ import {
   KEEP_UNUSED_DATA_FOR,
 } from './constants';
 import { baseQuery, createApiRequest, METHODS } from '@/shared/api';
+import { isProduction } from '@/shared/constants';
 
 const CONTEST_TAG_TYPES = Object.values(CONTEST_TAGS);
 
@@ -67,13 +68,13 @@ export const contestApi = createApi({
           url: CONTEST_API_PATHS.CONTEST.REGISTER_USER(contestId.toString()),
           method: METHODS.POST,
         }),
-      // закомментировать если данные моковые
-      invalidatesTags: () => [
-        {
-          type: CONTEST_TAGS.CONTESTS_LIST,
-        },
-      ],
-      // закомментировать если данные моковые
+      invalidatesTags: isProduction
+        ? [
+            {
+              type: CONTEST_TAGS.CONTESTS_LIST,
+            },
+          ]
+        : undefined,
       onQueryStarted(contestId, { dispatch, queryFulfilled }) {
         const patchResult = dispatch(
           contestApi.util.updateQueryData(
