@@ -20,16 +20,15 @@ export const CodeExample = ({
     }
   };
   return (
-    <div className={cn(styles.container, className)}>;
-
+    <div className={cn(styles.container, className)}>
+      ;
       <div className={styles.title}>
-
-        <Flex justify="space-between" align="center">{title}
+        <Flex justify="space-between" align="center">
+          {title}
           <Button
             type="text"
             icon={<CopyOutlined />}
-            onClick={handleCopy}>
-          </Button>
+            onClick={handleCopy}></Button>
         </Flex>
       </div>
       <div ref={contentRef} className={styles.content}>
