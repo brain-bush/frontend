@@ -1,4 +1,4 @@
-'use client'
+'use client';
 
 import type { CodeExampleProps } from './codeExample.types';
 import { cn } from '@/shared/lib';
@@ -21,12 +21,20 @@ export const CodeExample = ({
   };
   return (
     <div className={cn(styles.container, className)}>;
+
       <div className={styles.title}>
+
         <Flex justify="space-between" align="center">{title}
-          <Button type="text" icon={<CopyOutlined />} onClick={handleCopy}></Button>
+          <Button
+            type="text"
+            icon={<CopyOutlined />}
+            onClick={handleCopy}>
+          </Button>
         </Flex>
       </div>
-      <div ref={contentRef} className={styles.content}>{children}</div>
+      <div ref={contentRef} className={styles.content}>
+        {children}
+      </div>
     </div>
   );
 };
