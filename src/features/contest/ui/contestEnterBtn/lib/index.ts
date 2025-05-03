@@ -1,0 +1,1 @@
+export { getContestEnterBtnLabel } from './getContestEnterBtnLabel';

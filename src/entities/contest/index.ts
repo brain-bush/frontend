@@ -4,6 +4,8 @@ export type {
   ContestMonitorUser,
   ContestMonitorProblemSummary,
   ContestParams,
+  ContestStatus,
+  ContestId,
   ContestParamsWrapper,
   GetContestMonitorRequest,
   GetContestMonitorResponse,
@@ -18,6 +20,8 @@ export {
   contestApi,
   useGetContestMonitorQuery,
   useGetContestQuery,
+  useGetContestsListQuery,
+  registerUserForContestMutation,
 } from './api';
 
 export {
@@ -26,4 +30,6 @@ export {
   mockGetContestsListResponse,
 } from './mock';
 
-export { useContestParams } from './hooks';
+export { useContestParams, useContest } from './hooks';
+
+export { ContestMonitorLink, ContestTitle } from './ui';

@@ -6,7 +6,10 @@ const inter = Inter({
   subsets: ['latin'],
 });
 
-const courierPrime = Courier_Prime({ weight: '400' });
+const courierPrime = Courier_Prime({
+  weight: '400',
+  subsets: ['latin'],
+});
 
 export const FontsProvider = ({ children }: DefaultProps) => {
   return (

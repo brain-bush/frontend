@@ -6,3 +6,4 @@ export { getWordWithNumber } from './getWordWithNumber';
 export { cn } from './cn';
 export { getSecondsByDate } from './getSecondsByDate';
 export { getDurationParts } from './getDurationParts';
+export { getFormattedDateTime } from './getFormattedDateTime';

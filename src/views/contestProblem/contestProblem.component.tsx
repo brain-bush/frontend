@@ -1,6 +1,6 @@
 import { Flex } from 'antd';
 import { GeneralLayout } from '@/shared/ui';
-import { ContestHeaderPanel } from '@/widgets/contest';
+import { ContestHeaderPanel } from '@/features/contest';
 import { Problem } from '@/widgets/problem';
 import styles from './contestProblem.module.scss';
 
