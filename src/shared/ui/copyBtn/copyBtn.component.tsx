@@ -1,6 +1,6 @@
 import { CopyOutlined } from '@ant-design/icons';
 import { Button } from 'antd';
-import { CopyButtonProps } from './copyBtn.types';
+import type { CopyButtonProps } from './copyBtn.types';
 
 export const CopyBtn = ({ handler }: CopyButtonProps) => {
   return (
