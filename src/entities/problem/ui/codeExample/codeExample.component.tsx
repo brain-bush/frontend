@@ -4,8 +4,8 @@ import type { CodeExampleProps } from './codeExample.types';
 import { cn } from '@/shared/lib';
 import styles from './codeExample.module.scss';
 import { useRef } from 'react';
-import { Button, Flex } from 'antd';
-import { CopyOutlined } from '@ant-design/icons';
+import { Flex } from 'antd';
+import { CopyBtn } from '@/shared/ui/copyBtn';
 
 export const CodeExample = ({
   title,
@@ -21,14 +21,10 @@ export const CodeExample = ({
   };
   return (
     <div className={cn(styles.container, className)}>
-      ;
       <div className={styles.title}>
         <Flex justify="space-between" align="center">
           {title}
-          <Button
-            type="text"
-            icon={<CopyOutlined />}
-            onClick={handleCopy}></Button>
+          <CopyBtn handler={handleCopy} />
         </Flex>
       </div>
       <div ref={contentRef} className={styles.content}>
