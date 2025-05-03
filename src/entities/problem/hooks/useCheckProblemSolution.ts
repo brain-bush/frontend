@@ -22,7 +22,6 @@ export const useCheckProblemSolution = (
       languageId,
       date: new Date().toISOString(),
     };
-    console.log(request);
 
     dispatch(checkProblemSolutionMutation(request));
   }, [dispatch, code, languageId, contestId, problemLevel]);

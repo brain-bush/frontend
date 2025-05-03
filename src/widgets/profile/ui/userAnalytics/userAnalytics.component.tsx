@@ -2,11 +2,13 @@
 
 import type { UserAnalyticsProps } from './userAnalytics.types';
 import { Flex } from 'antd';
-import { UserActivity } from '@/features/profile';
-import { SolvedProblemsCount } from '@/features/profile/ui/solvedProblemsCount';
-import { RatingHistory } from '@/features/profile/ui/ratingHistory';
-import { useGetUserProfileQuery } from '@/features/profile/api';
-import { useProfileParams } from '@/features/profile/hooks';
+import {
+  UserActivity,
+  SolvedProblemsCount,
+  RatingHistory,
+  useGetUserProfileQuery,
+  useProfileParams,
+} from '@/features/profile';
 
 export const UserAnalytics = ({ className }: UserAnalyticsProps) => {
   const { nickname } = useProfileParams();

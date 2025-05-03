@@ -1,5 +1,5 @@
 import { ContestProblem } from '@/views/contestProblem';
 
-export default function LoginPage() {
+export default function ContestProblemPage() {
   return <ContestProblem />;
 }

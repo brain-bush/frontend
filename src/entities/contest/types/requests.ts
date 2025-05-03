@@ -1,6 +1,4 @@
-import type { Contest } from './contest';
-
-export type ContestId = Contest['contestId'];
+import type { ContestId } from './contestId';
 
 export type GetContestRequest = ContestId;
 

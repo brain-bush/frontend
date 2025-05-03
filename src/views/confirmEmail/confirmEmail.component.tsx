@@ -1,5 +1,4 @@
-import { AuthHeader } from '@/widgets/authHeader';
-import { ConfirmEmailPanel } from '@/widgets/confirmEmailPanel';
+import { AuthHeader, ConfirmEmailPanel } from '@/widgets/auth';
 import { Content } from 'antd/es/layout/layout';
 
 export const ConfirmEmail = () => {

@@ -1,7 +1,23 @@
 'use client';
 
-// import styles from './contests.module.scss';
+import { GeneralLayout } from '@/shared/ui';
+import { ContestsPanel } from '@/widgets/contest';
 
 export const Contests = () => {
-  return <></>;
+  return (
+    <GeneralLayout
+      sider={{
+        toRender: (
+          <div
+            style={{
+              height: 'calc(100dvh - 24px - 24px - 16px - 16px)',
+            }}>
+            Здесь будет рейтинг
+          </div>
+        ),
+        type: 'right',
+      }}>
+      <ContestsPanel />
+    </GeneralLayout>
+  );
 };

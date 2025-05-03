@@ -1,1 +1,7 @@
-export { YandexSvg, VkSvg } from './svg';
+export {
+  YandexSvg,
+  VkSvg,
+  ErrorSquareSvg,
+  SuccessSquareSvg,
+  QuestionSquareSvg,
+} from './svg';
