@@ -3,14 +3,16 @@
 import type { UserInfoProps } from './userInfo.types';
 import { Flex } from 'antd';
 import { EditProfileBtn, UserInfoCard, UserSocialsList } from '@/entities/user';
-import { useIsCurrentUser, useProfileParams } from '@/features/profile/hooks';
-import { useGetUserProfileQuery } from '@/features/profile/api';
+import {
+  useIsCurrentUser,
+  useProfileParams,
+  useGetUserProfileQuery,
+} from '@/features/profile';
 
 export const UserInfo = ({ className }: UserInfoProps) => {
   const { nickname } = useProfileParams();
   const { data, isSuccess } = useGetUserProfileQuery(nickname);
   const isCurrentUser = useIsCurrentUser();
-
   if (!isSuccess || !data) return null;
 
   const { user } = data;

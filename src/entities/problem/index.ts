@@ -44,6 +44,12 @@ export {
   PROBLEM_SEARCH_PARAMS,
 } from './constants';
 
-export { LanguageDropdown, CodeExample } from './ui';
+export {
+  LanguageDropdown,
+  CodeExample,
+  ProblemCard,
+  ProblemDifficultyTag,
+  ProblemSolutionStatusSticker,
+} from './ui';
 
-export { getFormattedProblemSolutionTime } from './lib';
+export { getFormattedProblemSolutionTime, getProblemDiffculty } from './lib';

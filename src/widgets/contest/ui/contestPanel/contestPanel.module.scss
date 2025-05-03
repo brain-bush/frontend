@@ -1,0 +1,22 @@
+@use '../../../../shared/styles/mixins' as mixins;
+
+.container.container {
+  @include mixins.card($padding: 0);
+}
+
+.main {
+  padding: 32px;
+  padding-bottom: 8px;
+  scrollbar-gutter: stable;
+
+  height: calc(100dvh - 24px - 24px - 1px - 56px);
+  overflow-y: auto;
+}
+
+.divider {
+  margin-block: 0;
+}
+
+.footer {
+  padding: 16px;
+}

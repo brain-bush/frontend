@@ -1,1 +1,4 @@
-export { SecondaryButtonConfigProvider } from './button.providers';
+export {
+  SecondaryButtonConfigProvider,
+  InversedSecondaryButtonConfigProvider,
+} from './button.providers';

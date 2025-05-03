@@ -87,10 +87,10 @@ export const useContestMonitorTable = () => {
     align: 'center',
     dataIndex: 'score',
     width: 90,
-    render(value) {
+    render(_, data) {
       return (
         <CenteredCell>
-          <Text>{value}</Text>
+          <Text>{data.totalScore}</Text>
         </CenteredCell>
       );
     },
@@ -114,29 +114,35 @@ export const useContestMonitorTable = () => {
   });
 
   // Data for solutions (rows)
-  const fixedDataSource = users.map(({ nickname, avatar, problems }, i) => ({
-    key: i,
-    userIndex: i + 1,
-    nickname,
-    avatar,
-    ...Object.fromEntries(
-      problems.map(({ level, score, solutionDate }) => {
-        return [
-          `problem${level}`,
-          <Flex
-            vertical
-            justify="center"
-            align="center"
-            key={`problem${level}`}>
-            <Text>{score}</Text>
-            <Text type="secondary">
-              {getFormattedProblemSolutionTime(contest.start, solutionDate)}
-            </Text>
-          </Flex>,
-        ];
-      })
-    ),
-  }));
+  const fixedDataSource = users.map(
+    ({ nickname, avatar, problems, totalScore }, i) => ({
+      key: i,
+      userIndex: i + 1,
+      nickname,
+      avatar,
+      totalScore,
+      ...Object.fromEntries(
+        problems.map(({ level, score, solutionDate }) => {
+          const solutionTime = getFormattedProblemSolutionTime(
+            new Date(contest.start),
+            new Date(solutionDate)
+          );
+
+          return [
+            `problem${level}`,
+            <Flex
+              vertical
+              justify="center"
+              align="center"
+              key={`problem${level}`}>
+              <Text>{score}</Text>
+              <Text type="secondary">{solutionTime}</Text>
+            </Flex>,
+          ];
+        })
+      ),
+    })
+  );
 
   return {
     columns: fixedColumns,

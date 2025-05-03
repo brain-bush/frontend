@@ -1,5 +1,7 @@
 import type { TabsProps } from 'antd';
-import { ProblemDescription, ProblemSolutionsPanel } from '../../';
+import { ProblemDescription } from '../../problemDescription';
+import { ProblemSolutionsPanel } from '../../problemSolutionsPanel';
+
 import styles from '../problemTabsPanel.module.scss';
 
 export const tabsItems: TabsProps['items'] = [

@@ -1,3 +1,21 @@
+import { GeneralLayout } from '@/shared/ui';
+import { ContestPanel } from '@/widgets/contest';
+
 export const Contest = () => {
-  return <></>;
+  return (
+    <GeneralLayout
+      sider={{
+        toRender: (
+          <div
+            style={{
+              height: 'calc(100dvh - 24px - 24px - 16px - 16px)',
+            }}>
+            Здесь будет чат с организатором
+          </div>
+        ),
+        type: 'right',
+      }}>
+      <ContestPanel />
+    </GeneralLayout>
+  );
 };

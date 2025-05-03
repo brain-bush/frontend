@@ -1,12 +1,11 @@
-import type { ISODate } from '@/shared/types';
 import { getSecondsByDate, getDurationParts } from '@/shared/lib';
 
 export const getFormattedProblemSolutionTime = (
-  first: ISODate,
-  second: ISODate
+  first: Date,
+  second: Date
 ): string => {
-  const firstSeconds = getSecondsByDate(new Date(first));
-  const secondSeconds = getSecondsByDate(new Date(second));
+  const firstSeconds = getSecondsByDate(first);
+  const secondSeconds = getSecondsByDate(second);
 
   const differrence = Math.abs(firstSeconds - secondSeconds);
   const { hours, minutes } = getDurationParts(differrence);

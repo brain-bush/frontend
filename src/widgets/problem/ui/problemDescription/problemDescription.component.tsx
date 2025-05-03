@@ -1,9 +1,9 @@
 'use client';
 
 import { Divider, Flex, Tag } from 'antd';
-import { SuccessAlert } from '@/shared/ui';
+import { SuccessSticker } from '@/shared/ui';
 import { CodeExample, useProblem } from '@/entities/problem';
-import { ProblemDifficultyTag } from '@/features/problemDifficultyTag';
+import { ProblemDifficultyTag } from '@/entities/problem/ui/problemDifficultyTag';
 import Paragraph from 'antd/es/typography/Paragraph';
 import Title from 'antd/es/typography/Title';
 import styles from './problemDescription.module.scss';
@@ -25,7 +25,7 @@ export const ProblemDescription = () => {
         <Title level={3} className={styles.problemTitle}>
           {title}
         </Title>
-        {problem.isSolved && <SuccessAlert />}
+        {problem.isSolved && <SuccessSticker />}
       </Flex>
       <div>
         <ProblemDifficultyTag probemDifficulty={problem.difficulty} />
