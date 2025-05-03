@@ -1,0 +1,10 @@
+@use '../../../../shared/styles/mixins' as mixins;
+
+.container {
+  height: 32px;
+  width: 32px;
+
+  svg {
+    @include mixins.size(32px);
+  }
+}

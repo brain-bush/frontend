@@ -5,7 +5,7 @@ import { getMockProblemForList } from '@/entities/problem/mock/utils';
 
 export const mockGetContestResponse = (): GetContestResponse => ({
   ...getMockContestForList(),
-  problems: Array.from({ length: faker.number.int({ min: 2, max: 6 }) }, () =>
+  problems: Array.from({ length: faker.number.int({ min: 5, max: 12 }) }, () =>
     getMockProblemForList()
   ),
 });

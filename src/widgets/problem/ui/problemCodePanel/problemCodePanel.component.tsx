@@ -15,7 +15,7 @@ import { QuestionCircleOutlined } from '@ant-design/icons';
 import { LanguageDropdown } from '@/entities/problem';
 import { CodeEditor } from '@/shared/ui';
 import { SendCodeBtnConfigProvider } from './problemCodePanel.providers';
-import { ProblemSendSolutionFileBtn } from '@/features/problemSendSolutionFile';
+import { ProblemSendSolutionFileBtn } from '@/features/problem';
 import styles from './problemCodePanel.module.scss';
 import { useSendProblemSolutionNotification } from '../../hooks';
 
@@ -63,7 +63,9 @@ export const ProblemCodePanel = () => {
             languages={problem?.acceptedLanguages || []}
             onClick={handleSelectLanguage}
           />
-          <Button icon={<QuestionCircleOutlined />}>Задать вопрос</Button>
+          <Button disabled icon={<QuestionCircleOutlined />}>
+            Задать вопрос
+          </Button>
         </Flex>
         <div className={styles.codeContainer}>
           <CodeEditor

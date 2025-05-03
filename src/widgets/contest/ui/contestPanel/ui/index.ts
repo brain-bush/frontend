@@ -1,0 +1,1 @@
+export { ContestInfo } from './contestInfo';

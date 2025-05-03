@@ -18,6 +18,7 @@ import {
 } from './constants';
 import { baseQuery } from '@/shared/api';
 import { createApiRequest, joinPaths } from '@/shared/lib';
+import { isProduction } from '@/shared/constants';
 
 const PROBLEM_TAG_TYPES = Object.values(PROBLEM_TAGS);
 
@@ -90,17 +91,17 @@ export const problemApi = createApi({
       CheckProblemSolutionRequest
     >({
       queryFn: () => ({ data: {} as CheckProblemSolutionResponse }),
-      // закомментировать если данные моковые
-      invalidatesTags: (_result, _error, solutionRequest) => [
-        {
-          type: PROBLEM_TAGS.PROBLEM_SOLUTIONS,
-          id: joinPaths(
-            solutionRequest.contestId.toString(),
-            solutionRequest.problemLevel
-          ),
-        },
-      ],
-      // закомментировать если данные моковые
+      invalidatesTags: isProduction
+        ? (_result, _error, solutionRequest) => [
+            {
+              type: PROBLEM_TAGS.PROBLEM_SOLUTIONS,
+              id: joinPaths(
+                solutionRequest.contestId.toString(),
+                solutionRequest.problemLevel
+              ),
+            },
+          ]
+        : undefined,
       async onCacheEntryAdded(
         solutionRequest,
         { dispatch, cacheDataLoaded, cacheEntryRemoved }
