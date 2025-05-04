@@ -1,9 +1,17 @@
+'use client';
+
 import { CopyOutlined } from '@ant-design/icons';
 import { Button } from 'antd';
-import type { CopyButtonProps } from './copyBtn.types';
+import type { CopyBtnProps } from './copyBtn.types';
 
-export const CopyBtn = ({ handler }: CopyButtonProps) => {
+export const CopyBtn = ({ text }: CopyBtnProps) => {
+  const handleCopy = () => {
+    if (text) {
+      navigator.clipboard.writeText(text);
+    }
+  };
+
   return (
-    <Button type="text" icon={<CopyOutlined />} onClick={handler}></Button>
+    <Button type="text" icon={<CopyOutlined />} onClick={handleCopy}></Button>
   );
 };
