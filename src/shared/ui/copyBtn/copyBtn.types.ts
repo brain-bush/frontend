@@ -1,5 +1,3 @@
-import type { MouseEventHandler } from 'react';
+import type { ButtonProps } from 'antd';
 
-export type CopyButtonProps = {
-  handler: MouseEventHandler;
-};
+export type CopyBtnProps = ButtonProps & { text: string | undefined };

@@ -19,19 +19,6 @@ import { ProblemSendSolutionFileBtn } from '@/features/problemSendSolutionFile';
 import styles from './problemCodePanel.module.scss';
 import { useSendProblemSolutionNotification } from '../../hooks';
 
-import { unstableSetRender } from 'antd';
-import { createRoot } from 'react-dom/client';
-
-unstableSetRender((node, container) => {
-  container._reactRoot ||= createRoot(container);
-  const root = container._reactRoot;
-  root.render(node);
-  return async () => {
-    await new Promise((resolve) => setTimeout(resolve, 0));
-    root.unmount();
-  };
-});
-
 export const ProblemCodePanel = () => {
   const { data: problem, isLoading: isProblemLoading } = useProblem();
 
