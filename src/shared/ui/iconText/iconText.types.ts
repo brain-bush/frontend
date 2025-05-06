@@ -1,7 +1,6 @@
-import type { FlexProps } from 'antd';
+import type { FlexPropsOmitChildren } from '../../types';
 
-export type IconTextProps = Omit<FlexProps, 'children'> & {
+export type IconTextProps = FlexPropsOmitChildren & {
   icon: React.ReactNode;
   text: string;
-  children?: React.ReactNode;
 };
