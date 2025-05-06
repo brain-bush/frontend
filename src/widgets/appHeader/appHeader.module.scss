@@ -1,0 +1,19 @@
+@use '../../shared/styles/variables' as vars;
+
+.header.header {
+  height: vars.$header-height;
+  background-color: #555;
+  padding-inline: 0;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.content {
+  box-sizing: border-box;
+  height: 100%;
+  max-width: vars.$page-max-width;
+  min-width: vars.$page-min-width;
+  padding-inline: 24px;
+  margin-inline: auto;
+}
