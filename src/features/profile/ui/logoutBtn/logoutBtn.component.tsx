@@ -15,7 +15,7 @@ export const LogoutBtn = ({ ...props }: LogoutBtnProps) => {
   const handleLogout = useCallback(() => {
     dispatch(actions.logout());
     router.push(ROUTER_PATHS.HOME + ROUTER_PATHS.LOGIN);
-  }, [dispatch]);
+  }, [dispatch, router]);
 
   return (
     <Button block size="large" onClick={handleLogout} {...props}>
