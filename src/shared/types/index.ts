@@ -5,3 +5,4 @@ export type { ISODate } from './date';
 export type { Range } from './range';
 export type { ParamsWrapper } from './paramsWrapper';
 export type { UppercaseLetter } from './upperCaseLetter';
+export type { FlexPropsOmitChildren } from './flexPropsOmitChildren';
