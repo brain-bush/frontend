@@ -8,13 +8,14 @@ export const Contest = () => {
         toRender: (
           <div
             style={{
-              height: 'calc(100dvh - 24px - 24px - 16px - 16px)',
+              height: 'calc(100dvh - 60px - 24px - 24px - 16px - 16px)',
             }}>
             Здесь будет чат с организатором
           </div>
         ),
         type: 'right',
-      }}>
+      }}
+      width="xxl">
       <ContestPanel />
     </GeneralLayout>
   );

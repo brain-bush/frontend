@@ -19,7 +19,7 @@ export const ContestMonitorTable = () => {
       columns={columns}
       dataSource={dataSource}
       pagination={false}
-      scroll={{ x: 'max-content', y: 'calc(100dvh - 48px - 134px)' }}
+      scroll={{ x: 'max-content', y: 'calc(100dvh - 60px - 48px - 134px)' }}
       bordered
       summary={() => (
         <Table.Summary fixed>
