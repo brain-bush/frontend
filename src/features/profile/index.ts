@@ -5,6 +5,7 @@ export {
   RatingHistory,
   SolvedProblemsCount,
   LogoutBtn,
+  ProfileLink,
 } from './ui';
 
 export { mockGetUserProfileResponse } from './mock';
