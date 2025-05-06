@@ -16,3 +16,4 @@ export { Loader } from './loader';
 export { BackLink } from './backLink';
 export { CenteredCell } from './centeredCell';
 export { Timer } from './timer';
+export { Logo } from './logo';
