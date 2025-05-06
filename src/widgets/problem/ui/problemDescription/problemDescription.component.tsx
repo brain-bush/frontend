@@ -61,8 +61,8 @@ export const ProblemDescription = () => {
           <Flex vertical gap="middle">
             {problem.tests.map((test) => (
               <Flex gap="small" key={test.input}>
-                <CodeExample title="Input">{test.input}</CodeExample>
-                <CodeExample title="Output">{test.output}</CodeExample>
+                <CodeExample title="Input" code={test.input} />
+                <CodeExample title="Output" code={test.output} />
               </Flex>
             ))}
           </Flex>
