@@ -1,6 +1,6 @@
 import type { UserActivityProps } from './userActivity.types';
 import { Flex } from 'antd';
-import { ActivityCalendar, ActivityStats } from '@/entities/user/';
+import { ActivityCalendar, ActivityStats } from '@/entities/user';
 import { cn } from '@/shared/lib';
 import styles from './userActivity.module.scss';
 

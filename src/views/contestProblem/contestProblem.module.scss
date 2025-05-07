@@ -1,3 +1,7 @@
+@use '../../shared/styles/variables' as vars;
+
 .problem.problem {
-  min-height: calc(100dvh - 24px - 24px - 48px - 16px);
+  min-height: calc(
+    100dvh - vars.$header-height - (vars.$page-padding * 2) - 48px - 16px
+  );
 }
