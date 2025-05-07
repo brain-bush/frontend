@@ -6,8 +6,9 @@ import { EditProfileBtn, UserInfoCard, UserSocialsList } from '@/entities/user';
 import {
   useIsCurrentUser,
   useProfileParams,
-  useGetUserProfileQuery,
+  LogoutBtn,
 } from '@/features/profile';
+import { useGetUserProfileQuery } from '@/features/profile';
 
 export const UserInfo = ({ className }: UserInfoProps) => {
   const { nickname } = useProfileParams();
@@ -17,15 +18,16 @@ export const UserInfo = ({ className }: UserInfoProps) => {
 
   const { user } = data;
 
-  const isEditProfileBtnHidden = true;
-
   return (
     <Flex vertical gap="large" className={className}>
       <UserInfoCard user={user} />
       {isCurrentUser && (
         <>
           <UserSocialsList socials={user.socials} nickname={user.nickname} />
-          {!isEditProfileBtnHidden && <EditProfileBtn />}
+          <Flex vertical gap="small">
+            <EditProfileBtn disabled />
+            <LogoutBtn />
+          </Flex>
         </>
       )}
     </Flex>

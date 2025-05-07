@@ -11,7 +11,7 @@ export const UserSocialsList = ({
   className,
 }: UserSocialsListProps) => {
   return (
-    <Flex component="ul" vertical gap="large" className={className}>
+    <Flex component="ul" vertical gap="small" className={className}>
       {socials.email && (
         <IconText
           component="li"

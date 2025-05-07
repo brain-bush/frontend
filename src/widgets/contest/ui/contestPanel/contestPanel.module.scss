@@ -1,4 +1,5 @@
 @use '../../../../shared/styles/mixins' as mixins;
+@use '../../../../shared/styles/variables' as vars;
 
 .container.container {
   @include mixins.card($padding: 0);
@@ -9,7 +10,9 @@
   padding-bottom: 8px;
   scrollbar-gutter: stable;
 
-  height: calc(100dvh - 24px - 24px - 1px - 56px);
+  height: calc(
+    100dvh - vars.$header-height - (vars.$page-padding * 2) - 1px - 56px
+  );
   overflow-y: auto;
 }
 
