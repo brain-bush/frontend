@@ -10,7 +10,9 @@ export const useSendProblemSolutionNotification = () => {
 
   const { handleTabChange } = useProblemTabSearchParam();
 
-  const openNotification = () => {
+  const solutionsTab = tabsItems![1].key;
+
+  const openSuccessNotification = () => {
     notificationApi.success({
       message: 'Решение отправлено',
       description: (
@@ -22,7 +24,7 @@ export const useSendProblemSolutionNotification = () => {
             type="link"
             size="small"
             onClick={() => {
-              handleTabChange(tabsItems![1].key);
+              handleTabChange(solutionsTab);
             }}>
             &quot;Отправленные решения&quot;
           </Button>
@@ -33,5 +35,19 @@ export const useSendProblemSolutionNotification = () => {
     });
   };
 
-  return { contextHolder, notificationApi, openNotification };
+  const openErrorNotification = (description: string) => {
+    notificationApi.error({
+      message: 'Ошибка',
+      description,
+      showProgress: true,
+      pauseOnHover: true,
+    });
+  };
+
+  return {
+    contextHolder,
+    notificationApi,
+    openSuccessNotification,
+    openErrorNotification,
+  };
 };
