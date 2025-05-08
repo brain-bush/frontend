@@ -2,7 +2,7 @@
 
 import { useUser } from '@/entities/auth';
 import { ROUTER_PATHS } from '@/shared/constants';
-import { UserOutlined } from '@ant-design/icons';
+import { LoginOutlined, UserOutlined } from '@ant-design/icons';
 import { Flex } from 'antd';
 import Link from 'next/link';
 import styles from './profileLink.module.scss';
@@ -10,16 +10,16 @@ import styles from './profileLink.module.scss';
 export const ProfileLink = ({ ...props }) => {
   const user = useUser();
 
-  if (!user) {
-    return null;
-  }
+  const isAuth = user !== null;
 
-  const { nickname } = user;
+  const href = isAuth
+    ? ROUTER_PATHS.HOME + ROUTER_PATHS.PROFILE(user.nickname)
+    : ROUTER_PATHS.HOME + ROUTER_PATHS.LOGIN;
 
   return (
-    <Link {...props} href={ROUTER_PATHS.HOME + ROUTER_PATHS.PROFILE(nickname)}>
+    <Link href={href} {...props}>
       <Flex className={styles.iconWrapper}>
-        <UserOutlined />
+        {isAuth ? <UserOutlined /> : <LoginOutlined />}
       </Flex>
     </Link>
   );
