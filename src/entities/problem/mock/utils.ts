@@ -8,6 +8,7 @@ import type {
   ProblemSolutionCheckResult,
 } from '../types';
 import type { UppercaseLetter } from '@/shared/types';
+import type { ContestId } from '@/entities/contest';
 import { faker } from '@faker-js/faker';
 import { uppercaseLetters } from '@/shared/constants';
 import { problemSolutionCheckResults } from './constants';
@@ -42,7 +43,7 @@ export const getMockCodeCheckResult = (): ProblemSolutionCheckResult =>
   faker.helpers.arrayElement(problemSolutionCheckResults);
 
 export const getMockProblemSolution = (
-  contestId: number,
+  contestId: ContestId,
   problemlevel: UppercaseLetter
 ): ProblemSolution => ({
   contestId: contestId,
