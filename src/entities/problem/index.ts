@@ -35,7 +35,12 @@ export {
   mockGetProblemSolutionsResponse,
 } from './mock';
 
-export { useProblemParams, useCheckProblemSolution, useProblem } from './hooks';
+export {
+  useProblemParams,
+  useCheckProblemSolution,
+  useProblem,
+  useLastSolution,
+} from './hooks';
 
 export {
   SOLUTION_CHECK_RESULT_MESSAGES,
