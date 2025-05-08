@@ -1,13 +1,14 @@
 'use client';
 
 import type { ContestEnterBtnProps } from './contestEnterBtn.types';
-import { Button } from 'antd';
+import { Button, message } from 'antd';
 import { useRouter } from 'next/navigation';
 import { ROUTER_PATHS } from '@/shared/constants';
-import { useAppDispatch } from '@/shared/model';
+import { useAppDispatch, useAppSelector } from '@/shared/model';
 import { registerUserForContestMutation } from '@/entities/contest';
 import { useCallback } from 'react';
 import { getContestEnterBtnLabel } from './lib';
+import { selectors } from '@/entities/auth';
 import styles from './contestEnterBtn.module.scss';
 
 export const ContestEnterBtn = ({
@@ -17,6 +18,10 @@ export const ContestEnterBtn = ({
 }: ContestEnterBtnProps) => {
   const router = useRouter();
 
+  const isAuth = useAppSelector(selectors.getIsAuth);
+
+  const [messageApi, contextHolder] = message.useMessage();
+
   const dispatch = useAppDispatch();
 
   const isDisabled =
@@ -25,6 +30,10 @@ export const ContestEnterBtn = ({
     status === 'counting';
 
   const handleClick = useCallback(() => {
+    if (!isAuth) {
+      messageApi.error('Необходимо авторизироваться');
+    }
+
     if (isDisabled) {
       return;
     }
@@ -44,17 +53,20 @@ export const ContestEnterBtn = ({
         ROUTER_PATHS.HOME + ROUTER_PATHS.CONTEST.MONITOR(contestId.toString())
       );
     }
-  }, [dispatch, router, isUserRegistered, status, contestId]);
+  }, [dispatch, router, isUserRegistered, status, contestId, isAuth]);
 
   const label = getContestEnterBtnLabel(status, isUserRegistered);
 
   return (
-    <Button
-      size="large"
-      onClick={handleClick}
-      className={styles.btn}
-      disabled={isDisabled}>
-      {label}
-    </Button>
+    <>
+      {contextHolder}
+      <Button
+        size="large"
+        onClick={handleClick}
+        className={styles.btn}
+        disabled={isDisabled}>
+        {label}
+      </Button>
+    </>
   );
 };
