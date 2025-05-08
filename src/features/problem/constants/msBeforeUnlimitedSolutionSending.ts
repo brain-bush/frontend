@@ -1,0 +1,1 @@
+export const MS_BEFORE_UNLIMITED_SOLUTION_SENDING = 60 * 10 * 1000; // 10 minutes
