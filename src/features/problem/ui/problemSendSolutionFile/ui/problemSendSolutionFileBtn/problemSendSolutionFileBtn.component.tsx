@@ -7,7 +7,6 @@ import { Button } from 'antd';
 import { ProblemSendSolutionFileModal } from '../problemSendSolutionFileModal';
 
 export const ProblemSendSolutionFileBtn = ({
-  onSendSolution,
   ...props
 }: ProblemSendSolutionFileBtnProps) => {
   const { isOpen, open, close } = useModal();
@@ -20,11 +19,7 @@ export const ProblemSendSolutionFileBtn = ({
         onClick={open}
         {...props}
       />
-      <ProblemSendSolutionFileModal
-        open={isOpen}
-        onCancel={close}
-        onSendSolution={onSendSolution}
-      />
+      <ProblemSendSolutionFileModal open={isOpen} onCancel={close} />
     </>
   );
 };
