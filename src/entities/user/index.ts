@@ -9,6 +9,9 @@ export type {
   ActivityLevel,
   RatingHistory,
   ActivityEntry,
+  Notice,
+  NoticeId,
+  NoticeType,
 } from './types';
 
 export {
@@ -24,7 +27,14 @@ export {
 
 export { getFullName } from './lib';
 
-export { userApi, USER_TAGS, USER_API_PATH_BASE_SEGMENT } from './api';
+export {
+  userApi,
+  USER_TAGS,
+  USER_API_PATH_BASE_SEGMENT,
+  USER_API_PATHS,
+  useGetUserNoticesQuery,
+  readUserNoticesMutation,
+} from './api';
 
 export {
   getMockUser,
@@ -33,4 +43,7 @@ export {
   getMockUserActivities,
   getMockUserActivityStats,
   getMockUserSocials,
+  mockGetUserNoticesResponse,
 } from './mock';
+
+export { NOTICE_TYPES } from './constants';
