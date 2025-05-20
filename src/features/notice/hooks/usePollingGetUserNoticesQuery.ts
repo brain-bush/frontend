@@ -1,3 +1,5 @@
+'use client';
+
 import {
   NOTICES_POLLING_INTERVAL,
   useGetUserNoticesQuery,
