@@ -46,4 +46,4 @@ export {
   mockGetUserNoticesResponse,
 } from './mock';
 
-export { NOTICE_TYPES } from './constants';
+export { NOTICE_TYPES, NOTICES_POLLING_INTERVAL } from './constants';
