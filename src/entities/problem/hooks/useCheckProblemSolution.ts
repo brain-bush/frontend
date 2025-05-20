@@ -5,6 +5,8 @@ import { useAppDispatch } from '@/shared/model';
 import { useCallback } from 'react';
 import { checkProblemSolutionMutation } from '../api';
 import { useProblemParams } from './useProblemParams';
+import { useSendProblemSolutionNotification } from '@/widgets/problem/hooks';
+import { useLastSolution } from './useLastSolution';
 
 export const useCheckProblemSolution = (
   code: string,
@@ -14,17 +16,37 @@ export const useCheckProblemSolution = (
 
   const { contestId, problemLevel } = useProblemParams();
 
-  const checkProblemSolution = useCallback((): void => {
-    const request: CheckProblemSolutionRequest = {
-      contestId,
-      problemLevel,
-      code,
-      languageId,
-      date: new Date().toISOString(),
-    };
+  const { contextHolder, openSuccessNotification, openErrorNotification } =
+    useSendProblemSolutionNotification();
 
-    dispatch(checkProblemSolutionMutation(request));
-  }, [dispatch, code, languageId, contestId, problemLevel]);
+  const lastSolution = useLastSolution();
 
-  return { checkProblemSolution };
+  const checkProblemSolution = useCallback(
+    (onSuccess?: VoidFunction): void => {
+      if (lastSolution) {
+        const isNewSolutionEqualLast =
+          lastSolution.code === code && lastSolution.languageId === languageId;
+
+        if (isNewSolutionEqualLast) {
+          openErrorNotification('Решение идентично предыдущему');
+          return;
+        }
+      }
+
+      const request: CheckProblemSolutionRequest = {
+        contestId,
+        problemLevel,
+        code,
+        languageId,
+        date: new Date().toISOString(),
+      };
+
+      dispatch(checkProblemSolutionMutation(request));
+      openSuccessNotification();
+      onSuccess?.();
+    },
+    [dispatch, code, languageId, contestId, problemLevel, lastSolution]
+  );
+
+  return { checkProblemSolution, notificationContextHolder: contextHolder };
 };
