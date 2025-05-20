@@ -16,5 +16,6 @@ export const baseResponseHandler = async (response: Response) => {
 export const baseQuery = RTKFetchBaseQuery({
   baseUrl: BASE_API_URL,
   credentials: 'include',
+  headers: { 'Content-Type': 'application/json' },
   responseHandler: baseResponseHandler,
 });

@@ -7,3 +7,4 @@ export { cn } from './cn';
 export { getSecondsByDate } from './getSecondsByDate';
 export { getDurationParts } from './getDurationParts';
 export { getFormattedDateTime } from './getFormattedDateTime';
+export { getTimerStr } from './getTimerStr';

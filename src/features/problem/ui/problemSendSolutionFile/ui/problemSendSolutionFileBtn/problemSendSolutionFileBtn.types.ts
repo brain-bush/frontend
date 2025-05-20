@@ -1,5 +1,3 @@
 import type { ButtonProps } from 'antd';
 
-export type ProblemSendSolutionFileBtnProps = ButtonProps & {
-  onSendSolution: VoidFunction;
-};
+export type ProblemSendSolutionFileBtnProps = ButtonProps;
