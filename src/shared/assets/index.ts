@@ -5,4 +5,5 @@ export {
   SuccessSquareSvg,
   QuestionSquareSvg,
   LogoSvg,
+  UnreadIndicatorSvg,
 } from './svg';
