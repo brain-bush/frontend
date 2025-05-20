@@ -12,8 +12,6 @@ export type {
   ActivityEntry,
 } from './metrics';
 
-export type { ReadUserNoticesRequest } from './requests';
-
 export type { GetUserNoticesResponse } from './responses';
 
 export type { Notice, NoticeId, NoticeType } from './notice';

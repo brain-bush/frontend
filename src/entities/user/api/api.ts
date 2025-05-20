@@ -1,4 +1,4 @@
-import type { GetUserNoticesResponse, ReadUserNoticesRequest } from '../types';
+import type { GetUserNoticesResponse } from '../types';
 import { createApi } from '@reduxjs/toolkit/query/react';
 import {
   KEEP_UNUSED_DATA_FOR,
@@ -26,12 +26,11 @@ export const userApi = createApi({
         }),
       providesTags: () => [{ type: USER_TAGS.NOTICES }],
     }),
-    readUserNotices: builder.mutation<void, ReadUserNoticesRequest>({
-      query: (notices) =>
+    readUserNotices: builder.mutation<void, void>({
+      query: () =>
         createApiRequest({
-          url: USER_API_PATHS.NOTICES.INDEX,
+          url: USER_API_PATHS.NOTICES.READ,
           method: METHODS.POST,
-          body: notices,
         }),
       invalidatesTags: isProduction ? [{ type: USER_TAGS.NOTICES }] : undefined,
       // оптимистический апдейт кэша getUserNotices
