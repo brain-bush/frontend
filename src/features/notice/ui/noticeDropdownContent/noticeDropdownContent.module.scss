@@ -1,0 +1,29 @@
+@use '../../../../shared/styles/mixins' as mixins;
+
+.container {
+  width: 586px;
+  max-height: 85dvh;
+  overflow-y: auto;
+  box-shadow:
+    0 20px 24px -4px rgba(0, 0, 0, 0.2),
+    0 8px 8px -4px rgba(0, 0, 0, 0.1);
+  background: #fff;
+  @include mixins.card($padding: 0);
+}
+
+.header {
+  padding: 24px 32px;
+}
+
+.title.title {
+  margin-block: 0;
+}
+
+.closeBtn {
+  padding-inline: 0;
+
+  svg {
+    color: rgba(0, 0, 0, 0.45);
+    @include mixins.size(24px);
+  }
+}
