@@ -1,0 +1,17 @@
+@use '../../../../../../shared/styles/mixins' as mixins;
+
+.container {
+  color: rgba(0, 0, 0, 0.45);
+
+  svg {
+    @include mixins.size(20px);
+  }
+}
+
+.titleContainer {
+  flex-grow: 1;
+}
+
+.title.title {
+  font-weight: 400;
+}
