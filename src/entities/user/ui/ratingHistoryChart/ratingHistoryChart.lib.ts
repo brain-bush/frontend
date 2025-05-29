@@ -16,7 +16,7 @@ const getChartDate = (date: Date): string => {
 
   const formatted = date.toLocaleDateString('ru-RU', formatterOptions);
 
-  return formatted.replace('.', '').replace(' г.', '');
+  return formatted.replace(' г.', '').replace('.', '');
 };
 
 export const getMappedConfigData = (

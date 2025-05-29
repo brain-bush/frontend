@@ -1,0 +1,23 @@
+@use '../../../../shared/styles/mixins' as mixins;
+
+.dropdown {
+  &:not(:disabled) {
+    cursor: pointer;
+  }
+  margin-top: 3px;
+}
+
+.iconWrapper {
+  @include mixins.size(32px);
+  color: #fff;
+  position: relative;
+  svg {
+    @include mixins.size(32px);
+  }
+}
+
+.unreadIndicator {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
