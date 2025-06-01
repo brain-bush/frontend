@@ -1,4 +1,6 @@
-export const PROBLEM_TABS = {
+import type { Tab } from '@/shared/types';
+
+export const PROBLEM_TABS: Record<string, Tab> = {
   DESCRIPTION: {
     key: 'description',
     label: 'Описание',
