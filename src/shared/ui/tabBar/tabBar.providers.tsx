@@ -1,7 +1,7 @@
-import type { DefaultProps } from '@/shared/types';
+import type { DefaultProps } from '../../types';
 import { ConfigProvider } from 'antd';
 
-export const ProblemTabsPanelConfigProvider = ({ children }: DefaultProps) => {
+export const TabBarConfigProvider = ({ children }: DefaultProps) => {
   return (
     <ConfigProvider
       theme={{

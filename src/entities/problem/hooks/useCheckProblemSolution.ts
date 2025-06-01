@@ -5,7 +5,7 @@ import { useAppDispatch } from '@/shared/model';
 import { useCallback } from 'react';
 import { checkProblemSolutionMutation } from '../api';
 import { useProblemParams } from './useProblemParams';
-import { useSendProblemSolutionNotification } from '@/widgets/problem/hooks';
+import { useSendProblemSolutionNotification } from './useSendProblemSolutionNotification';
 import { useLastSolution } from './useLastSolution';
 
 export const useCheckProblemSolution = (
@@ -45,7 +45,16 @@ export const useCheckProblemSolution = (
       openSuccessNotification();
       onSuccess?.();
     },
-    [dispatch, code, languageId, contestId, problemLevel, lastSolution]
+    [
+      dispatch,
+      code,
+      languageId,
+      contestId,
+      problemLevel,
+      lastSolution,
+      openSuccessNotification,
+      openErrorNotification,
+    ]
   );
 
   return { checkProblemSolution, notificationContextHolder: contextHolder };
