@@ -1,0 +1,16 @@
+.linkBody {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  color: black;
+}
+.navLinks {
+  margin: 0 40.5px;
+  color: white;
+  text-decoration: none;
+
+  &:hover {
+    color: whitesmoke;
+    text-decoration: underline;
+  }
+}
