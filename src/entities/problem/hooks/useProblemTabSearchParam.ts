@@ -2,15 +2,14 @@
 
 import { useSearchParams, useRouter } from 'next/navigation';
 import { useState, useCallback, useEffect } from 'react';
-import { PROBLEM_SEARCH_PARAMS } from '@/entities/problem';
-import { tabsItems } from '../constants';
+import { PROBLEM_SEARCH_PARAMS, PROBLEM_TABS } from '../constants';
 
 export const useProblemTabSearchParam = () => {
   const searchParams = useSearchParams();
   const router = useRouter();
 
   const initialTab =
-    searchParams.get(PROBLEM_SEARCH_PARAMS.tab) ?? tabsItems![0].key;
+    searchParams.get(PROBLEM_SEARCH_PARAMS.tab) ?? PROBLEM_TABS.DESCRIPTION.key;
 
   const [activeTab, setActiveTab] = useState(initialTab);
 
@@ -30,6 +29,7 @@ export const useProblemTabSearchParam = () => {
     if (tabFromUrl && tabFromUrl !== activeTab) {
       setActiveTab(tabFromUrl);
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [searchParams]);
 
   return { activeTab, handleTabChange };

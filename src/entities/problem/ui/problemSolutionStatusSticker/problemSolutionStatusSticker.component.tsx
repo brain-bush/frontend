@@ -15,9 +15,7 @@ export const ProblemSolutionStatusSticker = ({
   if (checkResult === 'OK') {
     imgProps.src = SuccessSquareSvg;
     imgProps.alt = 'Решение верное';
-  }
-
-  if (checkResult === 'checking') {
+  } else if (checkResult === 'checking') {
     imgProps.src = QuestionSquareSvg;
     imgProps.alt = 'Решение на проверке';
   }
