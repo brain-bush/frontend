@@ -53,7 +53,16 @@ export const ContestEnterBtn = ({
         ROUTER_PATHS.HOME + ROUTER_PATHS.CONTEST.MONITOR(contestId.toString())
       );
     }
-  }, [dispatch, router, isUserRegistered, status, contestId, isAuth]);
+  }, [
+    dispatch,
+    router,
+    isUserRegistered,
+    status,
+    contestId,
+    isAuth,
+    messageApi,
+    isDisabled,
+  ]);
 
   const label = getContestEnterBtnLabel(status, isUserRegistered);
 
