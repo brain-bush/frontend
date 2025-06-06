@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 
-export const useCurrentDate = (updateInterval?: 1000) => {
+export const useCurrentDate = (updateInterval: number = 1000) => {
   const [now, setNow] = useState<Date>(new Date());
 
   useEffect(() => {

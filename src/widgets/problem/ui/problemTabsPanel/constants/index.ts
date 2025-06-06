@@ -1,1 +1,1 @@
-export { tabsItems } from './tabsItems';
+export { problemTabsItems } from './problemTabsItems';

@@ -1,0 +1,16 @@
+@use '../../styles/mixins' as mixins;
+
+.container {
+  @include mixins.card($padding: 0);
+  position: relative;
+  overflow: hidden;
+  height: 100%;
+}
+
+.tabBarBg {
+  position: absolute;
+  top: 0;
+  background-color: #ededed;
+  height: 40px;
+  width: 100%;
+}
