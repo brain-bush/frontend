@@ -30,7 +30,7 @@ export const NoticesDropdown = ({
     if (isUnreadNoticesExist) {
       dispatch(readUserNoticesMutation());
     }
-  }, [dispatch, notices]);
+  }, [dispatch, isUnreadNoticesExist]);
 
   const handleToggle = (flag: boolean) => {
     if (flag === false) {

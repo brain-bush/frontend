@@ -40,6 +40,8 @@ export {
   useCheckProblemSolution,
   useProblem,
   useLastSolution,
+  useProblemTabSearchParam,
+  useSendProblemSolutionNotification,
 } from './hooks';
 
 export {
@@ -47,6 +49,7 @@ export {
   LANGUAGES,
   DEFAULT_LANGUAGE_ID,
   PROBLEM_SEARCH_PARAMS,
+  PROBLEM_TABS,
 } from './constants';
 
 export {

@@ -1,8 +1,8 @@
 'use client';
 
+import { PROBLEM_TABS } from '../constants';
 import { Button, notification } from 'antd';
-import { useProblemTabSearchParam } from '../ui/problemTabsPanel';
-import { tabsItems } from '../ui/problemTabsPanel';
+import { useProblemTabSearchParam } from './useProblemTabSearchParam';
 import Text from 'antd/es/typography/Text';
 
 export const useSendProblemSolutionNotification = () => {
@@ -10,7 +10,7 @@ export const useSendProblemSolutionNotification = () => {
 
   const { handleTabChange } = useProblemTabSearchParam();
 
-  const solutionsTab = tabsItems![1].key;
+  const solutionsTab = PROBLEM_TABS.SOLUTIONS.key;
 
   const openSuccessNotification = () => {
     notificationApi.success({
