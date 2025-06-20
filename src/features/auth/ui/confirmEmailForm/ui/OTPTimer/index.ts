@@ -1,1 +1,1 @@
-export { OTPTimer } from "./OTPTimer.component";
+export { OTPTimer } from './OTPTimer.component';

@@ -1,1 +1,1 @@
-export { RegisterPanel } from "./registerPanel.component";
+export { RegisterPanel } from './registerPanel.component';

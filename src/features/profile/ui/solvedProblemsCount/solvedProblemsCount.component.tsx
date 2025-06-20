@@ -1,10 +1,10 @@
-import type { SolvedProblemsCountProps } from "./solvedProblemsCount.types";
-import { Flex } from "antd";
+import type { SolvedProblemsCountProps } from './solvedProblemsCount.types';
+import { Flex } from 'antd';
 import {
   SolvedProblemsByDifficulty,
   SolvedProblemsChart,
-} from "@/entities/user";
-import styles from "./solvedProblems.module.scss";
+} from '@/entities/user';
+import styles from './solvedProblems.module.scss';
 
 export const SolvedProblemsCount = ({ problems }: SolvedProblemsCountProps) => {
   return (
@@ -12,15 +12,15 @@ export const SolvedProblemsCount = ({ problems }: SolvedProblemsCountProps) => {
       <SolvedProblemsChart problems={problems} />
       <Flex vertical gap="small">
         <SolvedProblemsByDifficulty
-          difficulty={"Easy"}
+          difficulty={'Easy'}
           problemProgress={problems.easy}
         />
         <SolvedProblemsByDifficulty
-          difficulty={"Medium"}
+          difficulty={'Medium'}
           problemProgress={problems.medium}
         />
         <SolvedProblemsByDifficulty
-          difficulty={"Hard"}
+          difficulty={'Hard'}
           problemProgress={problems.hard}
         />
       </Flex>

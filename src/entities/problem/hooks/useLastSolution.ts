@@ -1,7 +1,7 @@
-"use client";
+'use client';
 
-import { useGetProblemSolutionsQuery } from "../api";
-import { useProblemParams } from "./useProblemParams";
+import { useGetProblemSolutionsQuery } from '../api';
+import { useProblemParams } from './useProblemParams';
 
 export const useLastSolution = () => {
   const { contestId, problemLevel } = useProblemParams();

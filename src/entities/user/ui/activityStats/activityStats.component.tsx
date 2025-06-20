@@ -1,8 +1,8 @@
-import { getWordWithNumber } from "@/shared/lib";
-import type { ActivityStatsProps } from "./activityStats.types";
-import { Flex } from "antd";
-import { NO_TOTAL_SENT_TEXT } from "./activityStats.constants";
-import Text from "antd/es/typography/Text";
+import { getWordWithNumber } from '@/shared/lib';
+import type { ActivityStatsProps } from './activityStats.types';
+import { Flex } from 'antd';
+import { NO_TOTAL_SENT_TEXT } from './activityStats.constants';
+import Text from 'antd/es/typography/Text';
 
 export const ActivityStats = ({ stats }: ActivityStatsProps) => {
   const { maxSeries, totalActiveDays, totalSent } = stats;
@@ -10,9 +10,9 @@ export const ActivityStats = ({ stats }: ActivityStatsProps) => {
   const totalSentWord =
     totalSent > 0
       ? getWordWithNumber(totalSent, {
-          singular: "отправленное решение",
-          few: "отправленных решения",
-          plural: "отправленных решений",
+          singular: 'отправленное решение',
+          few: 'отправленных решения',
+          plural: 'отправленных решений',
         })
       : NO_TOTAL_SENT_TEXT;
 

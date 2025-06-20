@@ -1,1 +1,1 @@
-export { Timer } from "./timer.component";
+export { Timer } from './timer.component';

@@ -1,1 +1,1 @@
-export const AUTH_REDUCER_PATH = "auth";
+export const AUTH_REDUCER_PATH = 'auth';

@@ -1,4 +1,4 @@
-import type { ProblemsUserMetric } from "../../types";
+import type { ProblemsUserMetric } from '../../types';
 
 export type SolvedProblemsChartProps = {
   problems: ProblemsUserMetric;

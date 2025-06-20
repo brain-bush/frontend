@@ -1,12 +1,12 @@
-"use client";
+'use client';
 
-import { Divider, Flex, Tag } from "antd";
-import { SuccessSticker } from "@/shared/ui";
-import { CodeExample, useProblem } from "@/entities/problem";
-import { ProblemDifficultyTag } from "@/entities/problem/ui/problemDifficultyTag";
-import Paragraph from "antd/es/typography/Paragraph";
-import Title from "antd/es/typography/Title";
-import styles from "./problemDescription.module.scss";
+import { Divider, Flex, Tag } from 'antd';
+import { SuccessSticker } from '@/shared/ui';
+import { CodeExample, useProblem } from '@/entities/problem';
+import { ProblemDifficultyTag } from '@/entities/problem/ui/problemDifficultyTag';
+import Paragraph from 'antd/es/typography/Paragraph';
+import Title from 'antd/es/typography/Title';
+import styles from './problemDescription.module.scss';
 
 export const ProblemDescription = () => {
   const { data: problem } = useProblem();

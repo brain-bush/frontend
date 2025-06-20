@@ -1,1 +1,1 @@
-export { TabBar } from "./tabBar.component";
+export { TabBar } from './tabBar.component';

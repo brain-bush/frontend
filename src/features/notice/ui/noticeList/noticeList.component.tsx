@@ -1,7 +1,7 @@
-import type { NoticeListProps } from "./noticeList.types";
-import { NoticeCard } from "../noticeCard";
-import { Divider, Empty, Flex } from "antd";
-import styles from "./noticeList.module.scss";
+import type { NoticeListProps } from './noticeList.types';
+import { NoticeCard } from '../noticeCard';
+import { Divider, Empty, Flex } from 'antd';
+import styles from './noticeList.module.scss';
 
 export const NoticeList = ({ notices }: NoticeListProps) => {
   if (notices.length === 0) {

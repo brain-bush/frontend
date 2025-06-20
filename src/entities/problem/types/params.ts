@@ -1,7 +1,7 @@
-import type { ParamsWrapper } from "@/shared/types";
-import type { ProblemIdParams } from "./problemIdParams";
+import type { ParamsWrapper } from '@/shared/types';
+import type { ProblemIdParams } from './problemIdParams';
 
-export type ProblemParams = Omit<ProblemIdParams, "contestId"> & {
+export type ProblemParams = Omit<ProblemIdParams, 'contestId'> & {
   contestId: string;
 };
 

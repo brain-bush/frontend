@@ -1,11 +1,11 @@
-"use client";
+'use client';
 
-import { Flex } from "antd";
-import { ROUTER_PATHS } from "@/shared/constants";
-import { ContestTitle, useContest, useContestParams } from "@/entities/contest";
-import { ArrowLeftOutlined } from "@ant-design/icons";
-import Link from "next/link";
-import styles from "./contestMonitorHeader.module.scss";
+import { Flex } from 'antd';
+import { ROUTER_PATHS } from '@/shared/constants';
+import { ContestTitle, useContest, useContestParams } from '@/entities/contest';
+import { ArrowLeftOutlined } from '@ant-design/icons';
+import Link from 'next/link';
+import styles from './contestMonitorHeader.module.scss';
 
 export const ContestMonitorHeader = () => {
   const { contestId } = useContestParams();
@@ -21,8 +21,7 @@ export const ContestMonitorHeader = () => {
     <Link
       href={
         ROUTER_PATHS.HOME + ROUTER_PATHS.CONTEST.INDEX(contestId.toString())
-      }
-    >
+      }>
       <Flex gap="small" align="center" className={styles.container}>
         <ArrowLeftOutlined />
         <Flex justify="center" className={styles.titleContainer}>

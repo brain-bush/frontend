@@ -1,10 +1,10 @@
-"use client";
+'use client';
 
 import {
   NOTICES_POLLING_INTERVAL,
   useGetUserNoticesQuery,
-} from "@/entities/user";
-import { useContestParams } from "@/entities/contest";
+} from '@/entities/user';
+import { useContestParams } from '@/entities/contest';
 
 export const usePollingGetUserNoticesQuery = () => {
   const { contestId } = useContestParams();

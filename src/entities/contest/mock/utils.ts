@@ -1,6 +1,6 @@
-import type { ContestForList } from "../types";
-import { faker } from "@faker-js/faker";
-import { contestStatuses } from "./constants";
+import type { ContestForList } from '../types';
+import { faker } from '@faker-js/faker';
+import { contestStatuses } from './constants';
 
 export const getMockContestForList = (): ContestForList => {
   const contestStart = new Date();

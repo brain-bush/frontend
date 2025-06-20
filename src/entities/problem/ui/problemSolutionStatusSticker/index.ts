@@ -1,1 +1,1 @@
-export { ProblemSolutionStatusSticker } from "./problemSolutionStatusSticker.component";
+export { ProblemSolutionStatusSticker } from './problemSolutionStatusSticker.component';

@@ -1,11 +1,11 @@
-"use client";
+'use client';
 
-import type { ProblemSendSolutionFileDraggerProps } from "./problemSendSolutionFileDragger.types";
-import type { UploadChangeParam } from "antd/es/upload";
-import type { UploadFile } from "antd";
-import { Button, Flex, message } from "antd";
-import Dragger from "antd/es/upload/Dragger";
-import Text from "antd/es/typography/Text";
+import type { ProblemSendSolutionFileDraggerProps } from './problemSendSolutionFileDragger.types';
+import type { UploadChangeParam } from 'antd/es/upload';
+import type { UploadFile } from 'antd';
+import { Button, Flex, message } from 'antd';
+import Dragger from 'antd/es/upload/Dragger';
+import Text from 'antd/es/typography/Text';
 
 export const ProblemSendSolutionFileDragger = ({
   onChangeCode,
@@ -14,21 +14,21 @@ export const ProblemSendSolutionFileDragger = ({
   const [messageApi, contextHolder] = message.useMessage();
 
   const clearCode = () => {
-    onChangeCode("");
+    onChangeCode('');
   };
 
   const handleChange = (info: UploadChangeParam<UploadFile<unknown>>) => {
     const { status, name, originFileObj } = info.file;
 
-    if (status === "done" || status === "removed") {
+    if (status === 'done' || status === 'removed') {
       const reader = new FileReader();
 
       reader.onload = (event) => {
         const fileContent = event.target?.result;
 
-        if (status === "removed") {
+        if (status === 'removed') {
           clearCode();
-        } else if (typeof fileContent === "string") {
+        } else if (typeof fileContent === 'string') {
           onChangeCode(fileContent);
           messageApi.success(name);
         } else {

@@ -1,4 +1,4 @@
-import type { StringSettings } from "../types";
+import type { StringSettings } from '../types';
 
 export const LAST_NAME_SETTINGS: StringSettings = {
   MIN: 2,

@@ -1,1 +1,1 @@
-export { NoticesDropdown } from "./noticesDropdown.component";
+export { NoticesDropdown } from './noticesDropdown.component';

@@ -1,8 +1,8 @@
-import type { ContestInfoProps } from "./contestInfo.types";
-import { ContestMonitorLink, ContestTitle } from "@/entities/contest";
-import { Flex } from "antd";
-import Paragraph from "antd/es/typography/Paragraph";
-import styles from "./contestInfo.module.scss";
+import type { ContestInfoProps } from './contestInfo.types';
+import { ContestMonitorLink, ContestTitle } from '@/entities/contest';
+import { Flex } from 'antd';
+import Paragraph from 'antd/es/typography/Paragraph';
+import styles from './contestInfo.module.scss';
 
 export const ContestInfo = ({ info }: ContestInfoProps) => {
   const { contestId, name, description } = info;

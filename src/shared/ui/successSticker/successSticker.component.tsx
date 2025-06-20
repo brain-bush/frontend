@@ -1,7 +1,7 @@
-import type { SuccessStickerProps } from "./successSticker.types";
-import { Alert } from "antd";
-import { SuccessStickerConfigProvider } from "./successSticker.providers";
-import { CheckCircleOutlined } from "@ant-design/icons";
+import type { SuccessStickerProps } from './successSticker.types';
+import { Alert } from 'antd';
+import { SuccessStickerConfigProvider } from './successSticker.providers';
+import { CheckCircleOutlined } from '@ant-design/icons';
 
 export const SuccessSticker = ({ ...props }: SuccessStickerProps) => {
   return (

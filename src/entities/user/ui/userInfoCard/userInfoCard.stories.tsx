@@ -1,16 +1,16 @@
-import type { Meta, StoryObj } from "@storybook/react";
-import { UserInfoCard } from "./userInfoCard.component";
-import { getMockUser } from "../../mock";
+import type { Meta, StoryObj } from '@storybook/react';
+import { UserInfoCard } from './userInfoCard.component';
+import { getMockUser } from '../../mock';
 
 const meta = {
   component: UserInfoCard,
-  title: "Entities/User/UserInfoCard",
-  tags: ["autodocs"],
+  title: 'Entities/User/UserInfoCard',
+  tags: ['autodocs'],
   parameters: {
-    layout: "centered",
+    layout: 'centered',
   },
   args: {
-    user: getMockUser("Artem"),
+    user: getMockUser('Artem'),
   },
 } satisfies Meta<typeof UserInfoCard>;
 

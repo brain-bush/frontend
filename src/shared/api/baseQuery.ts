@@ -1,6 +1,6 @@
-import { fetchBaseQuery as RTKFetchBaseQuery } from "@reduxjs/toolkit/query/react";
-import camelize from "camelize-ts";
-import { BASE_API_URL } from "./constants";
+import { fetchBaseQuery as RTKFetchBaseQuery } from '@reduxjs/toolkit/query/react';
+import camelize from 'camelize-ts';
+import { BASE_API_URL } from './constants';
 
 export const baseResponseHandler = async (response: Response) => {
   if (response.ok) {
@@ -15,7 +15,7 @@ export const baseResponseHandler = async (response: Response) => {
 
 export const baseQuery = RTKFetchBaseQuery({
   baseUrl: BASE_API_URL,
-  credentials: "include",
-  headers: { "Content-Type": "application/json" },
+  credentials: 'include',
+  headers: { 'Content-Type': 'application/json' },
   responseHandler: baseResponseHandler,
 });

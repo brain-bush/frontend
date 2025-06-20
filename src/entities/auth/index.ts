@@ -1,6 +1,6 @@
-export { authApi } from "./api";
+export { authApi } from './api';
 
-export { AUTH_REDUCER_PATH, actions, authReducer, selectors } from "./model";
+export { AUTH_REDUCER_PATH, actions, authReducer, selectors } from './model';
 
 export {
   useOauthLogin,
@@ -8,9 +8,9 @@ export {
   useAuthState,
   useUser,
   useEmailToConfirm,
-} from "./hooks";
+} from './hooks';
 
-export { YA_OAUTH_URL, OTP_LENGTH } from "./constants";
+export { YA_OAUTH_URL, OTP_LENGTH } from './constants';
 
 export {
   confirmEmailSchema,
@@ -21,7 +21,7 @@ export {
   PASSWORD_SETTINGS,
   getIdentifierType,
   getSymbolsWordWithNumber,
-} from "./validation";
+} from './validation';
 export type {
   AuthUser,
   LoginForm,
@@ -35,6 +35,6 @@ export type {
   RefreshResponse,
   OauthToken,
   LoginIdentifierType,
-} from "./types";
+} from './types';
 
-export { getMockAuthUser } from "./mock";
+export { getMockAuthUser } from './mock';

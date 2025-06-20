@@ -1,8 +1,8 @@
-import type { CodeExampleProps } from "./codeExample.types";
-import { cn } from "@/shared/lib";
-import { Flex } from "antd";
-import { CopyBtn } from "@/shared/ui/copyBtn";
-import styles from "./codeExample.module.scss";
+import type { CodeExampleProps } from './codeExample.types';
+import { cn } from '@/shared/lib';
+import { Flex } from 'antd';
+import { CopyBtn } from '@/shared/ui/copyBtn';
+import styles from './codeExample.module.scss';
 
 export const CodeExample = ({ title, code, className }: CodeExampleProps) => {
   return (

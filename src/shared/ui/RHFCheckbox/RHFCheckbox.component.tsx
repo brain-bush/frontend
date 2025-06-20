@@ -1,9 +1,9 @@
-"use client";
+'use client';
 
-import type { FieldValues } from "react-hook-form";
-import type { RHFCheckboxProps } from "./RHFCheckbox.types";
-import { Checkbox } from "antd";
-import { Controller, useFormContext } from "react-hook-form";
+import type { FieldValues } from 'react-hook-form';
+import type { RHFCheckboxProps } from './RHFCheckbox.types';
+import { Checkbox } from 'antd';
+import { Controller, useFormContext } from 'react-hook-form';
 
 export const RHFCheckbox = <T extends FieldValues>({
   name,
@@ -22,8 +22,7 @@ export const RHFCheckbox = <T extends FieldValues>({
           onChange={(e) => onChange(e.target.checked)}
           onBlur={onBlur}
           ref={ref}
-          {...props}
-        >
+          {...props}>
           {children}
         </Checkbox>
       )}

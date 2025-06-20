@@ -1,5 +1,5 @@
-import type { StringSettings } from "../types";
-import { OTP_LENGTH } from "../../constants";
+import type { StringSettings } from '../types';
+import { OTP_LENGTH } from '../../constants';
 
 export const OTP_SETTINGS: StringSettings = {
   MIN: OTP_LENGTH,

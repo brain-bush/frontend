@@ -1,5 +1,5 @@
-import type { LanguageId } from "@/entities/problem";
-import type { ButtonProps } from "antd";
+import type { LanguageId } from '@/entities/problem';
+import type { ButtonProps } from 'antd';
 
 export type ProblemSendSolutionBtnProps = ButtonProps & {
   code: string;

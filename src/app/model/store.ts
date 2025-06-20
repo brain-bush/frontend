@@ -1,8 +1,8 @@
-import { authApi, authReducer, AUTH_REDUCER_PATH } from "@/entities/auth";
-import { contestApi } from "@/entities/contest";
-import { problemApi } from "@/entities/problem";
-import { userApi } from "@/entities/user";
-import { combineReducers, configureStore } from "@reduxjs/toolkit";
+import { authApi, authReducer, AUTH_REDUCER_PATH } from '@/entities/auth';
+import { contestApi } from '@/entities/contest';
+import { problemApi } from '@/entities/problem';
+import { userApi } from '@/entities/user';
+import { combineReducers, configureStore } from '@reduxjs/toolkit';
 
 const mainReducer = combineReducers({
   [AUTH_REDUCER_PATH]: authReducer,
@@ -20,6 +20,6 @@ export const makeStore = () =>
         authApi.middleware,
         userApi.middleware,
         problemApi.middleware,
-        contestApi.middleware,
+        contestApi.middleware
       ),
   });

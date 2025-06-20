@@ -1,9 +1,9 @@
-"use client";
+'use client';
 
-import { Controller, useFormContext } from "react-hook-form";
-import type { FieldValues } from "react-hook-form";
-import type { RHFTextAreaProps } from "./RHFTextArea.types";
-import { Input } from "antd";
+import { Controller, useFormContext } from 'react-hook-form';
+import type { FieldValues } from 'react-hook-form';
+import type { RHFTextAreaProps } from './RHFTextArea.types';
+import { Input } from 'antd';
 
 const { TextArea } = Input;
 

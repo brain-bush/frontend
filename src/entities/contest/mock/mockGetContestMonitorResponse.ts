@@ -1,12 +1,12 @@
-import type { GetContestMonitorResponse } from "../types";
-import { uppercaseLetters } from "@/shared/constants";
-import type { UppercaseLetter } from "@/shared/types";
-import { faker } from "@faker-js/faker";
+import type { GetContestMonitorResponse } from '../types';
+import { uppercaseLetters } from '@/shared/constants';
+import type { UppercaseLetter } from '@/shared/types';
+import { faker } from '@faker-js/faker';
 
 export const mockGetContestMonitorResponse = (): GetContestMonitorResponse => {
   const problemLevels = Array.from(
     { length: faker.number.int({ min: 5, max: 18 }) },
-    () => faker.helpers.arrayElement(uppercaseLetters),
+    () => faker.helpers.arrayElement(uppercaseLetters)
   );
   const problemLevelsSet = new Set<UppercaseLetter>(problemLevels);
   const problemLevelsUnique = Array.from(problemLevelsSet);

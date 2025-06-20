@@ -1,1 +1,1 @@
-export { mockGetUserProfileResponse } from "./mockGetUserProfileResponse";
+export { mockGetUserProfileResponse } from './mockGetUserProfileResponse';

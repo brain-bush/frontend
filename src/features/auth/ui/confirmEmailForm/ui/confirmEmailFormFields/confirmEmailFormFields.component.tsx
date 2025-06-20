@@ -1,7 +1,7 @@
-import type { ConfirmEmailForm } from "@/entities/auth";
-import { useFormContext } from "react-hook-form";
-import { RHFInputOTP, RHFError } from "@/shared/ui";
-import { Flex } from "antd";
+import type { ConfirmEmailForm } from '@/entities/auth';
+import { useFormContext } from 'react-hook-form';
+import { RHFInputOTP, RHFError } from '@/shared/ui';
+import { Flex } from 'antd';
 
 export const ConfirmEmailFormFields = () => {
   const { formState } = useFormContext<ConfirmEmailForm>();

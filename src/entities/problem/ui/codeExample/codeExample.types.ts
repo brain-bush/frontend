@@ -1,4 +1,4 @@
-import type { DefaultProps } from "@/shared/types";
+import type { DefaultProps } from '@/shared/types';
 
 export type CodeExampleProps = DefaultProps & {
   title: string;

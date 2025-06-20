@@ -1,3 +1,3 @@
-import type { DefaultProps } from "@/shared/types";
+import type { DefaultProps } from '@/shared/types';
 
 export type AuthLayoutProps = DefaultProps;

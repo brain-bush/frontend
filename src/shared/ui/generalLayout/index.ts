@@ -1,1 +1,1 @@
-export { GeneralLayout } from "./generalLayout.component";
+export { GeneralLayout } from './generalLayout.component';

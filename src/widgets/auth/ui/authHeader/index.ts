@@ -1,1 +1,1 @@
-export { AuthHeader } from "./authHeader.component";
+export { AuthHeader } from './authHeader.component';

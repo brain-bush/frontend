@@ -1,4 +1,4 @@
-import type { ISODate, Range } from "@/shared/types";
+import type { ISODate, Range } from '@/shared/types';
 
 export type ActivityLevel = Range<0, 5>; // Уровень активности
 

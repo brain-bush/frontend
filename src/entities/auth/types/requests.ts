@@ -1,6 +1,6 @@
-import type { ConfirmEmailForm, LoginForm, RegisterForm } from "./form";
-import type { LoginIdentifierType } from "./loginIdentifierType";
-import type { OauthToken } from "./oauthToken";
+import type { ConfirmEmailForm, LoginForm, RegisterForm } from './form';
+import type { LoginIdentifierType } from './loginIdentifierType';
+import type { OauthToken } from './oauthToken';
 
 export type OauthLoginRequest = {
   oauthToken: OauthToken;

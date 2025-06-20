@@ -1,9 +1,9 @@
-"use client";
+'use client';
 
-import { Controller, useFormContext } from "react-hook-form";
-import type { FieldValues } from "react-hook-form";
-import type { RHFInputNumberProps } from "./RHFInputNumber.types";
-import { InputNumber } from "antd";
+import { Controller, useFormContext } from 'react-hook-form';
+import type { FieldValues } from 'react-hook-form';
+import type { RHFInputNumberProps } from './RHFInputNumber.types';
+import { InputNumber } from 'antd';
 
 export const RHFInputNumber = <T extends FieldValues>({
   name,

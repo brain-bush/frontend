@@ -19,4 +19,4 @@
  * @returns {string} The full name as a single string.
  */
 export const getFullName = (firstName?: string, lastName?: string): string =>
-  `${firstName ?? ""} ${lastName ?? ""}`.trim();
+  `${firstName ?? ''} ${lastName ?? ''}`.trim();

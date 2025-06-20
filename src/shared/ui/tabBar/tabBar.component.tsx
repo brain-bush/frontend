@@ -1,8 +1,8 @@
-import type { TabBarProps } from "./tabBar.types";
-import { TabBarConfigProvider } from "./tabBar.providers";
-import { Tabs } from "antd";
-import { cn } from "../../lib";
-import styles from "./tabBar.module.scss";
+import type { TabBarProps } from './tabBar.types';
+import { TabBarConfigProvider } from './tabBar.providers';
+import { Tabs } from 'antd';
+import { cn } from '../../lib';
+import styles from './tabBar.module.scss';
 
 export const TabBar = ({ className, ...props }: TabBarProps) => {
   return (

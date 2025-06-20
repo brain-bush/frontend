@@ -1,4 +1,4 @@
-import type { ProblemForList } from "@/entities/problem";
+import type { ProblemForList } from '@/entities/problem';
 
 export type ProblemsListProps = {
   problems: ProblemForList[];

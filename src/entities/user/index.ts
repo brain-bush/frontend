@@ -12,7 +12,7 @@ export type {
   Notice,
   NoticeId,
   NoticeType,
-} from "./types";
+} from './types';
 
 export {
   SolvedProblemsByDifficulty,
@@ -23,9 +23,9 @@ export {
   UserSocialsList,
   UserInfoCard,
   EditProfileBtn,
-} from "./ui";
+} from './ui';
 
-export { getFullName } from "./lib";
+export { getFullName } from './lib';
 
 export {
   userApi,
@@ -34,7 +34,7 @@ export {
   USER_API_PATHS,
   useGetUserNoticesQuery,
   readUserNoticesMutation,
-} from "./api";
+} from './api';
 
 export {
   getMockUser,
@@ -44,6 +44,6 @@ export {
   getMockUserActivityStats,
   getMockUserSocials,
   mockGetUserNoticesResponse,
-} from "./mock";
+} from './mock';
 
-export { NOTICE_TYPES, NOTICES_POLLING_INTERVAL } from "./constants";
+export { NOTICE_TYPES, NOTICES_POLLING_INTERVAL } from './constants';

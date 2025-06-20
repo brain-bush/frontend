@@ -1,11 +1,11 @@
-import type { NoticeCardProps } from "./noticeCard.types";
-import { Flex } from "antd";
-import { NoticeTag } from "../noticeTag";
-import { cn } from "@/shared/lib";
-import { format } from "date-fns";
-import Paragraph from "antd/es/typography/Paragraph";
-import Text from "antd/es/typography/Text";
-import styles from "./noticeCard.module.scss";
+import type { NoticeCardProps } from './noticeCard.types';
+import { Flex } from 'antd';
+import { NoticeTag } from '../noticeTag';
+import { cn } from '@/shared/lib';
+import { format } from 'date-fns';
+import Paragraph from 'antd/es/typography/Paragraph';
+import Text from 'antd/es/typography/Text';
+import styles from './noticeCard.module.scss';
 
 export const NoticeCard = ({
   notice,
@@ -14,18 +14,17 @@ export const NoticeCard = ({
 }: NoticeCardProps) => {
   const { date, isRead, text, type } = notice;
 
-  const isTagShown = type !== "message";
+  const isTagShown = type !== 'message';
 
-  const timePart = format(new Date(date), "HH:mm");
-  const datePart = format(new Date(date), "dd/MM/yy");
+  const timePart = format(new Date(date), 'HH:mm');
+  const datePart = format(new Date(date), 'dd/MM/yy');
 
   return (
     <Flex
       vertical
       gap="small"
       className={cn(styles.container, className)}
-      {...props}
-    >
+      {...props}>
       {isTagShown && (
         <span>
           <NoticeTag type={type} />

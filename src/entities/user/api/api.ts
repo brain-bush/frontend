@@ -1,13 +1,13 @@
-import type { GetUserNoticesResponse } from "../types";
-import { createApi } from "@reduxjs/toolkit/query/react";
+import type { GetUserNoticesResponse } from '../types';
+import { createApi } from '@reduxjs/toolkit/query/react';
 import {
   KEEP_UNUSED_DATA_FOR,
   USER_API_PATHS,
   USER_REDUCER_API_PATH,
   USER_TAGS,
-} from "./constants";
-import { baseQuery, createApiRequest, METHODS } from "@/shared/api";
-import { isProduction } from "@/shared/constants";
+} from './constants';
+import { baseQuery, createApiRequest, METHODS } from '@/shared/api';
+import { isProduction } from '@/shared/constants';
 
 const USER_TAG_TYPES = Object.values(USER_TAGS);
 
@@ -36,11 +36,11 @@ export const userApi = createApi({
       // оптимистический апдейт кэша getUserNotices
       onQueryStarted(_request, { dispatch, queryFulfilled }) {
         const patchResult = dispatch(
-          userApi.util.updateQueryData("getUserNotices", undefined, (draft) => {
+          userApi.util.updateQueryData('getUserNotices', undefined, (draft) => {
             draft.forEach((notice) => {
               notice.isRead = true;
             });
-          }),
+          })
         );
         queryFulfilled.catch(() => patchResult.undo());
       },

@@ -1,1 +1,1 @@
-export { CopyBtn } from "./copyBtn.component";
+export { CopyBtn } from './copyBtn.component';

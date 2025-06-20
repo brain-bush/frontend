@@ -1,1 +1,1 @@
-export { LoginFormButtons } from "./loginFormButtons.component";
+export { LoginFormButtons } from './loginFormButtons.component';

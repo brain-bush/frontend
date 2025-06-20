@@ -1,2 +1,2 @@
-export { UserAnalytics } from "./userAnalytics";
-export { UserInfo } from "./userInfo";
+export { UserAnalytics } from './userAnalytics';
+export { UserInfo } from './userInfo';

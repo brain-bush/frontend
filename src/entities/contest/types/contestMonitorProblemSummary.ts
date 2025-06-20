@@ -1,4 +1,4 @@
-import type { UppercaseLetter } from "@/shared/types";
+import type { UppercaseLetter } from '@/shared/types';
 
 export type ContestMonitorProblemSummary = {
   level: UppercaseLetter;

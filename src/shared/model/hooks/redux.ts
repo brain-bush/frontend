@@ -3,7 +3,7 @@ import {
   useDispatch,
   useSelector,
   useStore,
-} from "react-redux";
+} from 'react-redux';
 
 export const useAppStore: () => AppStore = useStore;
 

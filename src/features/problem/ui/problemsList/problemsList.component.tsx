@@ -1,11 +1,11 @@
-import type { ProblemsListProps } from "./problemsList.types";
-import { Divider, Flex } from "antd";
-import { joinPaths } from "@/shared/lib";
-import { ProblemCard } from "@/entities/problem";
-import { getSolvedProblemsCount } from "./lib";
-import Title from "antd/es/typography/Title";
-import Text from "antd/es/typography/Text";
-import styles from "./problemsList.module.scss";
+import type { ProblemsListProps } from './problemsList.types';
+import { Divider, Flex } from 'antd';
+import { joinPaths } from '@/shared/lib';
+import { ProblemCard } from '@/entities/problem';
+import { getSolvedProblemsCount } from './lib';
+import Title from 'antd/es/typography/Title';
+import Text from 'antd/es/typography/Text';
+import styles from './problemsList.module.scss';
 
 export const ProblemsList = ({ problems }: ProblemsListProps) => {
   const problemsCount = getSolvedProblemsCount(problems);
@@ -23,8 +23,7 @@ export const ProblemsList = ({ problems }: ProblemsListProps) => {
       <Flex vertical component="ul" className={styles.list}>
         {problems.map((problem) => (
           <li
-            key={joinPaths(problem.contestId.toString(), problem.problemLevel)}
-          >
+            key={joinPaths(problem.contestId.toString(), problem.problemLevel)}>
             <Divider className={styles.divider} />
             <ProblemCard problem={problem} />
           </li>

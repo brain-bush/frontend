@@ -1,1 +1,1 @@
-export { RHFCheckbox } from "./RHFCheckbox.component";
+export { RHFCheckbox } from './RHFCheckbox.component';

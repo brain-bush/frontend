@@ -1,10 +1,10 @@
-"use client";
+'use client';
 
-import type { ConfirmEmailForm } from "@/entities/auth";
-import { Button, Flex } from "antd";
-import { useFormContext } from "react-hook-form";
-import { OTPTimer } from "..";
-import styles from "./confirmEmailFormButtons.module.scss";
+import type { ConfirmEmailForm } from '@/entities/auth';
+import { Button, Flex } from 'antd';
+import { useFormContext } from 'react-hook-form';
+import { OTPTimer } from '..';
+import styles from './confirmEmailFormButtons.module.scss';
 
 export const ConfirmEmailFormButtons = () => {
   const { formState } = useFormContext<ConfirmEmailForm>();
@@ -20,8 +20,7 @@ export const ConfirmEmailFormButtons = () => {
         disabled={isSubmitDisabled}
         block
         loading={isLoading}
-        className={styles.btn}
-      >
+        className={styles.btn}>
         Подтвердить
       </Button>
       <OTPTimer />

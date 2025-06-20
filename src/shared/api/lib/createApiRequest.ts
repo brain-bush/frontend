@@ -1,5 +1,5 @@
-import type { FetchArgs } from "@reduxjs/toolkit/query";
-import snakify from "snakify-ts";
+import type { FetchArgs } from '@reduxjs/toolkit/query';
+import snakify from 'snakify-ts';
 
 /**
  * Converts any request body to snake_case before sending it to the API.

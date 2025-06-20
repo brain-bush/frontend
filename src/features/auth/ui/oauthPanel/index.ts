@@ -1,1 +1,1 @@
-export { OauthPanel } from "./oauthPanel.component";
+export { OauthPanel } from './oauthPanel.component';

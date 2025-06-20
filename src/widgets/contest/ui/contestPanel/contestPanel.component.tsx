@@ -1,11 +1,11 @@
-"use client";
+'use client';
 
-import { ContestInfo } from "./ui";
-import { ProblemsList } from "@/features/problem";
-import { useContest } from "@/entities/contest";
-import { Flex, Divider } from "antd";
-import { Timer } from "@/shared/ui";
-import styles from "./contestPanel.module.scss";
+import { ContestInfo } from './ui';
+import { ProblemsList } from '@/features/problem';
+import { useContest } from '@/entities/contest';
+import { Flex, Divider } from 'antd';
+import { Timer } from '@/shared/ui';
+import styles from './contestPanel.module.scss';
 
 export const ContestPanel = () => {
   const { data: contest } = useContest();
@@ -28,8 +28,7 @@ export const ContestPanel = () => {
         gap="small"
         align="end"
         justify="center"
-        className={styles.footer}
-      >
+        className={styles.footer}>
         <Timer start={new Date(start)} end={new Date(end)} />
       </Flex>
     </Flex>

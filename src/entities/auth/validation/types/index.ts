@@ -1,1 +1,1 @@
-export type { StringSettings } from "./stringSettings";
+export type { StringSettings } from './stringSettings';

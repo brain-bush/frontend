@@ -1,5 +1,5 @@
-import type { ContestForList } from "@/entities/contest";
+import type { ContestForList } from '@/entities/contest';
 
 export type ContestInfoProps = {
-  info: Pick<ContestForList, "contestId" | "name" | "description">;
+  info: Pick<ContestForList, 'contestId' | 'name' | 'description'>;
 };

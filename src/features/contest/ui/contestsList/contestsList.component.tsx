@@ -1,7 +1,7 @@
-import type { ContestsListProps } from "./contestsList.types";
-import { Flex } from "antd";
-import { ContestCard } from "../contestCard";
-import styles from "./contestsList.module.scss";
+import type { ContestsListProps } from './contestsList.types';
+import { Flex } from 'antd';
+import { ContestCard } from '../contestCard';
+import styles from './contestsList.module.scss';
 
 export const ContestsList = ({ contests }: ContestsListProps) => {
   return (

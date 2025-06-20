@@ -1,10 +1,10 @@
-"use client";
+'use client';
 
-import type { CopyBtnProps } from "./copyBtn.types";
-import { Button, message } from "antd";
-import { CopyOutlined } from "@ant-design/icons";
-import { cn } from "../../lib";
-import styles from "./copyBtn.module.scss";
+import type { CopyBtnProps } from './copyBtn.types';
+import { Button, message } from 'antd';
+import { CopyOutlined } from '@ant-design/icons';
+import { cn } from '../../lib';
+import styles from './copyBtn.module.scss';
 
 export const CopyBtn = ({ text, className, ...props }: CopyBtnProps) => {
   const [messageApi, contextHolder] = message.useMessage();
@@ -12,8 +12,8 @@ export const CopyBtn = ({ text, className, ...props }: CopyBtnProps) => {
   const handleCopy = () => {
     navigator.clipboard.writeText(text);
     messageApi.open({
-      type: "success",
-      content: "Скопировано!",
+      type: 'success',
+      content: 'Скопировано!',
       duration: 2,
     });
   };

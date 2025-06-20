@@ -1,3 +1,3 @@
 export const PROBLEM_SEARCH_PARAMS = {
-  tab: "tab",
+  tab: 'tab',
 } as const;

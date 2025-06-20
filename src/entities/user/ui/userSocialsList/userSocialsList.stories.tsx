@@ -1,14 +1,14 @@
-import type { Meta, StoryObj } from "@storybook/react";
-import { UserSocialsList } from "./userSocialsList.component";
-import { faker } from "@faker-js/faker";
-import { getMockUserSocials } from "../../mock";
+import type { Meta, StoryObj } from '@storybook/react';
+import { UserSocialsList } from './userSocialsList.component';
+import { faker } from '@faker-js/faker';
+import { getMockUserSocials } from '../../mock';
 
 const meta = {
   component: UserSocialsList,
-  title: "Entities/User/UserSocialsList",
-  tags: ["autodocs"],
+  title: 'Entities/User/UserSocialsList',
+  tags: ['autodocs'],
   parameters: {
-    layout: "centered",
+    layout: 'centered',
   },
   args: {
     nickname: faker.internet.displayName(),

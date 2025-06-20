@@ -1,4 +1,4 @@
-import type { ContestForList } from "@/entities/contest";
+import type { ContestForList } from '@/entities/contest';
 
 export type ContestsListProps = {
   contests: ContestForList[];

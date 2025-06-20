@@ -1,1 +1,1 @@
-export { EditProfileBtn } from "./editProfileBtn.component";
+export { EditProfileBtn } from './editProfileBtn.component';

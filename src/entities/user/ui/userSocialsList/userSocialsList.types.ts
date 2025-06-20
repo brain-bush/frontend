@@ -1,5 +1,5 @@
-import type { DefaultProps } from "@/shared/types";
-import type { Socials } from "../../types";
+import type { DefaultProps } from '@/shared/types';
+import type { Socials } from '../../types';
 
 export type UserSocialsListProps = DefaultProps & {
   socials: Socials;

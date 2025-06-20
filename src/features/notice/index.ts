@@ -3,6 +3,6 @@ export {
   NoticeCard,
   NoticeDropdownContent,
   NoticeList,
-} from "./ui";
+} from './ui';
 
-export { usePollingGetUserNoticesQuery } from "./hooks";
+export { usePollingGetUserNoticesQuery } from './hooks';

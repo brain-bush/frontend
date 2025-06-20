@@ -1,1 +1,1 @@
-export { ProblemSendSolutionFileDragger } from "./problemSendSolutionFileDragger.component";
+export { ProblemSendSolutionFileDragger } from './problemSendSolutionFileDragger.component';

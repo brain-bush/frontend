@@ -1,12 +1,12 @@
-import type { ContestCardProps } from "./contestCard.types";
-import { Flex } from "antd";
-import { ContestTitle } from "@/entities/contest";
-import { getFormattedDateTime } from "@/shared/lib";
-import { ContestEnterBtn } from "../contestEnterBtn";
-import { ContestStatus } from "../contestStatus";
-import Paragraph from "antd/es/typography/Paragraph";
-import Text from "antd/es/typography/Text";
-import styles from "./contestCard.module.scss";
+import type { ContestCardProps } from './contestCard.types';
+import { Flex } from 'antd';
+import { ContestTitle } from '@/entities/contest';
+import { getFormattedDateTime } from '@/shared/lib';
+import { ContestEnterBtn } from '../contestEnterBtn';
+import { ContestStatus } from '../contestStatus';
+import Paragraph from 'antd/es/typography/Paragraph';
+import Text from 'antd/es/typography/Text';
+import styles from './contestCard.module.scss';
 
 export const ContestCard = ({ contest }: ContestCardProps) => {
   const { contestId, name, description, status, start, isUserRegistered } =
@@ -20,8 +20,7 @@ export const ContestCard = ({ contest }: ContestCardProps) => {
       gap="large"
       align="center"
       justify="space-between"
-      className={styles.container}
-    >
+      className={styles.container}>
       <Flex vertical gap="middle">
         <Flex vertical gap="small">
           <ContestTitle name={name} contestId={contestId} level={5} />

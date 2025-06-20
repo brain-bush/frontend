@@ -1,1 +1,1 @@
-export { RegisterFormFields } from "./registerFormFields.component";
+export { RegisterFormFields } from './registerFormFields.component';
