@@ -1,17 +1,17 @@
-'use client';
+"use client";
 
-import type { ConfirmEmailRequest } from '@/entities/auth';
-import { useForm, FormProvider } from 'react-hook-form';
-import { zodResolver } from '@hookform/resolvers/zod';
+import type { ConfirmEmailRequest } from "@/entities/auth";
+import { useForm, FormProvider } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
 import {
   actions,
   confirmEmailSchema,
   useEmailToConfirm,
-} from '@/entities/auth';
-import { Flex } from 'antd';
-import { ConfirmEmailFormButtons, ConfirmEmailFormFields } from './ui';
-import { useCallback } from 'react';
-import { useAppDispatch } from '@/shared/model';
+} from "@/entities/auth";
+import { Flex } from "antd";
+import { ConfirmEmailFormButtons, ConfirmEmailFormFields } from "./ui";
+import { useCallback } from "react";
+import { useAppDispatch } from "@/shared/model";
 
 export const ConfirmEmailForm = () => {
   const dispatch = useAppDispatch();
@@ -19,11 +19,11 @@ export const ConfirmEmailForm = () => {
 
   const methods = useForm({
     defaultValues: {
-      email: '',
-      code: '',
+      email: "",
+      code: "",
     },
-    mode: 'onSubmit',
-    criteriaMode: 'all',
+    mode: "onSubmit",
+    criteriaMode: "all",
     shouldUseNativeValidation: false,
     shouldUnregister: true,
     shouldFocusError: true,
@@ -44,7 +44,7 @@ export const ConfirmEmailForm = () => {
 
       dispatch(actions.confirmEmail(confirmEmailRequest));
     },
-    [dispatch, emailToConfirm]
+    [dispatch, emailToConfirm],
   );
 
   return (
@@ -53,7 +53,8 @@ export const ConfirmEmailForm = () => {
         component="form"
         onSubmit={handleSubmit(handleConfirm)}
         vertical
-        gap={40}>
+        gap={40}
+      >
         <ConfirmEmailFormFields />
         <ConfirmEmailFormButtons />
       </Flex>

@@ -1,4 +1,4 @@
-import type { Rating } from './rating';
+import type { Rating } from "./rating";
 
 export type Socials = {
   github?: string;

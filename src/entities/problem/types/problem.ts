@@ -3,7 +3,7 @@ import type {
   ProblemForList,
   ProblemResources,
   ProblemTest,
-} from '../types';
+} from "../types";
 
 export type Problem = ProblemForList & {
   description: string;

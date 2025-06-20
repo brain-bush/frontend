@@ -1,1 +1,1 @@
-export { NoticeTag } from './noticeTag.component';
+export { NoticeTag } from "./noticeTag.component";

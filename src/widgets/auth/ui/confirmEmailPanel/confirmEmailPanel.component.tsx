@@ -1,7 +1,7 @@
-import { ConfirmEmailForm } from '@/features/auth';
-import Paragraph from 'antd/es/typography/Paragraph';
-import styles from './confirmEmailPanel.module.scss';
-import { ConfigProvider } from 'antd';
+import { ConfirmEmailForm } from "@/features/auth";
+import Paragraph from "antd/es/typography/Paragraph";
+import styles from "./confirmEmailPanel.module.scss";
+import { ConfigProvider } from "antd";
 
 export const ConfirmEmailPanel = () => {
   return (
@@ -10,7 +10,8 @@ export const ConfirmEmailPanel = () => {
         token: {
           fontSize: 20,
         },
-      }}>
+      }}
+    >
       <div className={styles.container}>
         <Paragraph className={styles.hint}>
           Код для подтверждения личности был отправлен на ваш e-mail адрес

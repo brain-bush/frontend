@@ -1,13 +1,13 @@
-import type { Meta, StoryObj } from '@storybook/react';
-import { ActivityCalendar } from './activityCalendar.component';
-import { getMockUserActivities } from '../../mock/utils';
+import type { Meta, StoryObj } from "@storybook/react";
+import { ActivityCalendar } from "./activityCalendar.component";
+import { getMockUserActivities } from "../../mock/utils";
 
 const meta = {
   component: ActivityCalendar,
-  title: 'Entities/User/ActivityCalendar',
-  tags: ['autodocs'],
+  title: "Entities/User/ActivityCalendar",
+  tags: ["autodocs"],
   parameters: {
-    layout: 'centered',
+    layout: "centered",
   },
   args: {
     activities: getMockUserActivities(),

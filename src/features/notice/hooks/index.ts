@@ -1,1 +1,1 @@
-export { usePollingGetUserNoticesQuery } from './usePollingGetUserNoticesQuery';
+export { usePollingGetUserNoticesQuery } from "./usePollingGetUserNoticesQuery";

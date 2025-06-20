@@ -1,26 +1,26 @@
-'use client';
+"use client";
 
-import type { MenuProps } from 'antd/lib';
-import type { LanguageId } from '@/entities/problem';
-import type { EditorProps } from '@monaco-editor/react';
+import type { MenuProps } from "antd/lib";
+import type { LanguageId } from "@/entities/problem";
+import type { EditorProps } from "@monaco-editor/react";
 import {
   DEFAULT_LANGUAGE_ID,
   LANGUAGES,
   useProblem,
   useProblemParams,
-} from '@/entities/problem';
-import { useEffect, useState } from 'react';
-import { Button, Flex } from 'antd';
-import { QuestionCircleOutlined } from '@ant-design/icons';
-import { LanguageDropdown } from '@/entities/problem';
-import { CodeEditor } from '@/shared/ui';
+} from "@/entities/problem";
+import { useEffect, useState } from "react";
+import { Button, Flex } from "antd";
+import { QuestionCircleOutlined } from "@ant-design/icons";
+import { LanguageDropdown } from "@/entities/problem";
+import { CodeEditor } from "@/shared/ui";
 import {
   ProblemSendSolutionBtn,
   ProblemSendSolutionFileBtn,
-} from '@/features/problem';
-import { ROUTER_PATHS } from '@/shared/constants';
-import styles from './problemCodePanel.module.scss';
-import Link from 'next/link';
+} from "@/features/problem";
+import { ROUTER_PATHS } from "@/shared/constants";
+import styles from "./problemCodePanel.module.scss";
+import Link from "next/link";
 
 export const ProblemCodePanel = () => {
   const { data: problem, isLoading: isProblemLoading } = useProblem();
@@ -28,7 +28,7 @@ export const ProblemCodePanel = () => {
   const { contestId } = useProblemParams();
 
   const [languageId, setLanguageId] = useState<LanguageId>(DEFAULT_LANGUAGE_ID);
-  const [code, setCode] = useState<string>('');
+  const [code, setCode] = useState<string>("");
 
   useEffect(() => {
     if (problem) {
@@ -37,11 +37,11 @@ export const ProblemCodePanel = () => {
     }
   }, [problem]);
 
-  const handleSelectLanguage: MenuProps['onClick'] = (event) => {
+  const handleSelectLanguage: MenuProps["onClick"] = (event) => {
     setLanguageId(Number(event.key) as LanguageId);
   };
 
-  const handleChangeCode: EditorProps['onChange'] = (event) => {
+  const handleChangeCode: EditorProps["onChange"] = (event) => {
     if (event !== undefined) {
       setCode(event);
     }
@@ -61,7 +61,8 @@ export const ProblemCodePanel = () => {
             ROUTER_PATHS.HOME + ROUTER_PATHS.CONTEST.INDEX(contestId.toString())
           }
           legacyBehavior
-          passHref>
+          passHref
+        >
           <Button icon={<QuestionCircleOutlined />}>Задать вопрос</Button>
         </Link>
       </Flex>
@@ -74,7 +75,7 @@ export const ProblemCodePanel = () => {
           value={code}
         />
       </div>
-      <Flex justify="flex-end" gap={'small'} className={styles.bottomContainer}>
+      <Flex justify="flex-end" gap={"small"} className={styles.bottomContainer}>
         <ProblemSendSolutionFileBtn />
         <ProblemSendSolutionBtn code={code} languageId={languageId}>
           Отправить

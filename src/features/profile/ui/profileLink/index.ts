@@ -1,1 +1,1 @@
-export { ProfileLink } from './profileLink.component';
+export { ProfileLink } from "./profileLink.component";

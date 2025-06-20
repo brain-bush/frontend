@@ -1,7 +1,7 @@
-import type { RegisterForm } from '@/entities/auth';
-import { useFormContext } from 'react-hook-form';
-import { RHFInput, RHFInputPassword, RHFError } from '@/shared/ui';
-import { Flex } from 'antd';
+import type { RegisterForm } from "@/entities/auth";
+import { useFormContext } from "react-hook-form";
+import { RHFInput, RHFInputPassword, RHFError } from "@/shared/ui";
+import { Flex } from "antd";
 
 export const RegisterFormFields = () => {
   const { formState } = useFormContext<RegisterForm>();

@@ -1,4 +1,4 @@
-import type { TitleProps } from 'antd/es/typography/Title';
+import type { TitleProps } from "antd/es/typography/Title";
 
 export type ContestTitleProps = TitleProps & {
   name: string;

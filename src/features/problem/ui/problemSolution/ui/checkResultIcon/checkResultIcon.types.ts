@@ -1,3 +1,3 @@
-import type { ProblemSolutionCheckResult } from '@/entities/problem';
+import type { ProblemSolutionCheckResult } from "@/entities/problem";
 
 export type CheckResultIconProps = { checkResult: ProblemSolutionCheckResult };

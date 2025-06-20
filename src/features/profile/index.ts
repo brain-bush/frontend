@@ -1,4 +1,4 @@
-export type { ProfileParamsWrapper, GetUserProfileResponse } from './types';
+export type { ProfileParamsWrapper, GetUserProfileResponse } from "./types";
 
 export {
   UserActivity,
@@ -6,10 +6,10 @@ export {
   SolvedProblemsCount,
   LogoutBtn,
   ProfileLink,
-} from './ui';
+} from "./ui";
 
-export { mockGetUserProfileResponse } from './mock';
+export { mockGetUserProfileResponse } from "./mock";
 
-export { useGetUserProfileQuery } from './api';
+export { useGetUserProfileQuery } from "./api";
 
-export { useProfileParams, useIsCurrentUser } from './hooks';
+export { useProfileParams, useIsCurrentUser } from "./hooks";

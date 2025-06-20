@@ -1,5 +1,5 @@
-import type { DefaultProps } from '../../types';
-import { ConfigProvider } from 'antd';
+import type { DefaultProps } from "../../types";
+import { ConfigProvider } from "antd";
 
 export const BackLinkConfigProvider = ({ children }: DefaultProps) => {
   return (

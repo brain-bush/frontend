@@ -1,1 +1,1 @@
-export { UserActivity } from './userActivity.component';
+export { UserActivity } from "./userActivity.component";

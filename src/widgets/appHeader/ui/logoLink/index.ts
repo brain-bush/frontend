@@ -1,1 +1,1 @@
-export { LogoLink } from './logoLink.component';
+export { LogoLink } from "./logoLink.component";

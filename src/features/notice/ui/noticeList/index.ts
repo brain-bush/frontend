@@ -1,1 +1,1 @@
-export { NoticeList } from './noticeList.component';
+export { NoticeList } from "./noticeList.component";

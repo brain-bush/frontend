@@ -13,7 +13,7 @@ export type {
   GetContestResponse,
   GetContestsListResponse,
   RegisterUserForContestRequest,
-} from './types';
+} from "./types";
 
 export {
   CONTEST_REDUCER_API_PATH,
@@ -22,14 +22,14 @@ export {
   useGetContestQuery,
   useGetContestsListQuery,
   registerUserForContestMutation,
-} from './api';
+} from "./api";
 
 export {
   mockGetContestMonitorResponse,
   mockGetContestResponse,
   mockGetContestsListResponse,
-} from './mock';
+} from "./mock";
 
-export { useContestParams, useContest } from './hooks';
+export { useContestParams, useContest } from "./hooks";
 
-export { ContestMonitorLink, ContestTitle } from './ui';
+export { ContestMonitorLink, ContestTitle } from "./ui";

@@ -9,11 +9,11 @@ import type {
   RequestNewCodeRequest,
   RefreshResponse,
   RegisterResponse,
-} from '../types';
-import { createApi } from '@reduxjs/toolkit/query/react';
-import { AUTH_API_PATHS, AUTH_REDUCER_API_PATH } from './constants';
-import { baseQueryWithReauth } from './baseQuery';
-import { createApiRequest, METHODS } from '@/shared/api';
+} from "../types";
+import { createApi } from "@reduxjs/toolkit/query/react";
+import { AUTH_API_PATHS, AUTH_REDUCER_API_PATH } from "./constants";
+import { baseQueryWithReauth } from "./baseQuery";
+import { createApiRequest, METHODS } from "@/shared/api";
 
 export const authApi = createApi({
   reducerPath: AUTH_REDUCER_API_PATH,

@@ -1,1 +1,1 @@
-export { useContestMonitorTable } from './useContestMonitorTable';
+export { useContestMonitorTable } from "./useContestMonitorTable";

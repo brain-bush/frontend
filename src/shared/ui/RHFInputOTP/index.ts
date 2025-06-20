@@ -1,1 +1,1 @@
-export { RHFInputOTP } from './RHFInput.component';
+export { RHFInputOTP } from "./RHFInput.component";

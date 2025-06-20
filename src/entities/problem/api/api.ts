@@ -8,17 +8,17 @@ import type {
   GetProblemSolutionsResponse,
   CheckProblemSolutionResponse,
   ProblemSolution,
-} from '../types';
-import { createApi } from '@reduxjs/toolkit/query/react';
+} from "../types";
+import { createApi } from "@reduxjs/toolkit/query/react";
 import {
   PROBLEM_REDUCER_API_PATH,
   PROBLEM_API_PATHS,
   KEEP_UNUSED_DATA_FOR,
   PROBLEM_TAGS,
-} from './constants';
-import { baseQuery } from '@/shared/api';
-import { createApiRequest, joinPaths } from '@/shared/lib';
-import { isProduction } from '@/shared/constants';
+} from "./constants";
+import { baseQuery } from "@/shared/api";
+import { createApiRequest, joinPaths } from "@/shared/lib";
+import { isProduction } from "@/shared/constants";
 
 const PROBLEM_TAG_TYPES = Object.values(PROBLEM_TAGS);
 
@@ -35,7 +35,7 @@ export const problemApi = createApi({
         createApiRequest({
           url: PROBLEM_API_PATHS.PROBLEM(
             problemIdParams.contestId.toString(),
-            problemIdParams.problemLevel
+            problemIdParams.problemLevel,
           ),
         }),
       providesTags: (_result, _error, problemIdParams) => [
@@ -43,7 +43,7 @@ export const problemApi = createApi({
           type: PROBLEM_TAGS.PROBLEM,
           id: joinPaths(
             problemIdParams.contestId.toString(),
-            problemIdParams.problemLevel
+            problemIdParams.problemLevel,
           ),
         },
       ],
@@ -73,7 +73,7 @@ export const problemApi = createApi({
         createApiRequest({
           url: PROBLEM_API_PATHS.SOLUTIONS(
             problemIdParams.contestId.toString(),
-            problemIdParams.problemLevel
+            problemIdParams.problemLevel,
           ),
         }),
       providesTags: (_result, _error, problemIdParams) => [
@@ -81,7 +81,7 @@ export const problemApi = createApi({
           type: PROBLEM_TAGS.PROBLEM_SOLUTIONS,
           id: joinPaths(
             problemIdParams.contestId.toString(),
-            problemIdParams.problemLevel
+            problemIdParams.problemLevel,
           ),
         },
       ],
@@ -97,26 +97,26 @@ export const problemApi = createApi({
               type: PROBLEM_TAGS.PROBLEM_SOLUTIONS,
               id: joinPaths(
                 solutionRequest.contestId.toString(),
-                solutionRequest.problemLevel
+                solutionRequest.problemLevel,
               ),
             },
           ]
         : undefined,
       async onCacheEntryAdded(
         solutionRequest,
-        { dispatch, cacheDataLoaded, cacheEntryRemoved }
+        { dispatch, cacheDataLoaded, cacheEntryRemoved },
       ) {
         // eslint-disable-next-line no-unused-vars
         const updateCache = (updater: (draft: ProblemSolution[]) => void) => {
           dispatch(
             problemApi.util.updateQueryData(
-              'getProblemSolutions',
+              "getProblemSolutions",
               {
                 contestId: solutionRequest.contestId,
                 problemLevel: solutionRequest.problemLevel,
               },
-              updater
-            )
+              updater,
+            ),
           );
         };
         const findTargetSolutionIndex = (draft: ProblemSolution[]) =>
@@ -127,7 +127,7 @@ export const problemApi = createApi({
             const targetSolutionIndex = findTargetSolutionIndex(draft);
 
             if (targetSolutionIndex !== -1) {
-              draft[targetSolutionIndex].checkResult = 'error';
+              draft[targetSolutionIndex].checkResult = "error";
             }
           });
         };
@@ -135,7 +135,7 @@ export const problemApi = createApi({
         updateCache((draft) => {
           const targetSolution: ProblemSolution = {
             ...solutionRequest,
-            checkResult: 'checking',
+            checkResult: "checking",
           };
           draft.push(targetSolution);
         });
@@ -143,22 +143,22 @@ export const problemApi = createApi({
         const ws = new WebSocket(
           PROBLEM_API_PATHS.CHECK_SOLUTION_WS(
             solutionRequest.contestId.toString(),
-            solutionRequest.problemLevel
-          )
+            solutionRequest.problemLevel,
+          ),
         );
         try {
           await cacheDataLoaded;
 
           await new Promise<WebSocket>((resolve, reject) => {
-            ws.addEventListener('open', () => resolve(ws));
-            ws.addEventListener('error', (error) => {
+            ws.addEventListener("open", () => resolve(ws));
+            ws.addEventListener("error", (error) => {
               reject(error);
               ws.close();
             });
-            ws.addEventListener('message', (event) => {
+            ws.addEventListener("message", (event) => {
               try {
                 const data: CheckProblemSolutionResponse = JSON.parse(
-                  event.data
+                  event.data,
                 );
 
                 updateCache((draft) => {
@@ -172,7 +172,7 @@ export const problemApi = createApi({
                 });
               } catch (err) {
                 updateCacheWithError();
-                console.error('WebSocket message parsing error:', err);
+                console.error("WebSocket message parsing error:", err);
               } finally {
                 ws.close();
               }
@@ -183,7 +183,7 @@ export const problemApi = createApi({
           await cacheEntryRemoved;
         } catch (error) {
           updateCacheWithError();
-          console.error('WebSocket error:', error);
+          console.error("WebSocket error:", error);
         } finally {
           await cacheEntryRemoved;
           ws.close();

@@ -1,13 +1,13 @@
-import type { GeneralLayoutProps } from './generalLayout.types';
-import { Layout } from 'antd';
-import { cn } from '../../lib';
-import { Content } from 'antd/es/layout/layout';
-import Sider from 'antd/es/layout/Sider';
-import styles from './generalLayout.module.scss';
+import type { GeneralLayoutProps } from "./generalLayout.types";
+import { Layout } from "antd";
+import { cn } from "../../lib";
+import { Content } from "antd/es/layout/layout";
+import Sider from "antd/es/layout/Sider";
+import styles from "./generalLayout.module.scss";
 
 export const GeneralLayout = ({
   sider = {},
-  width = 'xl',
+  width = "xl",
   children,
   className,
 }: GeneralLayoutProps) => {
@@ -20,14 +20,16 @@ export const GeneralLayout = ({
         styles.container,
         sider.type && styles[sider.type],
         styles[width],
-        className
-      )}>
+        className,
+      )}
+    >
       {hasSider && (
         <Sider
-          theme={'light'}
+          theme={"light"}
           className={styles.sider}
           collapsed
-          collapsedWidth={296}>
+          collapsedWidth={296}
+        >
           {sider.toRender}
         </Sider>
       )}

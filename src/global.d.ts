@@ -1,4 +1,4 @@
-import type * as AppTypes from '@/app/types';
+import type * as AppTypes from "@/app/types";
 
 declare global {
   /**

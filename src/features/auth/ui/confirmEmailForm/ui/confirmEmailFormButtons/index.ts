@@ -1,1 +1,1 @@
-export { ConfirmEmailFormButtons } from './confirmEmailFormButtons.component';
+export { ConfirmEmailFormButtons } from "./confirmEmailFormButtons.component";

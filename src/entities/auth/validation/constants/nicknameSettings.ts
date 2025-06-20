@@ -1,4 +1,4 @@
-import type { StringSettings } from '../types';
+import type { StringSettings } from "../types";
 
 const MIN = 3;
 const MAX = 16;

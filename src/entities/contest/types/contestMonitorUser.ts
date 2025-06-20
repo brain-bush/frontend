@@ -1,4 +1,4 @@
-import type { UppercaseLetter, ISODate } from '@/shared/types';
+import type { UppercaseLetter, ISODate } from "@/shared/types";
 
 export type ContestMonitorUser = {
   nickname: string;

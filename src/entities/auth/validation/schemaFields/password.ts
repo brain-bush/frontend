@@ -1,6 +1,6 @@
-import { z } from 'zod';
-import { PASSWORD_SETTINGS } from '../constants';
-import { getSymbolsWordWithNumber } from '../lib';
+import { z } from "zod";
+import { PASSWORD_SETTINGS } from "../constants";
+import { getSymbolsWordWithNumber } from "../lib";
 
 export const passwordSchemaField = z
   .string()

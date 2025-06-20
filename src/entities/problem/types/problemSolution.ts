@@ -1,10 +1,10 @@
-import type { ISODate } from '@/shared/types';
+import type { ISODate } from "@/shared/types";
 import type {
   LanguageId,
   ProblemIdParams,
   ProblemResources,
   ProblemSolutionCheckResult,
-} from '../types';
+} from "../types";
 
 export type ProblemSolution = ProblemIdParams & {
   date: ISODate;

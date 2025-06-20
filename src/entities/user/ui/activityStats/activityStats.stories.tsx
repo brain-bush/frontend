@@ -1,13 +1,13 @@
-import type { Meta, StoryObj } from '@storybook/react';
-import { ActivityStats } from './activityStats.component';
-import { getMockUserActivityStats } from '../../mock';
+import type { Meta, StoryObj } from "@storybook/react";
+import { ActivityStats } from "./activityStats.component";
+import { getMockUserActivityStats } from "../../mock";
 
 const meta = {
   component: ActivityStats,
-  title: 'Entities/User/ActivityStats',
-  tags: ['autodocs'],
+  title: "Entities/User/ActivityStats",
+  tags: ["autodocs"],
   parameters: {
-    layout: 'centered',
+    layout: "centered",
   },
   args: {
     stats: getMockUserActivityStats(),

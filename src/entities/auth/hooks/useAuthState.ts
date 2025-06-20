@@ -1,8 +1,8 @@
-'use client';
+"use client";
 
-import { useAppSelector } from '@/shared/model';
-import { selectors } from '../model';
-import type { AuthState } from '../types';
+import { useAppSelector } from "@/shared/model";
+import { selectors } from "../model";
+import type { AuthState } from "../types";
 
 type ExtendedAuthState = AuthState & {
   isLoading: boolean;
@@ -39,7 +39,7 @@ export const useAuthState = (): ExtendedAuthState => {
   const user = useAppSelector(selectors.getUser);
   const emailToConfirm = useAppSelector(selectors.getEmailToConfirm);
   const errors = useAppSelector(selectors.getErrors);
-
+  // console.log("USER INFO FROM REDUX: ", user)
   return {
     isLoading,
     isSuccess,

@@ -1,1 +1,1 @@
-export { ContestEnterBtn } from './contestEnterBtn.component';
+export { ContestEnterBtn } from "./contestEnterBtn.component";

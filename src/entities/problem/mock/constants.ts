@@ -1,14 +1,14 @@
-import type { ProblemSolutionCheckResult } from '../types';
+import type { ProblemSolutionCheckResult } from "../types";
 
 export const problemSolutionCheckResults: ProblemSolutionCheckResult[] = [
-  'OK',
-  'CE',
-  'WA',
-  'PE',
-  'TL',
-  'ML',
-  'OL',
-  'RE',
-  'PCF',
-  'IL',
+  "OK",
+  "CE",
+  "WA",
+  "PE",
+  "TL",
+  "ML",
+  "OL",
+  "RE",
+  "PCF",
+  "IL",
 ];

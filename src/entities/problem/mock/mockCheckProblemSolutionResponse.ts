@@ -1,7 +1,7 @@
-import type { CheckProblemSolutionResponse } from '../types';
-import { faker } from '@faker-js/faker';
-import { problemSolutionCheckResults } from './constants';
-import { getMockProblemResouces } from './utils';
+import type { CheckProblemSolutionResponse } from "../types";
+import { faker } from "@faker-js/faker";
+import { problemSolutionCheckResults } from "./constants";
+import { getMockProblemResouces } from "./utils";
 
 export const mockCheckProblemSolutionResponse =
   (): CheckProblemSolutionResponse => ({

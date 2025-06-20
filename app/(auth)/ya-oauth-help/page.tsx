@@ -1,6 +1,6 @@
-'use client';
+"use client";
 
-import { useOauthLogin, useYaOauthToken } from '@/entities/auth';
+import { useOauthLogin, useYaOauthToken } from "@/entities/auth";
 
 export default function YaOauthHelpPage() {
   const oauthToken = useYaOauthToken();

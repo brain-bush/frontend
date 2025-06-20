@@ -1,1 +1,1 @@
-export { getIsTimerShown } from './getIsTimerShown';
+export { getIsTimerShown } from "./getIsTimerShown";

@@ -1,1 +1,1 @@
-export { getContestEnterBtnLabel } from './getContestEnterBtnLabel';
+export { getContestEnterBtnLabel } from "./getContestEnterBtnLabel";

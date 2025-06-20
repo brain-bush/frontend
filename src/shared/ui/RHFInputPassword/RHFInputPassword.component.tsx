@@ -1,9 +1,9 @@
-'use client';
+"use client";
 
-import { Input } from 'antd';
-import { Controller, useFormContext } from 'react-hook-form';
-import type { FieldValues } from 'react-hook-form';
-import type { RHFInputPasswordProps } from './RHFInputPassword.types';
+import { Input } from "antd";
+import { Controller, useFormContext } from "react-hook-form";
+import type { FieldValues } from "react-hook-form";
+import type { RHFInputPasswordProps } from "./RHFInputPassword.types";
 
 export const RHFInputPassword = <T extends FieldValues>({
   name,

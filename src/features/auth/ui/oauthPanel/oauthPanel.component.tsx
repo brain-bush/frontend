@@ -1,9 +1,9 @@
-import type { OauthPanelProps } from './oauthPanel.types';
-import { CONTEXT_WORD } from './oauthPanel.constants';
-import { Flex } from 'antd';
-import { OauthLinks } from '../oauthLinks';
-import Text from 'antd/es/typography/Text';
-import styles from './oauthPanel.module.scss';
+import type { OauthPanelProps } from "./oauthPanel.types";
+import { CONTEXT_WORD } from "./oauthPanel.constants";
+import { Flex } from "antd";
+import { OauthLinks } from "../oauthLinks";
+import Text from "antd/es/typography/Text";
+import styles from "./oauthPanel.module.scss";
 
 export const OauthPanel = ({ context }: OauthPanelProps) => {
   return (

@@ -17,7 +17,7 @@ export type {
   ProblemParamsWrapper,
   ProblemDifficulty,
   LanguageId,
-} from './types';
+} from "./types";
 
 export {
   PROBLEM_REDUCER_API_PATH,
@@ -26,14 +26,14 @@ export {
   useGetProblemQuery,
   useGetProblemSolutionsQuery,
   useGetProblemsListQuery,
-} from './api';
+} from "./api";
 
 export {
   mockCheckProblemSolutionResponse,
   mockGetProblemsListResponse,
   mockGetProblemResponse,
   mockGetProblemSolutionsResponse,
-} from './mock';
+} from "./mock";
 
 export {
   useProblemParams,
@@ -42,7 +42,7 @@ export {
   useLastSolution,
   useProblemTabSearchParam,
   useSendProblemSolutionNotification,
-} from './hooks';
+} from "./hooks";
 
 export {
   SOLUTION_CHECK_RESULT_MESSAGES,
@@ -50,7 +50,7 @@ export {
   DEFAULT_LANGUAGE_ID,
   PROBLEM_SEARCH_PARAMS,
   PROBLEM_TABS,
-} from './constants';
+} from "./constants";
 
 export {
   LanguageDropdown,
@@ -58,6 +58,6 @@ export {
   ProblemCard,
   ProblemDifficultyTag,
   ProblemSolutionStatusSticker,
-} from './ui';
+} from "./ui";
 
-export { getFormattedProblemSolutionTime, getProblemDiffculty } from './lib';
+export { getFormattedProblemSolutionTime, getProblemDiffculty } from "./lib";

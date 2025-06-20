@@ -1,7 +1,7 @@
-'use client';
+"use client";
 
-import { useUser } from '@/entities/auth';
-import { useProfileParams } from './useProfileParams';
+import { useUser } from "@/entities/auth";
+import { useProfileParams } from "./useProfileParams";
 
 /**
  * Hook to determine if the current authenticated user is the same as the user in the profile parameters.

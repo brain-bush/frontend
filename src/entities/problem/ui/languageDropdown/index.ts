@@ -1,1 +1,1 @@
-export { LanguageDropdown } from './languageDropdown.component';
+export { LanguageDropdown } from "./languageDropdown.component";

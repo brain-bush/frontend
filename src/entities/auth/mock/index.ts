@@ -1,1 +1,1 @@
-export { getMockAuthUser } from './utils';
+export { getMockAuthUser } from "./utils";

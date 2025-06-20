@@ -1,4 +1,4 @@
-import type { FlexPropsOmitChildren } from '../../types';
+import type { FlexPropsOmitChildren } from "../../types";
 
 export type IconTextProps = FlexPropsOmitChildren & {
   icon: React.ReactNode;

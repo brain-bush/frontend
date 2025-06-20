@@ -1,5 +1,5 @@
-import type { ProblemDifficulty } from '../../types';
-import type { TagProps } from 'antd';
+import type { ProblemDifficulty } from "../../types";
+import type { TagProps } from "antd";
 
 export type ProblemDifficultyTagProps = TagProps & {
   probemDifficulty: ProblemDifficulty;
@@ -7,5 +7,5 @@ export type ProblemDifficultyTagProps = TagProps & {
 
 export type ProblemDifficultyTagMetrics = Record<
   ProblemDifficulty,
-  { color: ProblemDifficultyTagProps['color']; label: string }
+  { color: ProblemDifficultyTagProps["color"]; label: string }
 >;

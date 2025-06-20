@@ -1,12 +1,12 @@
-'use client';
+"use client";
 
-import type { LogoutBtnProps } from './logoutBtn.types';
-import { ROUTER_PATHS } from '@/shared/constants';
-import { actions } from '@/entities/auth';
-import { useAppDispatch } from '@/shared/model';
-import { Button } from 'antd';
-import { useRouter } from 'next/navigation';
-import { useCallback } from 'react';
+import type { LogoutBtnProps } from "./logoutBtn.types";
+import { ROUTER_PATHS } from "@/shared/constants";
+import { actions } from "@/entities/auth";
+import { useAppDispatch } from "@/shared/model";
+import { Button } from "antd";
+import { useRouter } from "next/navigation";
+import { useCallback } from "react";
 
 export const LogoutBtn = ({ ...props }: LogoutBtnProps) => {
   const dispatch = useAppDispatch();

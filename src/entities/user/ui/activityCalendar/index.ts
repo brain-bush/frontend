@@ -1,1 +1,1 @@
-export { ActivityCalendar } from './activityCalendar.component';
+export { ActivityCalendar } from "./activityCalendar.component";

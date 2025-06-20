@@ -1,4 +1,4 @@
-import type { ParamsWrapper } from '@/shared/types';
+import type { ParamsWrapper } from "@/shared/types";
 
 export type ContestParams = {
   contestId: string;

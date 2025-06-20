@@ -1,6 +1,6 @@
-import type { ProblemDifficultyTagProps } from './problemDifficultyTag.types';
-import { problemDifficultyTagMetrics } from './problemDifficultyTag.constants';
-import { Tag } from 'antd';
+import type { ProblemDifficultyTagProps } from "./problemDifficultyTag.types";
+import { problemDifficultyTagMetrics } from "./problemDifficultyTag.constants";
+import { Tag } from "antd";
 
 export const ProblemDifficultyTag = ({
   probemDifficulty,

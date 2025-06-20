@@ -1,1 +1,1 @@
-export { Contests } from './contests.component';
+export { Contests } from "./contests.component";

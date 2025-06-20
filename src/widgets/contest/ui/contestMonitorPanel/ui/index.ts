@@ -1,1 +1,1 @@
-export { ContestMonitorHeader } from './contestMonitorHeader';
+export { ContestMonitorHeader } from "./contestMonitorHeader";

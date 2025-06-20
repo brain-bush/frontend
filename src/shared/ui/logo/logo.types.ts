@@ -1,3 +1,3 @@
-import type { ImageProps } from 'next/image';
+import type { ImageProps } from "next/image";
 
-export type LogoProps = Omit<ImageProps, 'src' | 'alt'>;
+export type LogoProps = Omit<ImageProps, "src" | "alt">;

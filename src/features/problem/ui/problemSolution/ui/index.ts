@@ -1,1 +1,1 @@
-export { CheckResultIcon } from './checkResultIcon';
+export { CheckResultIcon } from "./checkResultIcon";

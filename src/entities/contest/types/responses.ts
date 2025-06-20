@@ -3,7 +3,7 @@ import type {
   ContestForList,
   ContestMonitorProblemSummary,
   ContestMonitorUser,
-} from '../types';
+} from "../types";
 
 export type GetContestsListResponse = ContestForList[];
 

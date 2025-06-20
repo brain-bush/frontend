@@ -1,1 +1,1 @@
-export { ProblemSendSolutionFileModal } from './problemSendSolutionFileModal.component';
+export { ProblemSendSolutionFileModal } from "./problemSendSolutionFileModal.component";
