@@ -1,9 +1,9 @@
-"use client";
+'use client';
 
-import { PROBLEM_TABS } from "../constants";
-import { Button, notification } from "antd";
-import { useProblemTabSearchParam } from "./useProblemTabSearchParam";
-import Text from "antd/es/typography/Text";
+import { PROBLEM_TABS } from '../constants';
+import { Button, notification } from 'antd';
+import { useProblemTabSearchParam } from './useProblemTabSearchParam';
+import Text from 'antd/es/typography/Text';
 
 export const useSendProblemSolutionNotification = () => {
   const [notificationApi, contextHolder] = notification.useNotification();
@@ -14,7 +14,7 @@ export const useSendProblemSolutionNotification = () => {
 
   const openSuccessNotification = () => {
     notificationApi.success({
-      message: "Решение отправлено",
+      message: 'Решение отправлено',
       description: (
         <Text>
           Отследить процесс проверки можно
@@ -25,8 +25,7 @@ export const useSendProblemSolutionNotification = () => {
             size="small"
             onClick={() => {
               handleTabChange(solutionsTab);
-            }}
-          >
+            }}>
             &quot;Отправленные решения&quot;
           </Button>
         </Text>
@@ -38,7 +37,7 @@ export const useSendProblemSolutionNotification = () => {
 
   const openErrorNotification = (description: string) => {
     notificationApi.error({
-      message: "Ошибка",
+      message: 'Ошибка',
       description,
       showProgress: true,
       pauseOnHover: true,

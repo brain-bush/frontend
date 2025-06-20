@@ -1,10 +1,10 @@
-import type { GetProblemResponse } from "../types";
-import { faker } from "@faker-js/faker";
+import type { GetProblemResponse } from '../types';
+import { faker } from '@faker-js/faker';
 import {
   getMockLanguageId,
   getMockProblemForList,
   getMockProblemResouces,
-} from "./utils";
+} from './utils';
 
 export const mockGetProblemResponse = (): GetProblemResponse => ({
   ...getMockProblemForList(),
@@ -12,16 +12,16 @@ export const mockGetProblemResponse = (): GetProblemResponse => ({
   acceptedLanguages: Array.from(
     new Set(
       Array.from({ length: faker.number.int({ min: 3, max: 10 }) }, () =>
-        getMockLanguageId(),
-      ),
-    ),
+        getMockLanguageId()
+      )
+    )
   ),
   tags: Array.from({ length: faker.number.int({ min: 0, max: 10 }) }, () =>
-    faker.lorem.word(),
+    faker.lorem.word()
   ),
   restrictions: Array.from(
     { length: faker.number.int({ min: 0, max: 4 }) },
-    () => faker.lorem.word(3),
+    () => faker.lorem.word(3)
   ),
   tests: Array.from({ length: faker.number.int({ min: 0, max: 10 }) }, () => ({
     input: faker.number.int().toString(),

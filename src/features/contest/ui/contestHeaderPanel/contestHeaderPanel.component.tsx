@@ -1,14 +1,14 @@
-"use client";
+'use client';
 
-import type { UppercaseLetter } from "@/shared/types";
-import { Col, Pagination, Row } from "antd";
-import { BackLink, Timer } from "@/shared/ui";
-import { ROUTER_PATHS } from "@/shared/constants";
-import { useContest } from "@/entities/contest";
-import { useProblemParams } from "@/entities/problem";
-import { useRouter } from "next/navigation";
-import { useState } from "react";
-import styles from "./contestHeaderPanel.module.scss";
+import type { UppercaseLetter } from '@/shared/types';
+import { Col, Pagination, Row } from 'antd';
+import { BackLink, Timer } from '@/shared/ui';
+import { ROUTER_PATHS } from '@/shared/constants';
+import { useContest } from '@/entities/contest';
+import { useProblemParams } from '@/entities/problem';
+import { useRouter } from 'next/navigation';
+import { useState } from 'react';
+import styles from './contestHeaderPanel.module.scss';
 
 export const ContestHeaderPanel = () => {
   const { data: contest } = useContest();
@@ -32,19 +32,19 @@ export const ContestHeaderPanel = () => {
 
     router.push(
       ROUTER_PATHS.HOME +
-        ROUTER_PATHS.CONTEST.PROBLEM(contestId.toString(), problemLevel),
+        ROUTER_PATHS.CONTEST.PROBLEM(contestId.toString(), problemLevel)
     );
   };
 
   const currentProblemIndex = problems.findIndex(
-    (problem) => problem.problemLevel === currentProblemLevel,
+    (problem) => problem.problemLevel === currentProblemLevel
   );
 
   return (
     <Row className={styles.container} align="middle">
       <Col span={8} className={styles.startCol}>
         <BackLink
-          label={"К соревнованию"}
+          label={'К соревнованию'}
           href={
             ROUTER_PATHS.HOME + ROUTER_PATHS.CONTEST.INDEX(contestId.toString())
           }

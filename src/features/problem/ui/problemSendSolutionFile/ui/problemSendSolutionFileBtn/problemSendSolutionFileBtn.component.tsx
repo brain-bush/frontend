@@ -1,10 +1,10 @@
-"use client";
+'use client';
 
-import type { ProblemSendSolutionFileBtnProps } from "./problemSendSolutionFileBtn.types";
-import { useModal } from "@/shared/hooks";
-import { PaperClipOutlined } from "@ant-design/icons";
-import { Button } from "antd";
-import { ProblemSendSolutionFileModal } from "../problemSendSolutionFileModal";
+import type { ProblemSendSolutionFileBtnProps } from './problemSendSolutionFileBtn.types';
+import { useModal } from '@/shared/hooks';
+import { PaperClipOutlined } from '@ant-design/icons';
+import { Button } from 'antd';
+import { ProblemSendSolutionFileModal } from '../problemSendSolutionFileModal';
 
 export const ProblemSendSolutionFileBtn = ({
   ...props

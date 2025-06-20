@@ -1,4 +1,4 @@
-export { PROBLEM_API_PATHS, PROBLEM_REDUCER_API_PATH } from "./constants";
+export { PROBLEM_API_PATHS, PROBLEM_REDUCER_API_PATH } from './constants';
 
 export {
   problemApi,
@@ -6,4 +6,4 @@ export {
   useGetProblemQuery,
   useGetProblemSolutionsQuery,
   useGetProblemsListQuery,
-} from "./api";
+} from './api';

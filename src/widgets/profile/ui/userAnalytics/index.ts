@@ -1,1 +1,1 @@
-export { UserAnalytics } from "./userAnalytics.component";
+export { UserAnalytics } from './userAnalytics.component';

@@ -1,6 +1,6 @@
-import type { DefaultProps } from "@/shared/types";
-import { cn } from "@/shared/lib";
-import styles from "./problemTabItemContainer.module.scss";
+import type { DefaultProps } from '@/shared/types';
+import { cn } from '@/shared/lib';
+import styles from './problemTabItemContainer.module.scss';
 
 export const ProblemTabItemContainer = ({
   children,

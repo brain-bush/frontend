@@ -1,4 +1,4 @@
-import type { ThunkError, ThunkStatus } from "./thunk";
+import type { ThunkError, ThunkStatus } from './thunk';
 
 export type DefaultState = {
   status: ThunkStatus;

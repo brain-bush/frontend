@@ -1,7 +1,7 @@
-"use client";
+'use client';
 
-import type { ProblemParams } from "../types";
-import { useParams } from "next/navigation";
+import type { ProblemParams } from '../types';
+import { useParams } from 'next/navigation';
 
 export const useProblemParams = () => {
   const { contestId, problemLevel } = useParams<ProblemParams>();

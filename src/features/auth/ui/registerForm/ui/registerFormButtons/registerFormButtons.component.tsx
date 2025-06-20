@@ -1,12 +1,12 @@
-"use client";
+'use client';
 
-import type { RegisterForm } from "@/entities/auth";
-import { Button, Flex } from "antd";
-import { Link as UiLink } from "@/shared/ui";
-import { ROUTER_PATHS } from "@/shared/constants";
-import { useFormContext } from "react-hook-form";
-import Link from "next/link";
-import styles from "./registerFormButtons.module.scss";
+import type { RegisterForm } from '@/entities/auth';
+import { Button, Flex } from 'antd';
+import { Link as UiLink } from '@/shared/ui';
+import { ROUTER_PATHS } from '@/shared/constants';
+import { useFormContext } from 'react-hook-form';
+import Link from 'next/link';
+import styles from './registerFormButtons.module.scss';
 
 export const RegisterFormButtons = () => {
   const { formState } = useFormContext<RegisterForm>();
@@ -29,15 +29,13 @@ export const RegisterFormButtons = () => {
         disabled={isSubmitDisabled}
         block
         loading={isLoading}
-        className={styles.btn}
-      >
+        className={styles.btn}>
         Зарегистрироваться
       </Button>
       <Link
         href={ROUTER_PATHS.HOME + ROUTER_PATHS.LOGIN}
         legacyBehavior
-        passHref
-      >
+        passHref>
         <UiLink className={styles.registerLink}>Войти</UiLink>
       </Link>
     </Flex>

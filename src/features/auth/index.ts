@@ -4,4 +4,4 @@ export {
   OauthPanel,
   LoginForm,
   RegisterForm,
-} from "./ui";
+} from './ui';

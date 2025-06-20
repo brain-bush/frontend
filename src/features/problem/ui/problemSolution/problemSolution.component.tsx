@@ -1,11 +1,11 @@
-import type { ProblemSolutionProps } from "./problemSolution.types";
-import { Flex } from "antd";
-import { DownOutlined, MinusOutlined } from "@ant-design/icons";
-import { cn, getFormattedDateTime } from "@/shared/lib";
-import { SOLUTION_CHECK_RESULT_MESSAGES } from "@/entities/problem";
-import { CheckResultIcon } from "./ui/checkResultIcon/checkResultIcon.component";
-import Text from "antd/es/typography/Text";
-import styles from "./problemSolution.module.scss";
+import type { ProblemSolutionProps } from './problemSolution.types';
+import { Flex } from 'antd';
+import { DownOutlined, MinusOutlined } from '@ant-design/icons';
+import { cn, getFormattedDateTime } from '@/shared/lib';
+import { SOLUTION_CHECK_RESULT_MESSAGES } from '@/entities/problem';
+import { CheckResultIcon } from './ui/checkResultIcon/checkResultIcon.component';
+import Text from 'antd/es/typography/Text';
+import styles from './problemSolution.module.scss';
 
 export const ProblemSolution = ({ solution }: ProblemSolutionProps) => {
   const date = getFormattedDateTime(new Date(solution.date));
@@ -19,7 +19,7 @@ export const ProblemSolution = ({ solution }: ProblemSolutionProps) => {
           <CheckResultIcon checkResult={solution.checkResult} />
         </div>
         <Flex justify="center" className={styles.checkResult}>
-          {solution.checkResult === "checking" ? (
+          {solution.checkResult === 'checking' ? (
             <MinusOutlined className={styles.loading} />
           ) : (
             <Text className={styles.checkResultText}>

@@ -1,33 +1,33 @@
-"use client";
+'use client';
 
-import type { SolvedProblemsChartProps } from "./solvedProblemsChart.types";
-import type { PieConfig } from "@ant-design/plots";
-import { Pie } from "@ant-design/plots";
-import { Flex } from "antd";
+import type { SolvedProblemsChartProps } from './solvedProblemsChart.types';
+import type { PieConfig } from '@ant-design/plots';
+import { Pie } from '@ant-design/plots';
+import { Flex } from 'antd';
 import {
   SOLVED_LABEL,
   SOLVED_PROBLEMS_CHART_SIZE,
-} from "./solvedProblemsChart.constants";
-import { getWordWithNumber } from "@/shared/lib";
-import Text from "antd/es/typography/Text";
-import styles from "./solvedProblemsChart.module.scss";
+} from './solvedProblemsChart.constants';
+import { getWordWithNumber } from '@/shared/lib';
+import Text from 'antd/es/typography/Text';
+import styles from './solvedProblemsChart.module.scss';
 
 export const SolvedProblemsChart = ({ problems }: SolvedProblemsChartProps) => {
   const configData = [
-    { difficulty: "Easy", [SOLVED_LABEL]: problems.easy.solved },
-    { difficulty: "Medium", [SOLVED_LABEL]: problems.medium.solved },
-    { difficulty: "Hard", [SOLVED_LABEL]: problems.hard.solved },
+    { difficulty: 'Easy', [SOLVED_LABEL]: problems.easy.solved },
+    { difficulty: 'Medium', [SOLVED_LABEL]: problems.medium.solved },
+    { difficulty: 'Hard', [SOLVED_LABEL]: problems.hard.solved },
   ];
 
   const config: PieConfig = {
     data: configData,
 
     angleField: SOLVED_LABEL,
-    colorField: "difficulty",
+    colorField: 'difficulty',
     innerRadius: 0.9,
     scale: {
       color: {
-        palette: "greys",
+        palette: 'greys',
       },
     },
     legend: null,
@@ -37,9 +37,9 @@ export const SolvedProblemsChart = ({ problems }: SolvedProblemsChartProps) => {
   };
 
   const attemptsWordWithNum = getWordWithNumber(problems.attempts, {
-    singular: "Попытка",
-    few: "Попытки",
-    plural: "Попыток",
+    singular: 'Попытка',
+    few: 'Попытки',
+    plural: 'Попыток',
   });
 
   return (

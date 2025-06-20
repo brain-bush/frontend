@@ -1,1 +1,1 @@
-export type { AppStore, RootState, AppDispatch } from "./redux";
+export type { AppStore, RootState, AppDispatch } from './redux';

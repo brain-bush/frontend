@@ -1,1 +1,1 @@
-export { getSolvedProblemsCount } from "./getSolvedProblemsCount";
+export { getSolvedProblemsCount } from './getSolvedProblemsCount';

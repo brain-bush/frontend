@@ -1,4 +1,4 @@
-import { getDurationParts, getSecondsByDate } from "../lib";
+import { getDurationParts, getSecondsByDate } from '../lib';
 
 type Options = {
   alwaysShowHours?: boolean;
@@ -42,7 +42,7 @@ type Options = {
 export const getTimerStr = (
   now: Date,
   end: Date,
-  { start = new Date(0), alwaysShowHours = true }: Options = {},
+  { start = new Date(0), alwaysShowHours = true }: Options = {}
 ): string => {
   const startSeconds = getSecondsByDate(start);
   const endSeconds = getSecondsByDate(end);
@@ -57,13 +57,13 @@ export const getTimerStr = (
 
   const { hours, minutes, seconds } = getDurationParts(secondsLeft);
 
-  const formattedHours = hours.toString().padStart(2, "0");
-  const formattedMinutes = minutes.toString().padStart(2, "0");
-  const formattedSeconds = seconds.toString().padStart(2, "0");
+  const formattedHours = hours.toString().padStart(2, '0');
+  const formattedMinutes = minutes.toString().padStart(2, '0');
+  const formattedSeconds = seconds.toString().padStart(2, '0');
 
   const isHoursShown = alwaysShowHours || hours !== 0;
 
-  const hoursPreffix = isHoursShown ? `${formattedHours} : ` : "";
+  const hoursPreffix = isHoursShown ? `${formattedHours} : ` : '';
 
   return hoursPreffix + `${formattedMinutes} : ${formattedSeconds}`;
 };

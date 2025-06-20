@@ -1,6 +1,6 @@
-import type { JoinStrings } from "../types";
+import type { JoinStrings } from '../types';
 
-const SEPARATOR = "/";
+const SEPARATOR = '/';
 
 export const joinPaths = <T extends readonly string[]>(
   ...paths: T

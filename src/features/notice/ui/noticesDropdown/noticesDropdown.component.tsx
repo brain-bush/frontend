@@ -1,17 +1,17 @@
-"use client";
+'use client';
 
-import type { NoticesDropdownProps } from "./noticesDropdown.types";
-import { BellOutlined } from "@ant-design/icons";
-import { Dropdown, Flex } from "antd";
-import { readUserNoticesMutation } from "@/entities/user";
-import { NoticeList, NoticeDropdownContent } from "../../ui";
-import { useCallback, useState } from "react";
-import { useAppDispatch } from "@/shared/model";
-import { UnreadIndicatorSvg } from "@/shared/assets";
-import { cn } from "@/shared/lib";
-import { usePollingGetUserNoticesQuery } from "../../hooks";
-import Image from "next/image";
-import styles from "./noticesDropdown.module.scss";
+import type { NoticesDropdownProps } from './noticesDropdown.types';
+import { BellOutlined } from '@ant-design/icons';
+import { Dropdown, Flex } from 'antd';
+import { readUserNoticesMutation } from '@/entities/user';
+import { NoticeList, NoticeDropdownContent } from '../../ui';
+import { useCallback, useState } from 'react';
+import { useAppDispatch } from '@/shared/model';
+import { UnreadIndicatorSvg } from '@/shared/assets';
+import { cn } from '@/shared/lib';
+import { usePollingGetUserNoticesQuery } from '../../hooks';
+import Image from 'next/image';
+import styles from './noticesDropdown.module.scss';
 
 export const NoticesDropdown = ({
   className,
@@ -51,7 +51,7 @@ export const NoticesDropdown = ({
   return (
     <Dropdown
       arrow
-      trigger={["click"]}
+      trigger={['click']}
       className={cn(styles.dropdown, className)}
       placement="bottomRight"
       open={isOpen}
@@ -61,8 +61,7 @@ export const NoticesDropdown = ({
           <NoticeList notices={notices} />
         </NoticeDropdownContent>
       )}
-      {...props}
-    >
+      {...props}>
       <Flex className={styles.iconWrapper}>
         <BellOutlined />
         {isUnreadNoticesExist && (

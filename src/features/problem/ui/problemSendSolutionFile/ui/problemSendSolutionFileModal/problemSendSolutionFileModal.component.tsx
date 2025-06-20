@@ -1,19 +1,19 @@
-"use client";
+'use client';
 
-import type { ProblemSendSolutionFileModalProps } from "./problemSendSolutionFileModal.types";
-import type { MenuProps } from "antd";
-import type { LanguageId } from "@/entities/problem";
-import { ProblemSendSolutionFileDragger } from "../problemSendSolutionFileDragger";
-import { Button, Modal, Flex } from "antd";
-import { useState } from "react";
+import type { ProblemSendSolutionFileModalProps } from './problemSendSolutionFileModal.types';
+import type { MenuProps } from 'antd';
+import type { LanguageId } from '@/entities/problem';
+import { ProblemSendSolutionFileDragger } from '../problemSendSolutionFileDragger';
+import { Button, Modal, Flex } from 'antd';
+import { useState } from 'react';
 import {
   DEFAULT_LANGUAGE_ID,
   LanguageDropdown,
   useProblem,
-} from "@/entities/problem";
-import Title from "antd/es/typography/Title";
-import styles from "./problemSendSolutionFileModal.module.scss";
-import { ProblemSendSolutionBtn } from "../../../problemSendSolutionBtn";
+} from '@/entities/problem';
+import Title from 'antd/es/typography/Title';
+import styles from './problemSendSolutionFileModal.module.scss';
+import { ProblemSendSolutionBtn } from '../../../problemSendSolutionBtn';
 
 export const ProblemSendSolutionFileModal = ({
   onCancel,
@@ -21,10 +21,10 @@ export const ProblemSendSolutionFileModal = ({
 }: ProblemSendSolutionFileModalProps) => {
   const { data: problem, isLoading: isProblemLoading } = useProblem();
 
-  const [code, setCode] = useState<string>("");
+  const [code, setCode] = useState<string>('');
   const [languageId, setLanguageId] = useState<LanguageId>(DEFAULT_LANGUAGE_ID);
 
-  const handleSelectLanguage: MenuProps["onClick"] = (event) => {
+  const handleSelectLanguage: MenuProps['onClick'] = (event) => {
     setLanguageId(Number(event.key) as LanguageId);
   };
 
@@ -52,8 +52,7 @@ export const ProblemSendSolutionFileModal = ({
         header: styles.header,
         footer: styles.footer,
       }}
-      {...props}
-    >
+      {...props}>
       <Flex vertical gap="large">
         <LanguageDropdown
           isLoading={isProblemLoading}

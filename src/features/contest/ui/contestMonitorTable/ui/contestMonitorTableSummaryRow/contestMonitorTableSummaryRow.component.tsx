@@ -1,8 +1,8 @@
-"use client";
+'use client';
 
-import type { ContestMonitorTableSummaryRowProps } from "./contestMonitorTableSummaryRow.types";
-import { Flex, Table } from "antd";
-import Text from "antd/es/typography/Text";
+import type { ContestMonitorTableSummaryRowProps } from './contestMonitorTableSummaryRow.types';
+import { Flex, Table } from 'antd';
+import Text from 'antd/es/typography/Text';
 
 export const ContestMonitorTableSummaryRow = ({
   problemsSummary,
@@ -23,8 +23,7 @@ export const ContestMonitorTableSummaryRow = ({
       {problemsSummary.map((problemSummary, index) => (
         <Table.Summary.Cell
           index={index + 2}
-          key={`problemSummary${problemSummary.level}`}
-        >
+          key={`problemSummary${problemSummary.level}`}>
           <Flex vertical justify="center" align="center">
             <Text>{problemSummary.solvers}</Text>
             <Text type="secondary">{problemSummary.attempters}</Text>

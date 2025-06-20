@@ -1,3 +1,3 @@
-import type { NoticeType } from "../types";
+import type { NoticeType } from '../types';
 
-export const NOTICE_TYPES: NoticeType[] = ["message", "update"];
+export const NOTICE_TYPES: NoticeType[] = ['message', 'update'];

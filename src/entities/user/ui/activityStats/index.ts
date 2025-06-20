@@ -1,1 +1,1 @@
-export { ActivityStats } from "./activityStats.component";
+export { ActivityStats } from './activityStats.component';

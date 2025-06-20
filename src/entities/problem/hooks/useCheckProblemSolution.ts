@@ -1,16 +1,16 @@
-"use client";
+'use client';
 
-import type { LanguageId, CheckProblemSolutionRequest } from "../types";
-import { useAppDispatch } from "@/shared/model";
-import { useCallback } from "react";
-import { checkProblemSolutionMutation } from "../api";
-import { useProblemParams } from "./useProblemParams";
-import { useSendProblemSolutionNotification } from "./useSendProblemSolutionNotification";
-import { useLastSolution } from "./useLastSolution";
+import type { LanguageId, CheckProblemSolutionRequest } from '../types';
+import { useAppDispatch } from '@/shared/model';
+import { useCallback } from 'react';
+import { checkProblemSolutionMutation } from '../api';
+import { useProblemParams } from './useProblemParams';
+import { useSendProblemSolutionNotification } from './useSendProblemSolutionNotification';
+import { useLastSolution } from './useLastSolution';
 
 export const useCheckProblemSolution = (
   code: string,
-  languageId: LanguageId,
+  languageId: LanguageId
 ) => {
   const dispatch = useAppDispatch();
 
@@ -28,7 +28,7 @@ export const useCheckProblemSolution = (
           lastSolution.code === code && lastSolution.languageId === languageId;
 
         if (isNewSolutionEqualLast) {
-          openErrorNotification("Решение идентично предыдущему");
+          openErrorNotification('Решение идентично предыдущему');
           return;
         }
       }
@@ -54,7 +54,7 @@ export const useCheckProblemSolution = (
       lastSolution,
       openSuccessNotification,
       openErrorNotification,
-    ],
+    ]
   );
 
   return { checkProblemSolution, notificationContextHolder: contextHolder };

@@ -1,17 +1,17 @@
-"use client";
+'use client';
 
-import type { ContestEnterBtnProps } from "./contestEnterBtn.types";
-import { Button, message } from "antd";
-import { useRouter } from "next/navigation";
-import { ROUTER_PATHS } from "@/shared/constants";
-import { useAppDispatch, useAppSelector } from "@/shared/model";
-import { registerUserForContestMutation } from "@/entities/contest";
-import { useCallback } from "react";
-import { getContestEnterBtnLabel } from "./lib";
-import { selectors } from "@/entities/auth";
-import styles from "./contestEnterBtn.module.scss";
-import { useNotifyMessage } from "@/shared/hooks";
-import { useUser } from "@/entities/auth";
+import type { ContestEnterBtnProps } from './contestEnterBtn.types';
+import { Button, message } from 'antd';
+import { useRouter } from 'next/navigation';
+import { ROUTER_PATHS } from '@/shared/constants';
+import { useAppDispatch, useAppSelector } from '@/shared/model';
+import { registerUserForContestMutation } from '@/entities/contest';
+import { useCallback } from 'react';
+import { getContestEnterBtnLabel } from './lib';
+import { selectors } from '@/entities/auth';
+import styles from './contestEnterBtn.module.scss';
+import { useNotifyMessage } from '@/shared/hooks';
+import { useUser } from '@/entities/auth';
 
 export const ContestEnterBtn = ({
   status,
@@ -34,24 +34,24 @@ export const ContestEnterBtn = ({
   } = useNotifyMessage();
 
   const isDisabled =
-    (isUserRegistered && status === "upcoming") ||
-    (!isUserRegistered && status === "ongoing") ||
-    status === "counting";
+    (isUserRegistered && status === 'upcoming') ||
+    (!isUserRegistered && status === 'ongoing') ||
+    status === 'counting';
 
   const user = useUser();
 
   const handleClick = useCallback(async () => {
-    console.log("data", user);
+    console.log('data', user);
     if (!isAuth) {
-      messageApi.error("Необходимо авторизироваться");
+      messageApi.error('Необходимо авторизироваться');
     }
 
     if (isDisabled) {
       return;
     }
 
-    if (status === "upcoming" && !isUserRegistered) {
-      console.log("NAME:", name);
+    if (status === 'upcoming' && !isUserRegistered) {
+      console.log('NAME:', name);
       //! !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! ТУТ НАДО ВОРКАТЬ
       try {
         await dispatch(registerUserForContestMutation(contestId)).unwrap();
@@ -59,26 +59,26 @@ export const ContestEnterBtn = ({
           <>{name}</>,
           <>
             Вы зарегестрированы на соревновние {name}. Напоминание придет вам на
-            почту {user?.socials.email} за час до начала.{" "}
+            почту {user?.socials.email} за час до начала.{' '}
           </>,
-          <>Хорошо</>,
+          <>Хорошо</>
         );
       } catch (e) {
         console.error(e);
-        openErrorNotification("Упс! Что то пошло не так");
+        openErrorNotification('Упс! Что то пошло не так');
         // messageApi.error("Не удалось регнуть")
       }
     }
 
-    if (status === "ongoing" && isUserRegistered) {
+    if (status === 'ongoing' && isUserRegistered) {
       router.push(
-        ROUTER_PATHS.HOME + ROUTER_PATHS.CONTEST.INDEX(contestId.toString()),
+        ROUTER_PATHS.HOME + ROUTER_PATHS.CONTEST.INDEX(contestId.toString())
       );
     }
 
-    if (status === "archive") {
+    if (status === 'archive') {
       router.push(
-        ROUTER_PATHS.HOME + ROUTER_PATHS.CONTEST.MONITOR(contestId.toString()),
+        ROUTER_PATHS.HOME + ROUTER_PATHS.CONTEST.MONITOR(contestId.toString())
       );
     }
   }, [
@@ -106,8 +106,7 @@ export const ContestEnterBtn = ({
         size="large"
         onClick={handleClick}
         className={styles.btn}
-        disabled={isDisabled}
-      >
+        disabled={isDisabled}>
         {label}
       </Button>
     </>

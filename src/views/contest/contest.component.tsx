@@ -1,5 +1,5 @@
-import { GeneralLayout } from "@/shared/ui";
-import { ContestPanel } from "@/widgets/contest";
+import { GeneralLayout } from '@/shared/ui';
+import { ContestPanel } from '@/widgets/contest';
 
 export const Contest = () => {
   return (
@@ -8,16 +8,14 @@ export const Contest = () => {
         toRender: (
           <div
             style={{
-              height: "calc(100dvh - 60px - 24px - 24px - 16px - 16px)",
-            }}
-          >
+              height: 'calc(100dvh - 60px - 24px - 24px - 16px - 16px)',
+            }}>
             Здесь будет чат с организатором
           </div>
         ),
-        type: "right",
+        type: 'right',
       }}
-      width="xxl"
-    >
+      width="xxl">
       <ContestPanel />
     </GeneralLayout>
   );

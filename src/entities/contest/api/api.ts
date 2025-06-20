@@ -5,16 +5,16 @@ import type {
   RegisterUserForContestRequest,
   GetContestMonitorRequest,
   GetContestMonitorResponse,
-} from "../types";
-import { createApi } from "@reduxjs/toolkit/query/react";
+} from '../types';
+import { createApi } from '@reduxjs/toolkit/query/react';
 import {
   CONTEST_REDUCER_API_PATH,
   CONTEST_API_PATHS,
   CONTEST_TAGS,
   KEEP_UNUSED_DATA_FOR,
-} from "./constants";
-import { baseQuery, createApiRequest, METHODS } from "@/shared/api";
-import { isProduction } from "@/shared/constants";
+} from './constants';
+import { baseQuery, createApiRequest, METHODS } from '@/shared/api';
+import { isProduction } from '@/shared/constants';
 
 const CONTEST_TAG_TYPES = Object.values(CONTEST_TAGS);
 
@@ -78,17 +78,17 @@ export const contestApi = createApi({
       onQueryStarted(contestId, { dispatch, queryFulfilled }) {
         const patchResult = dispatch(
           contestApi.util.updateQueryData(
-            "getContestsList",
+            'getContestsList',
             undefined,
             (draft) => {
               const contest = draft.find(
-                (draftContest) => draftContest.contestId === contestId,
+                (draftContest) => draftContest.contestId === contestId
               );
               if (contest) {
                 contest.isUserRegistered = true;
               }
-            },
-          ),
+            }
+          )
         );
         queryFulfilled.catch(patchResult.undo);
       },

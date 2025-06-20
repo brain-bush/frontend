@@ -1,8 +1,8 @@
-import type { ISODate } from "@/shared/types";
+import type { ISODate } from '@/shared/types';
 
 export type NoticeId = number;
 
-export type NoticeType = "message" | "update";
+export type NoticeType = 'message' | 'update';
 
 export type Notice = {
   noticeId: NoticeId;

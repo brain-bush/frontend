@@ -1,6 +1,6 @@
-import { z } from "zod";
-import { OTP_SETTINGS } from "./constants";
-import { getDigitsWordWithNumber } from "./lib";
+import { z } from 'zod';
+import { OTP_SETTINGS } from './constants';
+import { getDigitsWordWithNumber } from './lib';
 
 export const confirmEmailSchema = z.object({
   code: z.string().regex(OTP_SETTINGS.REGEX, {

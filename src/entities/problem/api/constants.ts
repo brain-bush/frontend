@@ -1,10 +1,10 @@
-import { BASE_WS_API_URL } from "@/shared/api";
-import { joinPaths } from "@/shared/lib";
-import type { UppercaseLetter } from "@/shared/types";
+import { BASE_WS_API_URL } from '@/shared/api';
+import { joinPaths } from '@/shared/lib';
+import type { UppercaseLetter } from '@/shared/types';
 
-export const PROBLEM_REDUCER_API_PATH = "problemApi";
+export const PROBLEM_REDUCER_API_PATH = 'problemApi';
 
-export const PROBLEM_API_PATH_BASE_SEGMENT = "problems" as const;
+export const PROBLEM_API_PATH_BASE_SEGMENT = 'problems' as const;
 
 export const PROBLEM_API_PATHS = {
   PROBLEM: (contestId: string, problemLevel: UppercaseLetter) =>
@@ -18,7 +18,7 @@ export const PROBLEM_API_PATHS = {
       PROBLEM_API_PATH_BASE_SEGMENT,
       contestId,
       problemLevel,
-      "solutions",
+      'solutions'
     ),
 
   CHECK_SOLUTION_WS: (contestId: string, problemLevel: UppercaseLetter) =>
@@ -27,7 +27,7 @@ export const PROBLEM_API_PATHS = {
       PROBLEM_API_PATH_BASE_SEGMENT,
       contestId,
       problemLevel,
-      "check-solution",
+      'check-solution'
     ),
 } as const;
 
@@ -38,7 +38,7 @@ export const KEEP_UNUSED_DATA_FOR = {
 };
 
 export const PROBLEM_TAGS = {
-  PROBLEM: "problem",
-  PROBLEMS_LIST: "problemsList",
-  PROBLEM_SOLUTIONS: "problemSolutions",
+  PROBLEM: 'problem',
+  PROBLEMS_LIST: 'problemsList',
+  PROBLEM_SOLUTIONS: 'problemSolutions',
 } as const;

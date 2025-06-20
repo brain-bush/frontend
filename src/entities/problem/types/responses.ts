@@ -4,7 +4,7 @@ import type {
   Problem,
   ProblemForList,
   ProblemSolution,
-} from "../types";
+} from '../types';
 
 export type GetProblemResponse = Problem;
 

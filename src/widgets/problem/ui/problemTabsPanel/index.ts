@@ -1,2 +1,2 @@
-export { ProblemTabsPanel } from "./problemTabsPanel.component";
-export { problemTabsItems } from "./constants";
+export { ProblemTabsPanel } from './problemTabsPanel.component';
+export { problemTabsItems } from './constants';

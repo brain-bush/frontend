@@ -1,4 +1,4 @@
-import { format, parseISO } from "date-fns";
+import { format, parseISO } from 'date-fns';
 
 /**
  * Format an ISO date string into a human-readable format.
@@ -8,7 +8,7 @@ import { format, parseISO } from "date-fns";
  */
 export const formatIsoDate = (
   iso: string,
-  formatStr = "yyyy-MM-dd",
+  formatStr = 'yyyy-MM-dd'
 ): string => {
   const date = parseISO(iso);
   return format(date, formatStr);

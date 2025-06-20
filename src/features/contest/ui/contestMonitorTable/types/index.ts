@@ -1,1 +1,1 @@
-export type { ContestMonitorTableFixedData } from "./contestMonitorTableFixedData";
+export type { ContestMonitorTableFixedData } from './contestMonitorTableFixedData';

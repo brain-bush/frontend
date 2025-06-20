@@ -1,4 +1,4 @@
-import { ConfirmEmail } from "@/views/confirmEmail";
+import { ConfirmEmail } from '@/views/confirmEmail';
 
 export default function ConfirmEmailPage() {
   return <ConfirmEmail />;

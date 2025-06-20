@@ -1,1 +1,1 @@
-export { makeStore } from "./store";
+export { makeStore } from './store';

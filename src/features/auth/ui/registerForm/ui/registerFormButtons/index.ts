@@ -1,1 +1,1 @@
-export { RegisterFormButtons } from "./registerFormButtons.component";
+export { RegisterFormButtons } from './registerFormButtons.component';

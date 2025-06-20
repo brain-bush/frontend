@@ -1,1 +1,1 @@
-export { SECONDS_BEFORE_COUNTDOWN } from "./secondsBeforeCountdown";
+export { SECONDS_BEFORE_COUNTDOWN } from './secondsBeforeCountdown';

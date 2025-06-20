@@ -1,9 +1,9 @@
-"use client";
+'use client';
 
-import { Input } from "antd";
-import { Controller, useFormContext } from "react-hook-form";
-import type { FieldValues } from "react-hook-form";
-import type { RHFInputOTPProps } from "./RHFInput.types";
+import { Input } from 'antd';
+import { Controller, useFormContext } from 'react-hook-form';
+import type { FieldValues } from 'react-hook-form';
+import type { RHFInputOTPProps } from './RHFInput.types';
 
 export const RHFInputOTP = <T extends FieldValues>({
   name,

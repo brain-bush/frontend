@@ -1,9 +1,9 @@
-"use client";
+'use client';
 
-import { useGetContestsListQuery } from "@/entities/contest";
-import { ContestsList } from "@/features/contest";
-import { Flex } from "antd";
-import styles from "./contestsPanel.module.scss";
+import { useGetContestsListQuery } from '@/entities/contest';
+import { ContestsList } from '@/features/contest';
+import { Flex } from 'antd';
+import styles from './contestsPanel.module.scss';
 
 export const ContestsPanel = () => {
   const { data: contests } = useGetContestsListQuery();

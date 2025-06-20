@@ -1,4 +1,4 @@
-import type { RouterLayoutProps } from "@/shared/types";
+import type { RouterLayoutProps } from '@/shared/types';
 
 export default function ContestProblemPageLayout({
   children,

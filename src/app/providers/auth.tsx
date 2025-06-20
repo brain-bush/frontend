@@ -1,9 +1,9 @@
-"use client";
+'use client';
 
-import { useEffect } from "react";
-import type { DefaultProps } from "@/shared/types";
-import { useAppDispatch, useAppSelector } from "@/shared/model";
-import { actions, selectors } from "@/entities/auth";
+import { useEffect } from 'react';
+import type { DefaultProps } from '@/shared/types';
+import { useAppDispatch, useAppSelector } from '@/shared/model';
+import { actions, selectors } from '@/entities/auth';
 
 export const AuthProvider = ({ children }: DefaultProps) => {
   const dispatch = useAppDispatch();

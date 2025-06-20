@@ -6,17 +6,17 @@ import type {
   ProblemResources,
   ProblemSolution,
   ProblemSolutionCheckResult,
-} from "../types";
-import type { UppercaseLetter } from "@/shared/types";
-import type { ContestId } from "@/entities/contest";
-import { faker } from "@faker-js/faker";
-import { uppercaseLetters } from "@/shared/constants";
-import { problemSolutionCheckResults } from "./constants";
-import { LANGUAGES } from "../constants";
+} from '../types';
+import type { UppercaseLetter } from '@/shared/types';
+import type { ContestId } from '@/entities/contest';
+import { faker } from '@faker-js/faker';
+import { uppercaseLetters } from '@/shared/constants';
+import { problemSolutionCheckResults } from './constants';
+import { LANGUAGES } from '../constants';
 
 export const getMockLanguageId = (): LanguageId =>
   faker.helpers.arrayElement(
-    Object.keys(LANGUAGES).map(Number) as LanguageId[],
+    Object.keys(LANGUAGES).map(Number) as LanguageId[]
   );
 
 export const getMockProblemIdParams = (): ProblemIdParams => ({
@@ -30,7 +30,7 @@ export const getMockProblemForList = (): ProblemForList => ({
   difficulty: faker.number.int({ min: 1, max: 3 }) as ProblemDifficulty,
   isSolved: faker.datatype.boolean(),
   lastSolutionCheckResult: faker.helpers.arrayElement(
-    problemSolutionCheckResults,
+    problemSolutionCheckResults
   ),
 });
 
@@ -44,7 +44,7 @@ export const getMockCodeCheckResult = (): ProblemSolutionCheckResult =>
 
 export const getMockProblemSolution = (
   contestId: ContestId,
-  problemlevel: UppercaseLetter,
+  problemlevel: UppercaseLetter
 ): ProblemSolution => ({
   contestId: contestId,
   problemLevel: problemlevel,

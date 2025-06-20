@@ -1,1 +1,1 @@
-export { UserSocialsList } from "./userSocialsList.component";
+export { UserSocialsList } from './userSocialsList.component';

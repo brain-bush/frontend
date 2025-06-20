@@ -1,4 +1,4 @@
 export type OauthToken = {
-  type: "yandex";
+  type: 'yandex';
   token: string | null;
 };

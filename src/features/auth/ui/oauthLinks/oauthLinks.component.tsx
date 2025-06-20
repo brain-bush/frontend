@@ -1,9 +1,9 @@
-import { YA_OAUTH_URL } from "@/entities/auth";
-import { VkSvg, YandexSvg } from "@/shared/assets";
-import { Flex } from "antd";
-import Link from "next/link";
-import styles from "./oauthLinks.module.scss";
-import Image from "next/image";
+import { YA_OAUTH_URL } from '@/entities/auth';
+import { VkSvg, YandexSvg } from '@/shared/assets';
+import { Flex } from 'antd';
+import Link from 'next/link';
+import styles from './oauthLinks.module.scss';
+import Image from 'next/image';
 
 export const OauthLinks = () => {
   return (

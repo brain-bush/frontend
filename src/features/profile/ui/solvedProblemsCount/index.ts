@@ -1,1 +1,1 @@
-export { SolvedProblemsCount } from "./solvedProblemsCount.component";
+export { SolvedProblemsCount } from './solvedProblemsCount.component';

@@ -1,1 +1,1 @@
-export { NavHeader } from "./navHeader.component";
+export { NavHeader } from './navHeader.component';

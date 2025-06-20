@@ -1,20 +1,20 @@
-"use client";
+'use client';
 
-import type { ColumnConfig } from "@ant-design/plots";
-import type { RatingHistoryChartProps } from "./ratingHistoryChart.types";
-import { Column } from "@ant-design/plots";
-import { RATING_LABEL } from "./ratingHistoryChart.constants";
-import { getMappedConfigData } from "./ratingHistoryChart.lib";
+import type { ColumnConfig } from '@ant-design/plots';
+import type { RatingHistoryChartProps } from './ratingHistoryChart.types';
+import { Column } from '@ant-design/plots';
+import { RATING_LABEL } from './ratingHistoryChart.constants';
+import { getMappedConfigData } from './ratingHistoryChart.lib';
 
 export const RatingHistoryChart = ({ data }: RatingHistoryChartProps) => {
   const mappedConfigData = getMappedConfigData(data);
 
   const config: ColumnConfig = {
     data: mappedConfigData,
-    xField: "date",
+    xField: 'date',
     yField: RATING_LABEL,
     style: {
-      fill: "#847e7e",
+      fill: '#847e7e',
     },
     legend: false,
     marginLeft: 0,

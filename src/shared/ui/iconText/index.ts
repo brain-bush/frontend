@@ -1,1 +1,1 @@
-export { IconText } from "./iconText.component";
+export { IconText } from './iconText.component';

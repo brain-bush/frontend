@@ -1,1 +1,1 @@
-export type LoginIdentifierType = "email" | "nickname";
+export type LoginIdentifierType = 'email' | 'nickname';

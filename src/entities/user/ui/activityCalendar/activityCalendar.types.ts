@@ -1,3 +1,3 @@
-import type { Activity } from "../../types";
+import type { Activity } from '../../types';
 
-export type ActivityCalendarProps = Pick<Activity, "activities">;
+export type ActivityCalendarProps = Pick<Activity, 'activities'>;

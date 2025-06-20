@@ -1,9 +1,9 @@
-"use client";
+'use client';
 
-import { Button, notification, Space } from "antd";
-import Text from "antd/es/typography/Text";
-import React from "react";
-import { SecondaryButtonConfigProvider } from "../providers";
+import { Button, notification, Space } from 'antd';
+import Text from 'antd/es/typography/Text';
+import React from 'react';
+import { SecondaryButtonConfigProvider } from '../providers';
 
 export const useNotifyMessage = () => {
   const [notificationApi, contextHolder] = notification.useNotification();
@@ -11,7 +11,7 @@ export const useNotifyMessage = () => {
   const openSuccessNotification = (
     message: React.ReactNode,
     description: React.ReactNode,
-    messageBtn: React.ReactNode,
+    messageBtn: React.ReactNode
   ) => {
     const btn = (
       <Space>
@@ -28,7 +28,7 @@ export const useNotifyMessage = () => {
       description: <Text>{description}</Text>,
       btn,
 
-      className: "custom-class",
+      className: 'custom-class',
       style: {
         width: 500,
       },
@@ -40,7 +40,7 @@ export const useNotifyMessage = () => {
 
   const openErrorNotification = (description: string) => {
     notificationApi.error({
-      message: "Ошибка",
+      message: 'Ошибка',
       description,
       showProgress: true,
       pauseOnHover: true,

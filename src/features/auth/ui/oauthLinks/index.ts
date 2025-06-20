@@ -1,1 +1,1 @@
-export { OauthLinks } from "./oauthLinks.component";
+export { OauthLinks } from './oauthLinks.component';

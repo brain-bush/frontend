@@ -1,5 +1,5 @@
-@use "../../../../shared/styles/variables" as vars;
-@use "sass:map";
+@use '../../../../shared/styles/variables' as vars;
+@use 'sass:map';
 
 .container {
   font-family: map.get(vars.$font-families, third-family);

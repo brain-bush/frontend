@@ -1,4 +1,4 @@
 export {
   SecondaryButtonConfigProvider,
   InversedSecondaryButtonConfigProvider,
-} from "./button.providers";
+} from './button.providers';

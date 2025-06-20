@@ -1,12 +1,12 @@
-"use client";
+'use client';
 
 import {
   useGetProblemSolutionsQuery,
   useProblemParams,
-} from "@/entities/problem";
-import { Flex } from "antd/lib";
-import { ProblemSolution } from "@/features/problem";
-import styles from "./problemSolutionsPanel.module.scss";
+} from '@/entities/problem';
+import { Flex } from 'antd/lib';
+import { ProblemSolution } from '@/features/problem';
+import styles from './problemSolutionsPanel.module.scss';
 
 export const ProblemSolutionsPanel = () => {
   const { contestId, problemLevel } = useProblemParams();

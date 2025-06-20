@@ -1,1 +1,1 @@
-export { RatingHistory } from "./ratingHistory.component";
+export { RatingHistory } from './ratingHistory.component';

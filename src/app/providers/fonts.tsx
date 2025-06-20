@@ -1,14 +1,14 @@
-import type { DefaultProps } from "@/shared/types";
-import { Inter, Courier_Prime } from "next/font/google";
-import { cn } from "@/shared/lib";
+import type { DefaultProps } from '@/shared/types';
+import { Inter, Courier_Prime } from 'next/font/google';
+import { cn } from '@/shared/lib';
 
 const inter = Inter({
-  subsets: ["latin"],
+  subsets: ['latin'],
 });
 
 const courierPrime = Courier_Prime({
-  weight: "400",
-  subsets: ["latin"],
+  weight: '400',
+  subsets: ['latin'],
 });
 
 export const FontsProvider = ({ children }: DefaultProps) => {

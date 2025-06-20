@@ -1,15 +1,15 @@
-import type { Meta, StoryObj } from "@storybook/react";
-import { PolicyAgreement } from "./policyAgreement.component";
+import type { Meta, StoryObj } from '@storybook/react';
+import { PolicyAgreement } from './policyAgreement.component';
 
 const meta = {
   component: PolicyAgreement,
-  title: "Shared/PolicyAgreement",
-  tags: ["autodocs"],
+  title: 'Shared/PolicyAgreement',
+  tags: ['autodocs'],
   parameters: {
-    layout: "centered",
+    layout: 'centered',
   },
   args: {
-    context: "login",
+    context: 'login',
   },
 } satisfies Meta<typeof PolicyAgreement>;
 

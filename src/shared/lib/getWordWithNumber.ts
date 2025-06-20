@@ -1,4 +1,4 @@
-import pluralize from "plural-ru";
+import pluralize from 'plural-ru';
 
 type WordForms = {
   singular: string;
@@ -19,5 +19,5 @@ type WordForms = {
  */
 export const getWordWithNumber = (
   num: number,
-  { singular, few, plural }: WordForms,
+  { singular, few, plural }: WordForms
 ): string => pluralize(num, `%d ${singular}`, `%d ${few}`, `%d ${plural}`);

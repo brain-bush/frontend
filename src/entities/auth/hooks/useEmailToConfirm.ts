@@ -1,9 +1,9 @@
-"use client";
+'use client';
 
-import type { AuthState } from "../types";
-import { useAuthState } from "./useAuthState";
+import type { AuthState } from '../types';
+import { useAuthState } from './useAuthState';
 
-type AuthEmailToConfirmState = AuthState["emailToConfirm"];
+type AuthEmailToConfirmState = AuthState['emailToConfirm'];
 
 /**
  * Hook to retrieve the email address that is currently pending confirmation.

@@ -1,8 +1,8 @@
-"use client";
+'use client';
 
-import { useAppSelector } from "@/shared/model";
-import { selectors } from "../model";
-import type { AuthState } from "../types";
+import { useAppSelector } from '@/shared/model';
+import { selectors } from '../model';
+import type { AuthState } from '../types';
 
 type ExtendedAuthState = AuthState & {
   isLoading: boolean;

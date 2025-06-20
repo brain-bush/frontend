@@ -1,14 +1,14 @@
-"use client";
+'use client';
 
-import type { UserAnalyticsProps } from "./userAnalytics.types";
-import { Flex } from "antd";
+import type { UserAnalyticsProps } from './userAnalytics.types';
+import { Flex } from 'antd';
 import {
   UserActivity,
   SolvedProblemsCount,
   RatingHistory,
   useGetUserProfileQuery,
   useProfileParams,
-} from "@/features/profile";
+} from '@/features/profile';
 
 export const UserAnalytics = ({ className }: UserAnalyticsProps) => {
   const { nickname } = useProfileParams();

@@ -1,1 +1,1 @@
-export { isFulfilled, isPending, isRejected, isCompleted } from "./thunkStatus";
+export { isFulfilled, isPending, isRejected, isCompleted } from './thunkStatus';

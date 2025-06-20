@@ -1,8 +1,8 @@
-import type { ContestStatus } from "../types";
+import type { ContestStatus } from '../types';
 
 export const contestStatuses: ContestStatus[] = [
-  "upcoming",
-  "ongoing",
-  "counting",
-  "archive",
+  'upcoming',
+  'ongoing',
+  'counting',
+  'archive',
 ];

@@ -1,16 +1,16 @@
-import type Monaco from "monaco-editor";
-import type { CodeEditorProps } from "./codeEditor.types";
-import { Editor, loader } from "@monaco-editor/react";
-import styles from "./codeEditor.module.scss";
+import type Monaco from 'monaco-editor';
+import type { CodeEditorProps } from './codeEditor.types';
+import { Editor, loader } from '@monaco-editor/react';
+import styles from './codeEditor.module.scss';
 
 export const CodeEditor = ({ ...props }: CodeEditorProps) => {
   loader.init().then((monaco: typeof Monaco) => {
-    monaco.editor.defineTheme("light-custom", {
-      base: "vs",
+    monaco.editor.defineTheme('light-custom', {
+      base: 'vs',
       inherit: true,
       rules: [],
       colors: {
-        "editorGutter.background": "#ededed",
+        'editorGutter.background': '#ededed',
       },
     });
   });
@@ -21,7 +21,7 @@ export const CodeEditor = ({ ...props }: CodeEditorProps) => {
       <Editor
         theme="light-custom"
         options={{
-          lineNumbers: "on",
+          lineNumbers: 'on',
           minimap: { enabled: false },
           fontFamily: `'Courier Prime', 'Inter', sans-serif`,
         }}

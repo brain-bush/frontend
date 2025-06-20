@@ -1,9 +1,9 @@
-import type { LanguageDropdownProps } from "./languageDropdown.types";
-import type { MenuProps } from "antd";
-import { DownOutlined } from "@ant-design/icons";
-import { Button, Dropdown, Space } from "antd";
-import { LANGUAGES } from "../../constants";
-import { Loader } from "@/shared/ui";
+import type { LanguageDropdownProps } from './languageDropdown.types';
+import type { MenuProps } from 'antd';
+import { DownOutlined } from '@ant-design/icons';
+import { Button, Dropdown, Space } from 'antd';
+import { LANGUAGES } from '../../constants';
+import { Loader } from '@/shared/ui';
 
 export const LanguageDropdown = ({
   languages,
@@ -11,7 +11,7 @@ export const LanguageDropdown = ({
   onClick,
   isLoading,
 }: LanguageDropdownProps) => {
-  const items: MenuProps["items"] = languages?.map((languageId) => ({
+  const items: MenuProps['items'] = languages?.map((languageId) => ({
     label: LANGUAGES[languageId].label,
     key: languageId,
   }));
@@ -22,7 +22,7 @@ export const LanguageDropdown = ({
   };
 
   return (
-    <Dropdown menu={menuProps} disabled={isLoading} trigger={["click"]}>
+    <Dropdown menu={menuProps} disabled={isLoading} trigger={['click']}>
       <Button>
         <Space>
           <DownOutlined />
