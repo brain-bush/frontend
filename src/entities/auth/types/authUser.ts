@@ -1,6 +1,6 @@
-import type { User } from '@/entities/user';
+import type { User } from "@/entities/user";
 
 export type AuthUser = Pick<
   User,
-  'nickname' | 'firstName' | 'lastName' | 'avatar'
+  "nickname" | "firstName" | "lastName" | "avatar" | "socials"
 >;

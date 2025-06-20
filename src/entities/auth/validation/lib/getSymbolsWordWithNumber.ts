@@ -1,8 +1,8 @@
-import { getWordWithNumber } from '@/shared/lib';
+import { getWordWithNumber } from "@/shared/lib";
 
 export const getSymbolsWordWithNumber = (num: number): string =>
   getWordWithNumber(num, {
-    singular: 'символа',
-    few: 'символа',
-    plural: 'символов',
+    singular: "символа",
+    few: "символа",
+    plural: "символов",
   });

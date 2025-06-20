@@ -1,13 +1,13 @@
-'use client';
+"use client";
 
-import { useContest } from '@/entities/contest';
-import { useLastSolution } from '@/entities/problem';
-import { useCurrentDate } from '@/shared/hooks';
-import { getTimerStr } from '@/shared/lib';
+import { useContest } from "@/entities/contest";
+import { useLastSolution } from "@/entities/problem";
+import { useCurrentDate } from "@/shared/hooks";
+import { getTimerStr } from "@/shared/lib";
 import {
   MS_BEETWEEN_SOLUTION_SENDING,
   MS_BEFORE_UNLIMITED_SOLUTION_SENDING,
-} from '../constants';
+} from "../constants";
 
 type ProblemSolutionTimer = {
   timerStr: string;
@@ -22,7 +22,7 @@ export const useSendProblemSolutionTimer = (): ProblemSolutionTimer => {
   const lastSolution = useLastSolution();
 
   if (!contest || !lastSolution) {
-    return { timerStr: '', isReadyToSend: false };
+    return { timerStr: "", isReadyToSend: false };
   }
 
   const nowMs = now.getTime();
@@ -30,7 +30,7 @@ export const useSendProblemSolutionTimer = (): ProblemSolutionTimer => {
   const lastSolutionMs = new Date(lastSolution.date).getTime();
 
   const readyToSendDate = new Date(
-    lastSolutionMs + MS_BEETWEEN_SOLUTION_SENDING
+    lastSolutionMs + MS_BEETWEEN_SOLUTION_SENDING,
   );
 
   const isSendingUnlimited =

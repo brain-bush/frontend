@@ -1,1 +1,1 @@
-export { ContestMonitorTableSummaryRow } from './contestMonitorTableSummaryRow';
+export { ContestMonitorTableSummaryRow } from "./contestMonitorTableSummaryRow";

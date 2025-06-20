@@ -1,1 +1,1 @@
-export { PolicyAgreement } from './policyAgreement.component';
+export { PolicyAgreement } from "./policyAgreement.component";

@@ -1,12 +1,12 @@
-import type { Meta, StoryObj } from '@storybook/react';
-import { BackLink } from './backLink.component';
+import type { Meta, StoryObj } from "@storybook/react";
+import { BackLink } from "./backLink.component";
 
 const meta = {
   component: BackLink,
-  title: 'Features/Contest/BackLink',
-  tags: ['autodocs'],
+  title: "Features/Contest/BackLink",
+  tags: ["autodocs"],
   parameters: {
-    layout: 'centered',
+    layout: "centered",
   },
   args: {},
 } satisfies Meta<typeof BackLink>;

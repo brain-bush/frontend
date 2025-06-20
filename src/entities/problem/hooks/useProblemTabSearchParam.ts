@@ -1,8 +1,8 @@
-'use client';
+"use client";
 
-import { useSearchParams, useRouter } from 'next/navigation';
-import { useState, useCallback, useEffect } from 'react';
-import { PROBLEM_SEARCH_PARAMS, PROBLEM_TABS } from '../constants';
+import { useSearchParams, useRouter } from "next/navigation";
+import { useState, useCallback, useEffect } from "react";
+import { PROBLEM_SEARCH_PARAMS, PROBLEM_TABS } from "../constants";
 
 export const useProblemTabSearchParam = () => {
   const searchParams = useSearchParams();
@@ -21,7 +21,7 @@ export const useProblemTabSearchParam = () => {
       newParams.set(PROBLEM_SEARCH_PARAMS.tab, tabKey);
       router.replace(`?${newParams.toString()}`, { scroll: false });
     },
-    [searchParams, router]
+    [searchParams, router],
   );
 
   useEffect(() => {

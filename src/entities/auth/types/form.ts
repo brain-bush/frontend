@@ -1,9 +1,9 @@
-import type { z } from 'zod';
+import type { z } from "zod";
 import type {
   confirmEmailSchema,
   loginSchema,
   registerSchema,
-} from '../validation';
+} from "../validation";
 
 export type LoginForm = z.infer<typeof loginSchema>;
 

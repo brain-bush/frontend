@@ -1,1 +1,1 @@
-export { CheckResultIcon } from './checkResultIcon.component';
+export { CheckResultIcon } from "./checkResultIcon.component";

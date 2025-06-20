@@ -1,1 +1,1 @@
-export { useGetUserProfileQuery, userProfileApi } from './api';
+export { useGetUserProfileQuery, userProfileApi } from "./api";

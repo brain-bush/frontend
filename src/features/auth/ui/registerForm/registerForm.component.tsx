@@ -1,17 +1,17 @@
-'use client';
+"use client";
 
-import type { RegisterForm as TRegisterForm } from '@/entities/auth';
-import { useRouter } from 'next/navigation';
-import { useForm, FormProvider } from 'react-hook-form';
-import { zodResolver } from '@hookform/resolvers/zod';
-import { actions, registerSchema } from '@/entities/auth';
-import { Flex } from 'antd';
-import { RegisterFormButtons, RegisterFormFields } from './ui';
-import { useCallback } from 'react';
-import { useAppDispatch } from '@/shared/model';
-import { PolicyAgreement } from '@/shared/ui';
-import { ROUTER_PATHS } from '@/shared/constants';
-import styles from './registerForm.module.scss';
+import type { RegisterForm as TRegisterForm } from "@/entities/auth";
+import { useRouter } from "next/navigation";
+import { useForm, FormProvider } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { actions, registerSchema } from "@/entities/auth";
+import { Flex } from "antd";
+import { RegisterFormButtons, RegisterFormFields } from "./ui";
+import { useCallback } from "react";
+import { useAppDispatch } from "@/shared/model";
+import { PolicyAgreement } from "@/shared/ui";
+import { ROUTER_PATHS } from "@/shared/constants";
+import styles from "./registerForm.module.scss";
 
 export const RegisterForm = () => {
   const router = useRouter();
@@ -19,15 +19,15 @@ export const RegisterForm = () => {
 
   const methods = useForm({
     defaultValues: {
-      firstName: '',
-      lastName: '',
-      nickname: '',
-      email: '',
-      password: '',
-      confirmPassword: '',
+      firstName: "",
+      lastName: "",
+      nickname: "",
+      email: "",
+      password: "",
+      confirmPassword: "",
     },
-    mode: 'onSubmit',
-    criteriaMode: 'all',
+    mode: "onSubmit",
+    criteriaMode: "all",
     shouldUseNativeValidation: false,
     shouldUnregister: true,
     shouldFocusError: true,
@@ -42,12 +42,12 @@ export const RegisterForm = () => {
         ...formData,
       };
       const response = await dispatch(actions.register(registerRequest));
-      if (response.meta.requestStatus === 'fulfilled') {
+      if (response.meta.requestStatus === "fulfilled") {
         router.push(ROUTER_PATHS.REGISTER.CONFIRM_EMAIL);
       }
       // TODO: handle error
     },
-    [dispatch, router]
+    [dispatch, router],
   );
 
   return (
@@ -57,7 +57,8 @@ export const RegisterForm = () => {
         onSubmit={handleSubmit(handleRegister)}
         vertical
         gap={40}
-        className={styles.container}>
+        className={styles.container}
+      >
         <RegisterFormFields />
         <Flex vertical gap="large">
           <RegisterFormButtons />

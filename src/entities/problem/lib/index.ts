@@ -1,2 +1,2 @@
-export { getFormattedProblemSolutionTime } from './getFormattedProblemSolutionTime';
-export { getProblemDiffculty } from './getProblemDiffculty';
+export { getFormattedProblemSolutionTime } from "./getFormattedProblemSolutionTime";
+export { getProblemDiffculty } from "./getProblemDiffculty";

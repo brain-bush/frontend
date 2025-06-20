@@ -1,9 +1,9 @@
-'use client';
+"use client";
 
-import type { AuthState } from '../types';
-import { useAuthState } from './useAuthState';
+import type { AuthState } from "../types";
+import { useAuthState } from "./useAuthState";
 
-type AuthUserState = AuthState['user'];
+type AuthUserState = AuthState["user"];
 
 /**
  * Hook to retrieve the current user state.

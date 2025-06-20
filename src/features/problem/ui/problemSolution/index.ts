@@ -1,1 +1,1 @@
-export { ProblemSolution } from './problemSolution.component';
+export { ProblemSolution } from "./problemSolution.component";

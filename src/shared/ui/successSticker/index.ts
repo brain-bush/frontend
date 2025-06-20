@@ -1,1 +1,1 @@
-export { SuccessSticker } from './successSticker.component';
+export { SuccessSticker } from "./successSticker.component";

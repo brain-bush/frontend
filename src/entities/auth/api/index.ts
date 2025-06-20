@@ -7,8 +7,8 @@ export {
   registerMutation,
   confirmEmailMutation,
   requestNewCodeMutation,
-} from './api';
+} from "./api";
 
-export { baseQueryWithReauth } from './baseQuery';
+export { baseQueryWithReauth } from "./baseQuery";
 
-export { AUTH_API_PATHS, AUTH_REDUCER_API_PATH } from './constants';
+export { AUTH_API_PATHS, AUTH_REDUCER_API_PATH } from "./constants";

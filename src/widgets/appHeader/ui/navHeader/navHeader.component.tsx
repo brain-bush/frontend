@@ -1,25 +1,35 @@
-'use client';
+"use client";
 
-import { ROUTER_PATHS } from '@/shared/constants';
-import Link from 'next/link';
-import { useEffect } from 'react';
-import styles from './navHeader.module.scss';
+import { ROUTER_PATHS } from "@/shared/constants";
+import Link from "next/link";
+import styles from "./navHeader.module.scss";
+import { useNotifyMessage } from "@/shared/hooks";
 
 export const NavHeader = () => {
-  useEffect(() => {
-    console.log('ROUT PATH: ', ROUTER_PATHS.HOME + ROUTER_PATHS.CONTESTS);
-  });
-  return (
-    <div className={styles.linkBody}>
-      <Link
-        className={styles.navLinks}
-        href={ROUTER_PATHS.HOME + ROUTER_PATHS.CONTESTS}>
-        Соревнования
-      </Link>
+  const { contextHolder } = useNotifyMessage();
 
-      <Link className={styles.navLinks} href="#">
-        Затычка
-      </Link>
-    </div>
+  return (
+    <>
+      {contextHolder}
+      <div className={styles.linkBody}>
+        <Link
+          className={styles.navLinks}
+          href={ROUTER_PATHS.HOME + ROUTER_PATHS.CONTESTS}
+        >
+          Соревнования
+        </Link>
+
+        <Link
+          className={styles.navLinks}
+          onClick={(e) => {
+            e.preventDefault();
+            console.log("open notify");
+          }}
+          href="#"
+        >
+          Затычка
+        </Link>
+      </div>
+    </>
   );
 };

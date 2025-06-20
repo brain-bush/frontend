@@ -1,18 +1,18 @@
-import { joinPaths } from '@/shared/lib';
+import { joinPaths } from "@/shared/lib";
 
-export const USER_REDUCER_API_PATH = 'userApi';
+export const USER_REDUCER_API_PATH = "userApi";
 
-export const USER_API_PATH_BASE_SEGMENT = 'users';
+export const USER_API_PATH_BASE_SEGMENT = "users";
 
 export const USER_TAGS = {
-  USERS: 'users',
-  NOTICES: 'userNotices',
+  USERS: "users",
+  NOTICES: "userNotices",
 } as const;
 
 export const USER_API_PATHS = {
   NOTICES: {
-    INDEX: joinPaths(USER_API_PATH_BASE_SEGMENT, 'notices'),
-    READ: joinPaths(USER_API_PATH_BASE_SEGMENT, 'notices', 'read'),
+    INDEX: joinPaths(USER_API_PATH_BASE_SEGMENT, "notices"),
+    READ: joinPaths(USER_API_PATH_BASE_SEGMENT, "notices", "read"),
   },
 } as const;
 

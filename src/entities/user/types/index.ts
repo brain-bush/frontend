@@ -1,6 +1,6 @@
-export type { User, Socials } from './user';
+export type { User, Socials } from "./user";
 
-export type { Rating } from './rating';
+export type { Rating } from "./rating";
 
 export type {
   UserMetrics,
@@ -10,8 +10,8 @@ export type {
   RatingHistory,
   ActivityLevel,
   ActivityEntry,
-} from './metrics';
+} from "./metrics";
 
-export type { GetUserNoticesResponse } from './responses';
+export type { GetUserNoticesResponse } from "./responses";
 
-export type { Notice, NoticeId, NoticeType } from './notice';
+export type { Notice, NoticeId, NoticeType } from "./notice";

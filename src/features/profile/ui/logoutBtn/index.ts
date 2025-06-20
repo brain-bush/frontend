@@ -1,1 +1,1 @@
-export { LogoutBtn } from './logoutBtn.component';
+export { LogoutBtn } from "./logoutBtn.component";

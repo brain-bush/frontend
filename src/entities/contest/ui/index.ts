@@ -1,2 +1,2 @@
-export { ContestMonitorLink } from './contestMonitorLink';
-export { ContestTitle } from './contestTitle';
+export { ContestMonitorLink } from "./contestMonitorLink";
+export { ContestTitle } from "./contestTitle";

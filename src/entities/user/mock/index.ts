@@ -5,6 +5,6 @@ export {
   getMockUserActivities,
   getMockUserActivityStats,
   getMockUserSocials,
-} from './utils';
+} from "./utils";
 
-export { mockGetUserNoticesResponse } from './mockGetUserNoticesResponse';
+export { mockGetUserNoticesResponse } from "./mockGetUserNoticesResponse";

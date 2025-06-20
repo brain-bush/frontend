@@ -1,1 +1,1 @@
-export { AuthLayout } from './authLayout';
+export { AuthLayout } from "./authLayout";

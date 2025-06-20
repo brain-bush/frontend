@@ -1,1 +1,1 @@
-export { ContestMonitorHeader } from './contestMonitorHeader.component';
+export { ContestMonitorHeader } from "./contestMonitorHeader.component";

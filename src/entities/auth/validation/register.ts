@@ -1,12 +1,12 @@
-import { z } from 'zod';
+import { z } from "zod";
 import {
   NICKNAME_SETTINGS,
   EMAIL_SETTINGS,
   FIRST_NAME_SETTINGS,
   LAST_NAME_SETTINGS,
-} from './constants';
-import { getSymbolsWordWithNumber } from './lib';
-import { passwordSchemaField } from './schemaFields';
+} from "./constants";
+import { getSymbolsWordWithNumber } from "./lib";
+import { passwordSchemaField } from "./schemaFields";
 
 export const registerSchema = z
   .object({
@@ -58,6 +58,6 @@ export const registerSchema = z
     confirmPassword: z.string(),
   })
   .refine((data) => data.password === data.confirmPassword, {
-    message: 'Пароли не совпадают',
-    path: ['confirmPassword'],
+    message: "Пароли не совпадают",
+    path: ["confirmPassword"],
   });

@@ -1,1 +1,1 @@
-export const NO_TOTAL_SENT_TEXT = 'Нет отправленных решений';
+export const NO_TOTAL_SENT_TEXT = "Нет отправленных решений";

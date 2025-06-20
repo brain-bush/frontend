@@ -1,9 +1,9 @@
-'use client';
+"use client";
 
-import { useEffect } from 'react';
-import { actions } from '../model';
-import { useAppDispatch } from '@/shared/model';
-import type { OauthToken } from '../types';
+import { useEffect } from "react";
+import { actions } from "../model";
+import { useAppDispatch } from "@/shared/model";
+import type { OauthToken } from "../types";
 
 /**
  * Custom hook to handle OAuth login using a token.

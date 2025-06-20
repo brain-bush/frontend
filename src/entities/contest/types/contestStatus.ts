@@ -1,1 +1,1 @@
-export type ContestStatus = 'upcoming' | 'ongoing' | 'counting' | 'archive';
+export type ContestStatus = "upcoming" | "ongoing" | "counting" | "archive";

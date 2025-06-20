@@ -1,4 +1,4 @@
-import { VkSvg, YandexSvg } from '../assets';
+import { VkSvg, YandexSvg } from "../assets";
 
 export const svgComponents = {
   yandex: YandexSvg,

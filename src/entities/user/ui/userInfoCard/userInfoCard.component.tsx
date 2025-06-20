@@ -1,11 +1,11 @@
-import { Avatar, Flex } from 'antd';
-import type { UserInfoCardProps } from './userInfoCard.types';
-import { UserOutlined } from '@ant-design/icons';
-import { getFullName } from '../../lib';
-import { RatingCount } from '@/shared/ui';
-import Title from 'antd/es/typography/Title';
-import Text from 'antd/es/typography/Text';
-import styles from './userInfoCard.module.scss';
+import { Avatar, Flex } from "antd";
+import type { UserInfoCardProps } from "./userInfoCard.types";
+import { UserOutlined } from "@ant-design/icons";
+import { getFullName } from "../../lib";
+import { RatingCount } from "@/shared/ui";
+import Title from "antd/es/typography/Title";
+import Text from "antd/es/typography/Text";
+import styles from "./userInfoCard.module.scss";
 
 export const UserInfoCard = ({ user, className }: UserInfoCardProps) => {
   const fullName = getFullName(user.firstName, user.lastName);

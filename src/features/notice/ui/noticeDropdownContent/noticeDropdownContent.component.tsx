@@ -1,9 +1,9 @@
-import type { NoticeDropdownContentProps } from './noticeDropdownContent.types';
-import { Button, Flex } from 'antd';
-import { CloseOutlined } from '@ant-design/icons';
-import { cn } from '@/shared/lib';
-import Title from 'antd/es/typography/Title';
-import styles from './noticeDropdownContent.module.scss';
+import type { NoticeDropdownContentProps } from "./noticeDropdownContent.types";
+import { Button, Flex } from "antd";
+import { CloseOutlined } from "@ant-design/icons";
+import { cn } from "@/shared/lib";
+import Title from "antd/es/typography/Title";
+import styles from "./noticeDropdownContent.module.scss";
 
 export const NoticeDropdownContent = ({
   onClose,
@@ -17,7 +17,8 @@ export const NoticeDropdownContent = ({
         gap="middle"
         justify="space-between"
         align="center"
-        className={styles.header}>
+        className={styles.header}
+      >
         <Title level={3} className={styles.title}>
           Уведомления
         </Title>

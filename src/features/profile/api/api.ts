@@ -1,7 +1,7 @@
-import type { GetUserProfileRequest, GetUserProfileResponse } from '../types';
-import { USER_TAGS, userApi } from '@/entities/user';
-import { USER_PROFILE_API_PATHS } from './constants';
-import { createApiRequest } from '@/shared/api';
+import type { GetUserProfileRequest, GetUserProfileResponse } from "../types";
+import { USER_TAGS, userApi } from "@/entities/user";
+import { USER_PROFILE_API_PATHS } from "./constants";
+import { createApiRequest } from "@/shared/api";
 
 export const userProfileApi = userApi.injectEndpoints({
   endpoints: (builder) => ({

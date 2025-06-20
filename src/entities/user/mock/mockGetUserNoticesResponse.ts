@@ -1,6 +1,6 @@
-import type { GetUserNoticesResponse } from '../types';
-import { faker } from '@faker-js/faker';
-import { NOTICE_TYPES } from '../constants';
+import type { GetUserNoticesResponse } from "../types";
+import { faker } from "@faker-js/faker";
+import { NOTICE_TYPES } from "../constants";
 
 export const mockGetUserNoticesResponse = (): GetUserNoticesResponse =>
   Array.from({ length: faker.number.int({ max: 8 }) }, () => ({

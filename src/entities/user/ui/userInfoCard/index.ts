@@ -1,1 +1,1 @@
-export { UserInfoCard } from './userInfoCard.component';
+export { UserInfoCard } from "./userInfoCard.component";

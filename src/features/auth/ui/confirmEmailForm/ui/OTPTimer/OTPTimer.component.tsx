@@ -1,11 +1,11 @@
-'use client';
+"use client";
 
-import { useEffect, useState } from 'react';
-import { useAppDispatch } from '@/shared/model';
-import { actions, useEmailToConfirm } from '@/entities/auth';
-import { SECONDS_BEFORE_RESEND_OTP } from './OTPTimer.constants';
-import Link from 'antd/es/typography/Link';
-import styles from './OTPTimer.module.scss';
+import { useEffect, useState } from "react";
+import { useAppDispatch } from "@/shared/model";
+import { actions, useEmailToConfirm } from "@/entities/auth";
+import { SECONDS_BEFORE_RESEND_OTP } from "./OTPTimer.constants";
+import Link from "antd/es/typography/Link";
+import styles from "./OTPTimer.module.scss";
 
 export const OTPTimer = () => {
   const dispatch = useAppDispatch();
@@ -38,10 +38,11 @@ export const OTPTimer = () => {
     <Link
       onClick={handleResend}
       disabled={isResendDisabled}
-      className={styles.timerBtn}>
+      className={styles.timerBtn}
+    >
       {isResendDisabled
         ? `Запросить код повторно (${timer} сек)`
-        : 'Запросить код повторно'}
+        : "Запросить код повторно"}
     </Link>
   );
 };

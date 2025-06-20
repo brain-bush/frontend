@@ -7,8 +7,8 @@ import type {
   Activity,
   ProblemsUserMetric,
   Socials,
-} from '../types';
-import { faker } from '@faker-js/faker';
+} from "../types";
+import { faker } from "@faker-js/faker";
 
 export const getMockUserSocials = (): Socials => ({
   github: faker.internet.url(),
@@ -37,7 +37,7 @@ export const getMockUserActivities = (): ActivityEntry[] =>
     level: faker.number.int({ min: 0, max: 4 }) as ActivityLevel,
   }));
 
-export const getMockUserActivityStats = (): Omit<Activity, 'activities'> => ({
+export const getMockUserActivityStats = (): Omit<Activity, "activities"> => ({
   totalSent: faker.number.int({ max: 1000 }),
   maxSeries: faker.number.int({ max: 1000 }),
   totalActiveDays: faker.number.int({ max: 1000 }),

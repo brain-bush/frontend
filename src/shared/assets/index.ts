@@ -6,4 +6,4 @@ export {
   QuestionSquareSvg,
   LogoSvg,
   UnreadIndicatorSvg,
-} from './svg';
+} from "./svg";

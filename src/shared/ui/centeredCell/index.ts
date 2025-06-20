@@ -1,1 +1,1 @@
-export { CenteredCell } from './centeredCell.component';
+export { CenteredCell } from "./centeredCell.component";

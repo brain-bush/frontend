@@ -1,1 +1,1 @@
-export { BackLink } from './backLink.component';
+export { BackLink } from "./backLink.component";

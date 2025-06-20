@@ -1,18 +1,18 @@
-'use client';
+"use client";
 
-import type { ProblemSendSolutionBtnProps } from './problemSendSolutionBtn.types';
-import { useCheckProblemSolution } from '@/entities/problem';
-import { SecondaryButtonConfigProvider } from '@/shared/providers';
-import { Button } from 'antd';
-import { useSendProblemSolutionTimer } from '../../hooks';
-import styles from './problemSendSolutionBtn.module.scss';
-import { cn } from '@/shared/lib';
+import type { ProblemSendSolutionBtnProps } from "./problemSendSolutionBtn.types";
+import { useCheckProblemSolution } from "@/entities/problem";
+import { SecondaryButtonConfigProvider } from "@/shared/providers";
+import { Button } from "antd";
+import { useSendProblemSolutionTimer } from "../../hooks";
+import styles from "./problemSendSolutionBtn.module.scss";
+import { cn } from "@/shared/lib";
 
 export const ProblemSendSolutionBtn = ({
   code,
   languageId,
   onSend,
-  children = 'Отправить решение',
+  children = "Отправить решение",
   className,
   ...props
 }: ProblemSendSolutionBtnProps) => {
@@ -42,7 +42,8 @@ export const ProblemSendSolutionBtn = ({
           disabled={isDisabled}
           onClick={handleCheckProblemSolution}
           className={cn(styles.btn, className)}
-          {...props}>
+          {...props}
+        >
           {isReadyToSend ? children : timerStr}
         </Button>
       </SecondaryButtonConfigProvider>

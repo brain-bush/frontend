@@ -1,5 +1,5 @@
-import type { CenteredCellProps } from './centeredCell.types';
-import { Flex } from 'antd';
+import type { CenteredCellProps } from "./centeredCell.types";
+import { Flex } from "antd";
 
 export const CenteredCell = ({ children, ...props }: CenteredCellProps) => {
   return (

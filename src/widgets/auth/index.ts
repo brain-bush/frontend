@@ -1,1 +1,1 @@
-export { AuthHeader, ConfirmEmailPanel, LoginPanel, RegisterPanel } from './ui';
+export { AuthHeader, ConfirmEmailPanel, LoginPanel, RegisterPanel } from "./ui";

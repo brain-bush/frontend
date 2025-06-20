@@ -1,4 +1,4 @@
-import type { Action } from '@reduxjs/toolkit';
+import type { Action } from "@reduxjs/toolkit";
 
 /**
  * Checks if action is a rejected action.
@@ -8,7 +8,7 @@ import type { Action } from '@reduxjs/toolkit';
  * @returns {boolean} True if action is rejected, false otherwise.
  */
 export const isRejected = (action: Action): boolean =>
-  action.type.endsWith('rejected');
+  action.type.endsWith("rejected");
 
 /**
  * Checks if action is a pending action.
@@ -18,7 +18,7 @@ export const isRejected = (action: Action): boolean =>
  * @returns {boolean} True if action is pending, false otherwise.
  */
 export const isPending = (action: Action): boolean =>
-  action.type.endsWith('pending');
+  action.type.endsWith("pending");
 
 /**
  * Checks if action is a fulfilled action.
@@ -28,7 +28,7 @@ export const isPending = (action: Action): boolean =>
  * @returns {boolean} True if action is fulfilled, false otherwise.
  */
 export const isFulfilled = (action: Action): boolean =>
-  action.type.endsWith('fulfilled');
+  action.type.endsWith("fulfilled");
 
 /*************  ✨ Codeium Command ⭐  *************/
 /**

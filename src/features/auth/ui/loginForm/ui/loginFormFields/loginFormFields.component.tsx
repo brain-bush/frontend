@@ -1,17 +1,17 @@
-import type { LoginForm } from '@/entities/auth';
-import { useFormContext } from 'react-hook-form';
+import type { LoginForm } from "@/entities/auth";
+import { useFormContext } from "react-hook-form";
 import {
   RHFInput,
   RHFInputPassword,
   RHFCheckbox,
   Link as UiLink,
   RHFError,
-} from '@/shared/ui';
-import { ROUTER_PATHS } from '@/shared/constants';
-import { Flex, ConfigProvider } from 'antd';
-import Link from 'next/link';
-import Text from 'antd/es/typography/Text';
-import styles from './loginFormFields.module.scss';
+} from "@/shared/ui";
+import { ROUTER_PATHS } from "@/shared/constants";
+import { Flex, ConfigProvider } from "antd";
+import Link from "next/link";
+import Text from "antd/es/typography/Text";
+import styles from "./loginFormFields.module.scss";
 
 export const LoginFormFields = () => {
   const { formState } = useFormContext<LoginForm>();
@@ -44,7 +44,8 @@ export const LoginFormFields = () => {
           <Link
             href={ROUTER_PATHS.HOME + ROUTER_PATHS.PASSWORD_RESTORE}
             legacyBehavior
-            passHref>
+            passHref
+          >
             <UiLink className={styles.smText}>Забыли пароль?</UiLink>
           </Link>
         </Flex>

@@ -1,1 +1,1 @@
-export { RegisterForm } from './registerForm.component';
+export { RegisterForm } from "./registerForm.component";

@@ -1,1 +1,1 @@
-export { getFullName } from './getFullName';
+export { getFullName } from "./getFullName";

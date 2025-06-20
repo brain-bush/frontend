@@ -1,16 +1,16 @@
-'use client';
+"use client";
 
-import type { TableColumnsType } from 'antd';
-import type { ContestMonitorTableFixedData } from '../types';
-import { Avatar, Flex } from 'antd';
-import { CenteredCell } from '@/shared/ui';
+import type { TableColumnsType } from "antd";
+import type { ContestMonitorTableFixedData } from "../types";
+import { Avatar, Flex } from "antd";
+import { CenteredCell } from "@/shared/ui";
 import {
   useGetContestMonitorQuery,
   useContestParams,
   useGetContestQuery,
-} from '@/entities/contest';
-import { getFormattedProblemSolutionTime } from '@/entities/problem';
-import Text from 'antd/es/typography/Text';
+} from "@/entities/contest";
+import { getFormattedProblemSolutionTime } from "@/entities/problem";
+import Text from "antd/es/typography/Text";
 
 export const useContestMonitorTable = () => {
   const { contestId } = useContestParams();
@@ -26,8 +26,8 @@ export const useContestMonitorTable = () => {
 
   const fixedColumns: TableColumnsType<ContestMonitorTableFixedData> = [
     {
-      title: '',
-      dataIndex: 'userIndex',
+      title: "",
+      dataIndex: "userIndex",
       fixed: true,
       width: 56,
       render(index) {
@@ -41,12 +41,12 @@ export const useContestMonitorTable = () => {
     {
       title: (
         <CenteredCell>
-          <Text type="secondary" style={{ fontWeight: '400' }}>
+          <Text type="secondary" style={{ fontWeight: "400" }}>
             Положение участников
           </Text>
         </CenteredCell>
       ),
-      dataIndex: 'nickname',
+      dataIndex: "nickname",
       fixed: true,
       width: 237,
       render(nickname, data) {
@@ -67,7 +67,7 @@ export const useContestMonitorTable = () => {
     fixedColumns.push({
       title: (
         <CenteredCell>
-          <Text type="secondary" style={{ fontWeight: '400' }}>
+          <Text type="secondary" style={{ fontWeight: "400" }}>
             {level}
           </Text>
         </CenteredCell>
@@ -80,12 +80,12 @@ export const useContestMonitorTable = () => {
   // Pushing last 2 columns (score and penalty)
   fixedColumns.push({
     title: (
-      <Text type="secondary" style={{ fontWeight: '400' }}>
+      <Text type="secondary" style={{ fontWeight: "400" }}>
         Очки
       </Text>
     ),
-    align: 'center',
-    dataIndex: 'score',
+    align: "center",
+    dataIndex: "score",
     width: 90,
     render(_, data) {
       return (
@@ -97,17 +97,17 @@ export const useContestMonitorTable = () => {
   });
   fixedColumns.push({
     title: (
-      <Text type="secondary" style={{ fontWeight: '400' }}>
+      <Text type="secondary" style={{ fontWeight: "400" }}>
         Штраф
       </Text>
     ),
-    align: 'center',
-    dataIndex: 'penalty',
+    align: "center",
+    dataIndex: "penalty",
     width: 90,
     render() {
       return (
         <CenteredCell>
-          <Text>{'-'}</Text>
+          <Text>{"-"}</Text>
         </CenteredCell>
       );
     },
@@ -125,7 +125,7 @@ export const useContestMonitorTable = () => {
         problems.map(({ level, score, solutionDate }) => {
           const solutionTime = getFormattedProblemSolutionTime(
             new Date(contest.start),
-            new Date(solutionDate)
+            new Date(solutionDate),
           );
 
           return [
@@ -134,14 +134,15 @@ export const useContestMonitorTable = () => {
               vertical
               justify="center"
               align="center"
-              key={`problem${level}`}>
+              key={`problem${level}`}
+            >
               <Text>{score}</Text>
               <Text type="secondary">{solutionTime}</Text>
             </Flex>,
           ];
-        })
+        }),
       ),
-    })
+    }),
   );
 
   return {

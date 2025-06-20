@@ -1,2 +1,2 @@
-export { RegisterFormButtons } from './registerFormButtons';
-export { RegisterFormFields } from './registerFormFields';
+export { RegisterFormButtons } from "./registerFormButtons";
+export { RegisterFormFields } from "./registerFormFields";

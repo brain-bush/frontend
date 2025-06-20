@@ -1,9 +1,9 @@
-'use client';
+"use client";
 
-import type { ContestMonitorTableFixedData } from './types';
-import { Table } from 'antd';
-import { useContestMonitorTable } from './hooks';
-import { ContestMonitorTableSummaryRow } from './ui';
+import type { ContestMonitorTableFixedData } from "./types";
+import { Table } from "antd";
+import { useContestMonitorTable } from "./hooks";
+import { ContestMonitorTableSummaryRow } from "./ui";
 
 export const ContestMonitorTable = () => {
   const monitorTable = useContestMonitorTable();
@@ -20,8 +20,8 @@ export const ContestMonitorTable = () => {
       dataSource={dataSource}
       pagination={false}
       scroll={{
-        x: 'max-content',
-        y: 'calc(100dvh - 32px - 12px - 12px - 16px - 60px - 48px - 134px)',
+        x: "max-content",
+        y: "calc(100dvh - 32px - 12px - 12px - 16px - 60px - 48px - 134px)",
       }}
       bordered
       summary={() => (

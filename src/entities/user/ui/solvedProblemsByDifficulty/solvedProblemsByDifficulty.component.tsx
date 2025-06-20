@@ -1,7 +1,7 @@
-import type { SolvedProblemsByDifficultyProps } from './solvedProblemsByDifficulty.types';
-import { Flex } from 'antd';
-import Text from 'antd/es/typography/Text';
-import styles from './solvedProblemsByDifficulty.module.scss';
+import type { SolvedProblemsByDifficultyProps } from "./solvedProblemsByDifficulty.types";
+import { Flex } from "antd";
+import Text from "antd/es/typography/Text";
+import styles from "./solvedProblemsByDifficulty.module.scss";
 
 export const SolvedProblemsByDifficulty = ({
   difficulty,

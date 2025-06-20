@@ -1,1 +1,1 @@
-export { ProblemDifficultyTag } from './problemDifficultyTag.component';
+export { ProblemDifficultyTag } from "./problemDifficultyTag.component";

@@ -1,6 +1,6 @@
-'use client';
+"use client";
 
-import type { OauthToken } from '../types';
+import type { OauthToken } from "../types";
 
 /**
  * Returns the OAuth token from the URL hash if it's present.
@@ -17,9 +17,9 @@ export const useYaOauthToken = (): OauthToken => {
   const hash = window.location.hash;
   if (hash) {
     const queryParams = new URLSearchParams(hash.slice(1));
-    const token = queryParams.get('access_token');
-    return { type: 'yandex', token };
+    const token = queryParams.get("access_token");
+    return { type: "yandex", token };
   } else {
-    return { type: 'yandex', token: null };
+    return { type: "yandex", token: null };
   }
 };

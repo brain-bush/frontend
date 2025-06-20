@@ -1,1 +1,1 @@
-export { passwordSchemaField } from './password';
+export { passwordSchemaField } from "./password";

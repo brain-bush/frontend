@@ -1,1 +1,1 @@
-export { CodeExample } from './codeExample.component';
+export { CodeExample } from "./codeExample.component";

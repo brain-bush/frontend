@@ -1,12 +1,12 @@
-import type { Meta, StoryObj } from '@storybook/react';
-import { EditProfileBtn } from './editProfileBtn.component';
+import type { Meta, StoryObj } from "@storybook/react";
+import { EditProfileBtn } from "./editProfileBtn.component";
 
 const meta = {
   component: EditProfileBtn,
-  title: 'Entities/User/EditProfileBtn',
-  tags: ['autodocs'],
+  title: "Entities/User/EditProfileBtn",
+  tags: ["autodocs"],
   parameters: {
-    layout: 'centered',
+    layout: "centered",
   },
   args: {},
 } satisfies Meta<typeof EditProfileBtn>;

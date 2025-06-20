@@ -1,5 +1,5 @@
-import type { FlexProps } from 'antd';
+import type { FlexProps } from "antd";
 
-export type FlexPropsOmitChildren = Omit<FlexProps, 'children'> & {
+export type FlexPropsOmitChildren = Omit<FlexProps, "children"> & {
   children?: React.ReactNode;
 };

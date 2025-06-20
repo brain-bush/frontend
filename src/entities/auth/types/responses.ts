@@ -1,4 +1,4 @@
-import type { AuthUser } from './authUser';
+import type { AuthUser } from "./authUser";
 
 export type AuthResponse = AuthUser;
 

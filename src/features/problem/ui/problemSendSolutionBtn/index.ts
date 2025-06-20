@@ -1,1 +1,1 @@
-export { ProblemSendSolutionBtn } from './problemSendSolutionBtn.component';
+export { ProblemSendSolutionBtn } from "./problemSendSolutionBtn.component";

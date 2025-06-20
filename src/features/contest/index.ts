@@ -3,4 +3,4 @@ export {
   ContestCard,
   ContestsList,
   ContestMonitorTable,
-} from './ui';
+} from "./ui";

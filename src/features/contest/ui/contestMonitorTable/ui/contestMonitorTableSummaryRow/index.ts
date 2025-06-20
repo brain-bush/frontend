@@ -1,1 +1,1 @@
-export { ContestMonitorTableSummaryRow } from './contestMonitorTableSummaryRow.component';
+export { ContestMonitorTableSummaryRow } from "./contestMonitorTableSummaryRow.component";

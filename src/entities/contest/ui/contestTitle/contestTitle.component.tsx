@@ -1,8 +1,8 @@
-import type { ContestTitleProps } from './contestTitle.types';
-import { cn } from '@/shared/lib';
-import Title from 'antd/es/typography/Title';
-import Text from 'antd/es/typography/Text';
-import styles from './contestTitle.module.scss';
+import type { ContestTitleProps } from "./contestTitle.types";
+import { cn } from "@/shared/lib";
+import Title from "antd/es/typography/Title";
+import Text from "antd/es/typography/Text";
+import styles from "./contestTitle.module.scss";
 
 export const ContestTitle = ({
   name,

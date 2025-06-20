@@ -1,8 +1,8 @@
-'use client';
+"use client";
 
-import type { ContestParams } from '../types';
-import { useGetContestQuery } from '../api';
-import { useParams } from 'next/navigation';
+import type { ContestParams } from "../types";
+import { useGetContestQuery } from "../api";
+import { useParams } from "next/navigation";
 
 export const useContest = () => {
   const { contestId } = useParams<ContestParams>();

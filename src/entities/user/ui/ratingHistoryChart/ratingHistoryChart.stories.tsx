@@ -1,13 +1,13 @@
-import type { Meta, StoryObj } from '@storybook/react';
-import { RatingHistoryChart } from './ratingHistoryChart.component';
-import { getMockUserRatingHistoryUserMetric } from '../../mock';
+import type { Meta, StoryObj } from "@storybook/react";
+import { RatingHistoryChart } from "./ratingHistoryChart.component";
+import { getMockUserRatingHistoryUserMetric } from "../../mock";
 
 const meta = {
   component: RatingHistoryChart,
-  title: 'Entities/User/RatingHistoryChart',
-  tags: ['autodocs'],
+  title: "Entities/User/RatingHistoryChart",
+  tags: ["autodocs"],
   parameters: {
-    layout: 'centered',
+    layout: "centered",
   },
   args: {
     data: getMockUserRatingHistoryUserMetric(),

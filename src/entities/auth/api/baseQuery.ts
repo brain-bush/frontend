@@ -2,10 +2,10 @@ import {
   type BaseQueryFn,
   type FetchBaseQueryError,
   type FetchArgs,
-} from '@reduxjs/toolkit/query/react';
-import { baseQuery } from '@/shared/api';
-import { AUTH_API_PATHS } from './constants';
-import { actions } from '../model';
+} from "@reduxjs/toolkit/query/react";
+import { baseQuery } from "@/shared/api";
+import { AUTH_API_PATHS } from "./constants";
+import { actions } from "../model";
 
 export const baseQueryWithReauth: BaseQueryFn<
   string | FetchArgs,
@@ -17,7 +17,7 @@ export const baseQueryWithReauth: BaseQueryFn<
     const refreshResult = await baseQuery(
       AUTH_API_PATHS.REFRESH,
       api,
-      extraOptions
+      extraOptions,
     );
 
     if (refreshResult.data) {

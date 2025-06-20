@@ -1,1 +1,1 @@
-export { AuthLayout } from './authLayout.component';
+export { AuthLayout } from "./authLayout.component";
