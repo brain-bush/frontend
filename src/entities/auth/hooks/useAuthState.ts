@@ -39,6 +39,7 @@ export const useAuthState = (): ExtendedAuthState => {
   const user = useAppSelector(selectors.getUser);
   const emailToConfirm = useAppSelector(selectors.getEmailToConfirm);
   const errors = useAppSelector(selectors.getErrors);
+
   return {
     isLoading,
     isSuccess,
