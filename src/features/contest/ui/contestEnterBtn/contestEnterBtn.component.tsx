@@ -17,7 +17,7 @@ export const ContestEnterBtn = ({
   status,
   isUserRegistered,
   contestId,
-  name,
+  contestName,
 }: ContestEnterBtnProps) => {
   const router = useRouter();
 
@@ -41,7 +41,6 @@ export const ContestEnterBtn = ({
   const user = useUser();
 
   const handleClick = useCallback(async () => {
-    console.log('data', user);
     if (!isAuth) {
       messageApi.error('Необходимо авторизироваться');
     }
@@ -51,22 +50,19 @@ export const ContestEnterBtn = ({
     }
 
     if (status === 'upcoming' && !isUserRegistered) {
-      console.log('NAME:', name);
-      //! !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! ТУТ НАДО ВОРКАТЬ
       try {
         await dispatch(registerUserForContestMutation(contestId)).unwrap();
         openSuccessNotification(
-          <>{name}</>,
+          <>{contestName}</>,
           <>
-            Вы зарегестрированы на соревновние {name}. Напоминание придет вам на
-            почту {user?.socials.email} за час до начала.{' '}
+            Вы зарегестрированы на соревновние {contestName}. Напоминание придет
+            вам на почту {user?.socials.email} за час до начала.{' '}
           </>,
           <>Хорошо</>
         );
       } catch (e) {
         console.error(e);
         openErrorNotification('Упс! Что то пошло не так');
-        // messageApi.error("Не удалось регнуть")
       }
     }
 
@@ -87,7 +83,7 @@ export const ContestEnterBtn = ({
     isUserRegistered,
     status,
     contestId,
-    name,
+    contestName,
     isAuth,
     messageApi,
     isDisabled,

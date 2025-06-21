@@ -28,7 +28,7 @@ export const useNotifyMessage = () => {
       description: <Text>{description}</Text>,
       btn,
 
-      className: 'custom-class',
+      // className: 'custom-class',
       style: {
         width: 500,
       },
