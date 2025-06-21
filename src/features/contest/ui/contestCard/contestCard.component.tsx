@@ -32,12 +32,10 @@ export const ContestCard = ({ contest }: ContestCardProps) => {
       </Flex>
       <Flex gap="large" align="center">
         <ContestStatus status={status} contestStart={new Date(start)} />
-
         <ContestEnterBtn
           status={status}
           isUserRegistered={isUserRegistered}
           contestId={contestId}
-          contestName={name}
         />
       </Flex>
     </Flex>
