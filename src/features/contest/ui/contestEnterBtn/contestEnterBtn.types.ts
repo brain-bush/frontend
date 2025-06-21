@@ -5,5 +5,4 @@ export type ContestEnterBtnProps = {
   status: ContestStatus;
   isUserRegistered: boolean;
   contestId: ContestId;
-  contestName: string;
 };

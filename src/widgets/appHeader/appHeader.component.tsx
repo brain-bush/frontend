@@ -1,5 +1,5 @@
 import { Flex } from 'antd';
-import { LogoLink, HeaderButtons, NavHeader } from './ui';
+import { LogoLink, HeaderButtons } from './ui';
 import { Header } from 'antd/es/layout/layout';
 import styles from './appHeader.module.scss';
 
@@ -12,7 +12,6 @@ export const AppHeader = () => {
         align="center"
         className={styles.content}>
         <LogoLink />
-        <NavHeader />
         <HeaderButtons />
       </Flex>
     </Header>
