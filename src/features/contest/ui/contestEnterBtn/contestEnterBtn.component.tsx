@@ -10,11 +10,14 @@ import { useCallback } from 'react';
 import { getContestEnterBtnLabel } from './lib';
 import { selectors } from '@/entities/auth';
 import styles from './contestEnterBtn.module.scss';
+import { useNotifyMessage } from '@/shared/hooks';
+import { useUser } from '@/entities/auth';
 
 export const ContestEnterBtn = ({
   status,
   isUserRegistered,
   contestId,
+  contestName,
 }: ContestEnterBtnProps) => {
   const router = useRouter();
 
@@ -24,12 +27,20 @@ export const ContestEnterBtn = ({
 
   const dispatch = useAppDispatch();
 
+  const {
+    openSuccessNotification,
+    openErrorNotification,
+    contextHolder: contextHolder123,
+  } = useNotifyMessage();
+
   const isDisabled =
     (isUserRegistered && status === 'upcoming') ||
     (!isUserRegistered && status === 'ongoing') ||
     status === 'counting';
 
-  const handleClick = useCallback(() => {
+  const user = useUser();
+
+  const handleClick = useCallback(async () => {
     if (!isAuth) {
       messageApi.error('Необходимо авторизироваться');
     }
@@ -39,7 +50,20 @@ export const ContestEnterBtn = ({
     }
 
     if (status === 'upcoming' && !isUserRegistered) {
-      dispatch(registerUserForContestMutation(contestId));
+      try {
+        await dispatch(registerUserForContestMutation(contestId)).unwrap();
+        openSuccessNotification(
+          <>{contestName}</>,
+          <>
+            Вы зарегестрированы на соревновние {contestName}. Напоминание придет
+            вам на почту {user?.socials.email} за час до начала.{' '}
+          </>,
+          <>Хорошо</>
+        );
+      } catch (e) {
+        console.error(e);
+        openErrorNotification('Упс! Что то пошло не так');
+      }
     }
 
     if (status === 'ongoing' && isUserRegistered) {
@@ -59,9 +83,13 @@ export const ContestEnterBtn = ({
     isUserRegistered,
     status,
     contestId,
+    contestName,
     isAuth,
     messageApi,
     isDisabled,
+    openErrorNotification,
+    openSuccessNotification,
+    user,
   ]);
 
   const label = getContestEnterBtnLabel(status, isUserRegistered);
@@ -69,6 +97,7 @@ export const ContestEnterBtn = ({
   return (
     <>
       {contextHolder}
+      {contextHolder123}
       <Button
         size="large"
         onClick={handleClick}
