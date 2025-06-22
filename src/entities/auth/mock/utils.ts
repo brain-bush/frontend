@@ -1,7 +1,6 @@
 import { faker } from '@faker-js/faker';
-import type { AuthUser } from '../types';
 
-export const getMockAuthUser = (): AuthUser => {
+export const getMockAuthUser = () => {
   return {
     firstName: faker.person.firstName(),
     lastName: faker.person.lastName(),

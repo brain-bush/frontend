@@ -3,12 +3,11 @@
 import { ROUTER_PATHS } from '@/shared/constants';
 import Link from 'next/link';
 import styles from './navHeader.module.scss';
-import { Flex } from 'antd';
 
 export const NavHeader = () => {
   return (
     <>
-      <Flex>
+      <div className={styles.linkBody}>
         <Link
           className={styles.navLinks}
           href={ROUTER_PATHS.HOME + ROUTER_PATHS.CONTESTS}>
@@ -24,7 +23,7 @@ export const NavHeader = () => {
           href="#">
           Курсы
         </Link>
-      </Flex>
+      </div>
     </>
   );
 };
