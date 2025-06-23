@@ -11,30 +11,32 @@ export const useNotifyMessage = () => {
   const openSuccessNotification = (
     message: React.ReactNode,
     description: React.ReactNode,
-    messageBtn: React.ReactNode
+    messageBtn: React.ReactNode,
+    duration: number = 5,
+    showProgress: boolean = true,
+    pauseOnHover: boolean = true
   ) => {
     const btn = (
       <Space>
         <SecondaryButtonConfigProvider key="submit">
-          <Button size="small" onClick={() => notificationApi.destroy()}>
+          <Button size="middle" onClick={() => notificationApi.destroy()}>
             {messageBtn}
           </Button>
         </SecondaryButtonConfigProvider>
       </Space>
     );
-    notificationApi.open({
+    notificationApi.success({
       message: message,
 
       description: <Text>{description}</Text>,
       btn,
 
-      // className: 'custom-class',
       style: {
         width: 500,
       },
-      duration: 5,
-      showProgress: true,
-      pauseOnHover: true,
+      duration,
+      showProgress,
+      pauseOnHover,
     });
   };
 
