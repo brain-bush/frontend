@@ -1,7 +1,7 @@
 'use client';
 
 import type { ContestEnterBtnProps } from './contestEnterBtn.types';
-import { Button, message } from 'antd';
+import { Button } from 'antd';
 import { useRouter } from 'next/navigation';
 import { ROUTER_PATHS } from '@/shared/constants';
 import { useAppDispatch, useAppSelector } from '@/shared/model';
@@ -23,42 +23,39 @@ export const ContestEnterBtn = ({
 
   const isAuth = useAppSelector(selectors.getIsAuth);
 
-  const [messageApi, contextHolder] = message.useMessage();
-
   const dispatch = useAppDispatch();
 
-  const {
-    openSuccessNotification,
-    openErrorNotification,
-    contextHolder: contextHolder123,
-  } = useNotifyMessage();
+  const { openSuccessNotification, openErrorNotification, contextHolder } =
+    useNotifyMessage();
+
+  const user = useUser();
 
   const isDisabled =
     (isUserRegistered && status === 'upcoming') ||
     (!isUserRegistered && status === 'ongoing') ||
     status === 'counting';
 
-  const user = useUser();
-
   const handleClick = useCallback(async () => {
-    if (!isAuth) {
-      messageApi.error('Необходимо авторизироваться');
-    }
-
     if (isDisabled) {
       return;
     }
+
+    if (!isAuth) {
+      openErrorNotification('Необходимо авторизироваться');
+    }
+
+    const userEmail = user?.socials.email || '***@**.**';
 
     if (status === 'upcoming' && !isUserRegistered) {
       try {
         await dispatch(registerUserForContestMutation(contestId)).unwrap();
         openSuccessNotification(
-          <>{contestName}</>,
+          contestName,
           <>
             Вы зарегестрированы на соревновние {contestName}. Напоминание придет
-            вам на почту {user?.socials.email} за час до начала.{' '}
+            вам на почту {userEmail} за час до начала.{' '}
           </>,
-          <>Хорошо</>
+          'Хорошо'
         );
       } catch (e) {
         console.error(e);
@@ -85,7 +82,6 @@ export const ContestEnterBtn = ({
     contestId,
     contestName,
     isAuth,
-    messageApi,
     isDisabled,
     openErrorNotification,
     openSuccessNotification,
@@ -97,7 +93,6 @@ export const ContestEnterBtn = ({
   return (
     <>
       {contextHolder}
-      {contextHolder123}
       <Button
         size="large"
         onClick={handleClick}
