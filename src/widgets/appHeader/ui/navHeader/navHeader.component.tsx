@@ -1,5 +1,3 @@
-'use client';
-
 import { ROUTER_PATHS } from '@/shared/constants';
 import Link from 'next/link';
 import styles from './navHeader.module.scss';
