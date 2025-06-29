@@ -36,7 +36,7 @@ export const useCheckProblemSolution = (
       const request: CheckProblemSolutionRequest = {
         contestId,
         level,
-        code,
+        code: btoa(code), // кодируем код в BASE64 перед отправкой
         languageId,
         date: new Date().toISOString(),
       };
