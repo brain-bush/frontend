@@ -9,7 +9,7 @@ import Text from 'antd/es/typography/Text';
 import styles from './contestCard.module.scss';
 
 export const ContestCard = ({ contest }: ContestCardProps) => {
-  const { contestId, name, description, status, start, isUserRegistered } =
+  const { contestId, name, description, status, start, end, isUserRegistered } =
     contest;
 
   const contestStartStr = getFormattedDateTime(new Date(start));
@@ -31,7 +31,11 @@ export const ContestCard = ({ contest }: ContestCardProps) => {
         <Text>{contestStartStr}</Text>
       </Flex>
       <Flex gap="large" align="center">
-        <ContestStatus status={status} contestStart={new Date(start)} />
+        <ContestStatus
+          status={status}
+          contestStart={new Date(start)}
+          contestEnd={new Date(end)}
+        />
         <ContestEnterBtn
           status={status}
           isUserRegistered={isUserRegistered}
