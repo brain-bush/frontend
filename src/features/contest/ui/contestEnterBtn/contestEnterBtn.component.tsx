@@ -1,7 +1,7 @@
 'use client';
 
 import type { ContestEnterBtnProps } from './contestEnterBtn.types';
-import { Button, message } from 'antd';
+import { Button } from 'antd';
 import { useRouter } from 'next/navigation';
 import { ROUTER_PATHS } from '@/shared/constants';
 import { useAppDispatch, useAppSelector } from '@/shared/model';
@@ -10,36 +10,57 @@ import { useCallback } from 'react';
 import { getContestEnterBtnLabel } from './lib';
 import { selectors } from '@/entities/auth';
 import styles from './contestEnterBtn.module.scss';
+import { useNotifyMessage } from '@/shared/hooks';
+import { useUser } from '@/entities/auth';
 
 export const ContestEnterBtn = ({
   status,
   isUserRegistered,
   contestId,
+  contestName,
 }: ContestEnterBtnProps) => {
   const router = useRouter();
 
   const isAuth = useAppSelector(selectors.getIsAuth);
 
-  const [messageApi, contextHolder] = message.useMessage();
-
   const dispatch = useAppDispatch();
+
+  const { openSuccessNotification, openErrorNotification, contextHolder } =
+    useNotifyMessage();
+
+  const user = useUser();
 
   const isDisabled =
     (isUserRegistered && status === 'upcoming') ||
     (!isUserRegistered && status === 'ongoing') ||
     status === 'counting';
 
-  const handleClick = useCallback(() => {
-    if (!isAuth) {
-      messageApi.error('Необходимо авторизироваться');
-    }
-
+  const handleClick = useCallback(async () => {
     if (isDisabled) {
       return;
     }
 
+    if (!isAuth) {
+      openErrorNotification('Необходимо авторизироваться');
+    }
+
+    const userEmail = user?.socials.email || '***@**.**';
+
     if (status === 'upcoming' && !isUserRegistered) {
-      dispatch(registerUserForContestMutation(contestId));
+      try {
+        await dispatch(registerUserForContestMutation(contestId)).unwrap();
+        openSuccessNotification(
+          contestName,
+          <>
+            Вы зарегестрированы на соревновние {contestName}. Напоминание придет
+            вам на почту {userEmail} за час до начала.{' '}
+          </>,
+          'Хорошо'
+        );
+      } catch (e) {
+        console.error(e);
+        openErrorNotification('Упс! Что то пошло не так');
+      }
     }
 
     if (status === 'ongoing' && isUserRegistered) {
@@ -59,9 +80,12 @@ export const ContestEnterBtn = ({
     isUserRegistered,
     status,
     contestId,
+    contestName,
     isAuth,
-    messageApi,
     isDisabled,
+    openErrorNotification,
+    openSuccessNotification,
+    user,
   ]);
 
   const label = getContestEnterBtnLabel(status, isUserRegistered);
