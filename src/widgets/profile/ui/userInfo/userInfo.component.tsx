@@ -14,6 +14,7 @@ export const UserInfo = ({ className }: UserInfoProps) => {
   const { nickname } = useProfileParams();
   const { data, isSuccess } = useGetUserProfileQuery(nickname);
   const isCurrentUser = useIsCurrentUser();
+
   if (!isSuccess || !data) return null;
 
   const { user } = data;
