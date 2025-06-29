@@ -25,9 +25,7 @@ export const ContestEnterBtn = ({
   const dispatch = useAppDispatch();
 
   const isDisabled =
-    (isUserRegistered && status === 'upcoming') ||
-    (!isUserRegistered && status === 'ongoing') ||
-    status === 'counting';
+    (isUserRegistered && status === 'upcoming') || status === 'counting';
 
   const handleClick = useCallback(() => {
     if (!isAuth) {
@@ -38,7 +36,7 @@ export const ContestEnterBtn = ({
       return;
     }
 
-    if (status === 'upcoming' && !isUserRegistered) {
+    if (!isUserRegistered && (status === 'ongoing' || status === 'upcoming')) {
       dispatch(registerUserForContestMutation(contestId));
     }
 
