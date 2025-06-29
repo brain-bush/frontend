@@ -1,5 +1,6 @@
 'use client';
 
+import { cloneDeep } from 'lodash';
 import { useGetProblemQuery } from '../api';
 import { useProblemParams } from './useProblemParams';
 
@@ -11,5 +12,11 @@ export const useProblem = () => {
     level,
   });
 
-  return problem;
+  const newProblem = cloneDeep(problem);
+  const { data: newData } = newProblem;
+  if (newData) {
+    newData.defaultCode.code = atob(newData.defaultCode.code); // декодируем BASE64
+  }
+
+  return newProblem;
 };

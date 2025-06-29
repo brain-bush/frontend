@@ -15,5 +15,10 @@ export const useLastSolution = () => {
     return undefined;
   }
 
-  return problemSolutions?.at(-1) || null;
+  const lastSolution = problemSolutions?.at(-1) || null;
+  if (lastSolution) {
+    lastSolution.code = atob(lastSolution.code); // декодируем BASE64
+  }
+
+  return lastSolution;
 };
