@@ -9,11 +9,11 @@ import { ProblemSolution } from '@/features/problem';
 import styles from './problemSolutionsPanel.module.scss';
 
 export const ProblemSolutionsPanel = () => {
-  const { contestId, problemLevel } = useProblemParams();
+  const { contestId, level } = useProblemParams();
 
   const { data: problemSolutions } = useGetProblemSolutionsQuery({
     contestId,
-    problemLevel,
+    level,
   });
 
   if (!problemSolutions) {
