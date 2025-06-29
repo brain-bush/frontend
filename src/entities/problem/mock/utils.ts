@@ -21,7 +21,7 @@ export const getMockLanguageId = (): LanguageId =>
 
 export const getMockProblemIdParams = (): ProblemIdParams => ({
   contestId: faker.number.int({ max: 100 }),
-  problemLevel: faker.helpers.arrayElement(uppercaseLetters),
+  level: faker.helpers.arrayElement(uppercaseLetters),
 });
 
 export const getMockProblemForList = (): ProblemForList => ({
@@ -47,7 +47,7 @@ export const getMockProblemSolution = (
   problemlevel: UppercaseLetter
 ): ProblemSolution => ({
   contestId: contestId,
-  problemLevel: problemlevel,
+  level: problemlevel,
   date: new Date(faker.date.past().getTime() - 15000).toISOString(),
   code: faker.lorem.sentence(),
   languageId: getMockLanguageId(),

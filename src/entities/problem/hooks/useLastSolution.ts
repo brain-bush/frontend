@@ -4,16 +4,16 @@ import { useGetProblemSolutionsQuery } from '../api';
 import { useProblemParams } from './useProblemParams';
 
 export const useLastSolution = () => {
-  const { contestId, problemLevel } = useProblemParams();
+  const { contestId, level } = useProblemParams();
 
   const { data: problemSolutions } = useGetProblemSolutionsQuery({
     contestId,
-    problemLevel,
+    level,
   });
 
-  if (!problemSolutions || problemSolutions?.length === 0) {
+  if (!problemSolutions) {
     return undefined;
   }
 
-  return problemSolutions?.at(-1);
+  return problemSolutions?.at(-1) || null;
 };

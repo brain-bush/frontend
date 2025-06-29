@@ -14,7 +14,7 @@ export const useCheckProblemSolution = (
 ) => {
   const dispatch = useAppDispatch();
 
-  const { contestId, problemLevel } = useProblemParams();
+  const { contestId, level } = useProblemParams();
 
   const { contextHolder, openSuccessNotification, openErrorNotification } =
     useSendProblemSolutionNotification();
@@ -35,7 +35,7 @@ export const useCheckProblemSolution = (
 
       const request: CheckProblemSolutionRequest = {
         contestId,
-        problemLevel,
+        level,
         code,
         languageId,
         date: new Date().toISOString(),
@@ -50,7 +50,7 @@ export const useCheckProblemSolution = (
       code,
       languageId,
       contestId,
-      problemLevel,
+      level,
       lastSolution,
       openSuccessNotification,
       openErrorNotification,

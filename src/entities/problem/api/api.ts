@@ -35,7 +35,7 @@ export const problemApi = createApi({
         createApiRequest({
           url: PROBLEM_API_PATHS.PROBLEM(
             problemIdParams.contestId.toString(),
-            problemIdParams.problemLevel
+            problemIdParams.level
           ),
         }),
       providesTags: (_result, _error, problemIdParams) => [
@@ -43,7 +43,7 @@ export const problemApi = createApi({
           type: PROBLEM_TAGS.PROBLEM,
           id: joinPaths(
             problemIdParams.contestId.toString(),
-            problemIdParams.problemLevel
+            problemIdParams.level
           ),
         },
       ],
@@ -73,7 +73,7 @@ export const problemApi = createApi({
         createApiRequest({
           url: PROBLEM_API_PATHS.SOLUTIONS(
             problemIdParams.contestId.toString(),
-            problemIdParams.problemLevel
+            problemIdParams.level
           ),
         }),
       providesTags: (_result, _error, problemIdParams) => [
@@ -81,7 +81,7 @@ export const problemApi = createApi({
           type: PROBLEM_TAGS.PROBLEM_SOLUTIONS,
           id: joinPaths(
             problemIdParams.contestId.toString(),
-            problemIdParams.problemLevel
+            problemIdParams.level
           ),
         },
       ],
@@ -97,7 +97,7 @@ export const problemApi = createApi({
               type: PROBLEM_TAGS.PROBLEM_SOLUTIONS,
               id: joinPaths(
                 solutionRequest.contestId.toString(),
-                solutionRequest.problemLevel
+                solutionRequest.level
               ),
             },
           ]
@@ -113,7 +113,7 @@ export const problemApi = createApi({
               'getProblemSolutions',
               {
                 contestId: solutionRequest.contestId,
-                problemLevel: solutionRequest.problemLevel,
+                level: solutionRequest.level,
               },
               updater
             )
@@ -143,7 +143,7 @@ export const problemApi = createApi({
         const ws = new WebSocket(
           PROBLEM_API_PATHS.CHECK_SOLUTION_WS(
             solutionRequest.contestId.toString(),
-            solutionRequest.problemLevel
+            solutionRequest.level
           )
         );
         try {
