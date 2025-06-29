@@ -10,6 +10,7 @@ import {
   useGetContestQuery,
 } from '@/entities/contest';
 import { getFormattedProblemSolutionTime } from '@/entities/problem';
+import { UserOutlined } from '@ant-design/icons';
 import Text from 'antd/es/typography/Text';
 
 export const useContestMonitorTable = () => {
@@ -52,7 +53,7 @@ export const useContestMonitorTable = () => {
       render(nickname, data) {
         return (
           <Flex align="center" gap="small">
-            <Avatar src={data.avatar}></Avatar>
+            <Avatar icon={<UserOutlined />} src={data.avatar || null}></Avatar>
             <Text>{nickname}</Text>
           </Flex>
         );
