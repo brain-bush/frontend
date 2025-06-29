@@ -23,6 +23,7 @@ export const UserAnalytics = ({ className }: UserAnalyticsProps) => {
         <SolvedProblemsCount problems={data.metrics.problems} />
         <RatingHistory ratingHistory={data.metrics.ratingHistory} />
       </Flex>
+
       <UserActivity activity={data.metrics.activity} />
     </Flex>
   );
