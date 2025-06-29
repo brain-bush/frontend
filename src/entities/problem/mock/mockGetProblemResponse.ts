@@ -30,6 +30,6 @@ export const mockGetProblemResponse = (): GetProblemResponse => ({
   limits: getMockProblemResouces(),
   defaultCode: {
     languageId: getMockLanguageId(),
-    code: faker.lorem.sentence(3),
+    code: btoa(faker.lorem.sentence(3)),
   },
 });
