@@ -40,6 +40,7 @@ export const ContestCard = ({ contest }: ContestCardProps) => {
           status={status}
           isUserRegistered={isUserRegistered}
           contestId={contestId}
+          contestName={name}
         />
       </Flex>
     </Flex>

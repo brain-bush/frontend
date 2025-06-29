@@ -6,4 +6,5 @@ export const getMockAuthUser = (): AuthUser => ({
   lastName: faker.person.lastName(),
   nickname: faker.internet.displayName(),
   avatar: faker.image.avatar(),
+  socials: { email: faker.internet.email() },
 });
