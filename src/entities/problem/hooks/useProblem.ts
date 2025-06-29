@@ -4,11 +4,11 @@ import { useGetProblemQuery } from '../api';
 import { useProblemParams } from './useProblemParams';
 
 export const useProblem = () => {
-  const { contestId, problemLevel } = useProblemParams();
+  const { contestId, level } = useProblemParams();
 
   const problem = useGetProblemQuery({
     contestId,
-    problemLevel,
+    level,
   });
 
   return problem;
