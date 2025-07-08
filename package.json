@@ -36,6 +36,7 @@
     "@reduxjs/toolkit": "^2.5.0",
     "@types/ws": "^8.5.14",
     "antd": "^5.23.2",
+    "base64-js": "^1.5.1",
     "camelize-ts": "^3.0.0",
     "clsx": "^2.1.1",
     "date-fns": "^4.1.0",
