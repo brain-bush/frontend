@@ -7,6 +7,7 @@ import { checkProblemSolutionMutation } from '../api';
 import { useProblemParams } from './useProblemParams';
 import { useSendProblemSolutionNotification } from './useSendProblemSolutionNotification';
 import { useLastSolution } from './useLastSolution';
+import { encodeBase64Safe } from '@/shared/lib';
 
 export const useCheckProblemSolution = (
   code: string,
@@ -36,7 +37,7 @@ export const useCheckProblemSolution = (
       const request: CheckProblemSolutionRequest = {
         contestId,
         level,
-        code: btoa(code), // кодируем код в BASE64 перед отправкой
+        code: encodeBase64Safe(code), // кодируем код в BASE64 перед отправкой,
         languageId,
         date: new Date().toISOString(),
       };

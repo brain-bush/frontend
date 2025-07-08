@@ -13,6 +13,7 @@ import { faker } from '@faker-js/faker';
 import { uppercaseLetters } from '@/shared/constants';
 import { problemSolutionCheckResults } from './constants';
 import { LANGUAGES } from '../constants';
+import { encodeBase64Safe } from '@/shared/lib';
 
 export const getMockLanguageId = (): LanguageId =>
   faker.helpers.arrayElement(
@@ -49,7 +50,7 @@ export const getMockProblemSolution = (
   contestId: contestId,
   level: problemlevel,
   date: new Date(faker.date.past().getTime() - 15000).toISOString(),
-  code: faker.lorem.sentence(),
+  code: encodeBase64Safe(faker.lorem.sentence()),
   languageId: getMockLanguageId(),
   checkResult: getMockCodeCheckResult(),
   resourcesWasted: getMockProblemResouces(),
