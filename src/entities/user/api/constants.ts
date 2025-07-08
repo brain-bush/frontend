@@ -4,6 +4,8 @@ export const USER_REDUCER_API_PATH = 'userApi';
 
 export const USER_API_PATH_BASE_SEGMENT = 'users';
 
+export const NTOICES_API_PATH_BASE_SEGMENT = 'notices';
+
 export const USER_TAGS = {
   USERS: 'users',
   NOTICES: 'userNotices',
@@ -11,8 +13,8 @@ export const USER_TAGS = {
 
 export const USER_API_PATHS = {
   NOTICES: {
-    INDEX: joinPaths(USER_API_PATH_BASE_SEGMENT, 'notices'),
-    READ: joinPaths(USER_API_PATH_BASE_SEGMENT, 'notices', 'read'),
+    INDEX: joinPaths(NTOICES_API_PATH_BASE_SEGMENT),
+    READ: joinPaths(NTOICES_API_PATH_BASE_SEGMENT, 'read'),
   },
 } as const;
 

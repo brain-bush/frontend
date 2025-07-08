@@ -6,9 +6,9 @@ export const GET = async (
   _request: NextRequest,
   { params }: ProblemParamsWrapper
 ) => {
-  const { contestId, problemLevel } = await params;
+  const { contestId, level } = await params;
 
   return Response.json(
-    mockGetProblemSolutionsResponse(parseInt(contestId), problemLevel)
+    mockGetProblemSolutionsResponse(parseInt(contestId), level)
   );
 };

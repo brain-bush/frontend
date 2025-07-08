@@ -4,11 +4,13 @@ export const getContestEnterBtnLabel = (
   status: ContestStatus,
   isUserRegistered: boolean
 ) => {
+  const enterOrRegisterLabel = isUserRegistered ? 'Вход' : 'Регистрация';
+
   const labels = {
     archive: 'Результаты',
     counting: 'Результаты',
-    ongoing: 'Вход',
-    upcoming: isUserRegistered ? 'Вход' : 'Регистрация',
+    ongoing: enterOrRegisterLabel,
+    upcoming: enterOrRegisterLabel,
   };
 
   return labels[status];

@@ -8,16 +8,16 @@ import styles from './problemCard.module.scss';
 import Link from 'next/link';
 
 export const ProblemCard = ({ problem }: ProblemCardProps) => {
-  const { contestId, problemLevel, name, difficulty, lastSolutionCheckResult } =
+  const { contestId, level, name, difficulty, lastSolutionCheckResult } =
     problem;
 
-  const problemIdText = `${contestId}.${problemLevel}`;
+  const problemIdText = `${contestId}.${level}`;
 
   return (
     <Link
       href={
         ROUTER_PATHS.HOME +
-        ROUTER_PATHS.CONTEST.PROBLEM(contestId.toString(), problemLevel)
+        ROUTER_PATHS.CONTEST.PROBLEM(contestId.toString(), level)
       }>
       <Flex
         align="center"

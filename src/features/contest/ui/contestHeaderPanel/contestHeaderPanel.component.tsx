@@ -12,7 +12,7 @@ import styles from './contestHeaderPanel.module.scss';
 
 export const ContestHeaderPanel = () => {
   const { data: contest } = useContest();
-  const { problemLevel: problemLevelParam } = useProblemParams();
+  const { level: problemLevelParam } = useProblemParams();
 
   const router = useRouter();
 
@@ -26,7 +26,7 @@ export const ContestHeaderPanel = () => {
   const { contestId, start, end, problems } = contest;
 
   const handleChangeProblem = (value: number) => {
-    const problemLevel = problems[value].problemLevel;
+    const problemLevel = problems[value - 1].level;
 
     setCurrentProblemLevel(problemLevel);
 
@@ -36,9 +36,8 @@ export const ContestHeaderPanel = () => {
     );
   };
 
-  const currentProblemIndex = problems.findIndex(
-    (problem) => problem.problemLevel === currentProblemLevel
-  );
+  const currentProblemIndex =
+    problems.findIndex((problem) => problem.level === currentProblemLevel) + 1;
 
   return (
     <Row className={styles.container} align="middle">

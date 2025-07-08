@@ -21,8 +21,12 @@ export const useSendProblemSolutionTimer = (): ProblemSolutionTimer => {
 
   const lastSolution = useLastSolution();
 
-  if (!contest || !lastSolution) {
+  if (!contest || lastSolution === undefined) {
     return { timerStr: '', isReadyToSend: false };
+  }
+
+  if (lastSolution === null) {
+    return { timerStr: '', isReadyToSend: true };
   }
 
   const nowMs = now.getTime();

@@ -10,7 +10,7 @@ import styles from './problemsList.module.scss';
 export const ProblemsList = ({ problems }: ProblemsListProps) => {
   const problemsCount = getSolvedProblemsCount(problems);
 
-  const problemsProgress = `${problemsCount.total} / ${problemsCount.solved}`;
+  const problemsProgress = `${problemsCount.solved} / ${problemsCount.total}`;
 
   return (
     <Flex vertical gap="large" component="section">
@@ -22,8 +22,7 @@ export const ProblemsList = ({ problems }: ProblemsListProps) => {
       </Title>
       <Flex vertical component="ul" className={styles.list}>
         {problems.map((problem) => (
-          <li
-            key={joinPaths(problem.contestId.toString(), problem.problemLevel)}>
+          <li key={joinPaths(problem.contestId.toString(), problem.level)}>
             <Divider className={styles.divider} />
             <ProblemCard problem={problem} />
           </li>
