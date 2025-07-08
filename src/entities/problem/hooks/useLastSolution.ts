@@ -1,7 +1,9 @@
 'use client';
 
+import { decodeBase64Safe } from '@/shared/lib';
 import { useGetProblemSolutionsQuery } from '../api';
 import { useProblemParams } from './useProblemParams';
+import { cloneDeep } from 'lodash';
 
 export const useLastSolution = () => {
   const { contestId, level } = useProblemParams();
@@ -15,9 +17,9 @@ export const useLastSolution = () => {
     return undefined;
   }
 
-  const lastSolution = problemSolutions?.at(-1) || null;
+  const lastSolution = cloneDeep(problemSolutions?.at(-1)) || null;
   if (lastSolution) {
-    lastSolution.code = atob(lastSolution.code); // декодируем BASE64
+    lastSolution.code = decodeBase64Safe(lastSolution.code); // декодируем BASE64
   }
 
   return lastSolution;
