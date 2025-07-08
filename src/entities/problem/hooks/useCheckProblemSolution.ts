@@ -7,6 +7,7 @@ import { checkProblemSolutionMutation } from '../api';
 import { useProblemParams } from './useProblemParams';
 import { useSendProblemSolutionNotification } from './useSendProblemSolutionNotification';
 import { useLastSolution } from './useLastSolution';
+import { encodeBase64Safe } from '@/shared/lib';
 
 export const useCheckProblemSolution = (
   code: string,
@@ -14,7 +15,7 @@ export const useCheckProblemSolution = (
 ) => {
   const dispatch = useAppDispatch();
 
-  const { contestId, problemLevel } = useProblemParams();
+  const { contestId, level } = useProblemParams();
 
   const { contextHolder, openSuccessNotification, openErrorNotification } =
     useSendProblemSolutionNotification();
@@ -35,8 +36,8 @@ export const useCheckProblemSolution = (
 
       const request: CheckProblemSolutionRequest = {
         contestId,
-        problemLevel,
-        code,
+        level,
+        code: encodeBase64Safe(code), // кодируем код в BASE64 перед отправкой,
         languageId,
         date: new Date().toISOString(),
       };
@@ -50,7 +51,7 @@ export const useCheckProblemSolution = (
       code,
       languageId,
       contestId,
-      problemLevel,
+      level,
       lastSolution,
       openSuccessNotification,
       openErrorNotification,

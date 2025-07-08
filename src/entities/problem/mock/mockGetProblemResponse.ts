@@ -5,6 +5,7 @@ import {
   getMockProblemForList,
   getMockProblemResouces,
 } from './utils';
+import { encodeBase64Safe } from '@/shared/lib';
 
 export const mockGetProblemResponse = (): GetProblemResponse => ({
   ...getMockProblemForList(),
@@ -30,6 +31,6 @@ export const mockGetProblemResponse = (): GetProblemResponse => ({
   limits: getMockProblemResouces(),
   defaultCode: {
     languageId: getMockLanguageId(),
-    code: faker.lorem.sentence(3),
+    code: encodeBase64Safe(faker.lorem.sentence(3)),
   },
 });

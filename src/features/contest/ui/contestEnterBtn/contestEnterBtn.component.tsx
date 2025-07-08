@@ -9,9 +9,9 @@ import { registerUserForContestMutation } from '@/entities/contest';
 import { useCallback } from 'react';
 import { getContestEnterBtnLabel } from './lib';
 import { selectors } from '@/entities/auth';
-import styles from './contestEnterBtn.module.scss';
 import { useNotifyMessage } from '@/shared/hooks';
 import { useUser } from '@/entities/auth';
+import styles from './contestEnterBtn.module.scss';
 
 export const ContestEnterBtn = ({
   status,
@@ -31,9 +31,7 @@ export const ContestEnterBtn = ({
   const user = useUser();
 
   const isDisabled =
-    (isUserRegistered && status === 'upcoming') ||
-    (!isUserRegistered && status === 'ongoing') ||
-    status === 'counting';
+    (isUserRegistered && status === 'upcoming') || status === 'counting';
 
   const handleClick = useCallback(async () => {
     if (isDisabled) {
@@ -46,7 +44,7 @@ export const ContestEnterBtn = ({
 
     const userEmail = user?.socials.email || '***@**.**';
 
-    if (status === 'upcoming' && !isUserRegistered) {
+    if (!isUserRegistered && (status === 'ongoing' || status === 'upcoming')) {
       try {
         await dispatch(registerUserForContestMutation(contestId)).unwrap();
         openSuccessNotification(

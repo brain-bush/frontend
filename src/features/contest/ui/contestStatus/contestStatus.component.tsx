@@ -1,27 +1,45 @@
-import type { ContestStatusProps, StatusLabels } from './contestStatus.types';
+'use client';
+
+import type { ContestStatusProps } from './contestStatus.types';
 import { Flex } from 'antd';
 import { Timer } from '@/shared/ui';
-import { getIsTimerShown } from './lib';
+import { getContestStatusTimerOptions } from './lib';
+import { contestApi, CONTEST_TAGS } from '@/entities/contest';
+import { useAppDispatch } from '@/shared/model';
+import { useCallback } from 'react';
 import Text from 'antd/es/typography/Text';
 import styles from './contestStatus.module.scss';
 
-export const ContestStatus = ({ status, contestStart }: ContestStatusProps) => {
-  const now = new Date();
-  const isTimerShown = getIsTimerShown(status, contestStart);
+export const ContestStatus = ({
+  status,
+  contestStart,
+  contestEnd,
+}: ContestStatusProps) => {
+  const dispatch = useAppDispatch();
 
-  const statusLabels: StatusLabels = {
-    archive: 'Завершен',
-    counting: 'Подсчет результатов',
-    ongoing: 'Идёт',
-    upcoming: isTimerShown ? 'До начала' : 'Не начинался',
-  };
+  const { isShown, label, timerStart, timerEnd } = getContestStatusTimerOptions(
+    status,
+    contestStart,
+    contestEnd
+  );
 
-  const label = statusLabels[status];
+  const onTimerEnd = useCallback(() => {
+    dispatch(
+      contestApi.util.invalidateTags([{ type: CONTEST_TAGS.CONTESTS_LIST }])
+    );
+  }, [dispatch]);
 
   return (
     <Flex className={styles.container} vertical align="center">
       <Text className={styles.status}>{label}</Text>
-      {isTimerShown && <Timer start={now} end={contestStart} />}
+      {isShown && (
+        <Timer
+          start={timerStart}
+          end={timerEnd}
+          className={styles.timer}
+          onEnd={onTimerEnd}
+        />
+      )}
     </Flex>
   );
 };

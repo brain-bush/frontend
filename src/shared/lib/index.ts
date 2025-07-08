@@ -1,3 +1,5 @@
+export { decodeBase64Safe } from './decodeBase64Safe';
+export { encodeBase64Safe } from './encodeBase64Safe';
 export { joinPaths } from './joinPaths';
 export { createApiRequest } from '../api/lib/createApiRequest';
 export { separateNumber } from './separateNumber';

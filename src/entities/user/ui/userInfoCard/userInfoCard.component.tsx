@@ -17,8 +17,8 @@ export const UserInfoCard = ({ user, className }: UserInfoCardProps) => {
           shape="square"
           size={76}
           icon={<UserOutlined />}
-          src={user.avatar}
-          alt={`Аватарка ${user.nickname}`}
+          src={user.avatar || null}
+          alt={user.nickname}
         />
       </Flex>
       <Flex vertical justify="space-between">

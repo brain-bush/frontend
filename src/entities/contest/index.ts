@@ -18,6 +18,7 @@ export type {
 export {
   CONTEST_REDUCER_API_PATH,
   contestApi,
+  CONTEST_TAGS,
   useGetContestMonitorQuery,
   useGetContestQuery,
   useGetContestsListQuery,

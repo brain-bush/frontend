@@ -4,6 +4,7 @@ import { DownOutlined } from '@ant-design/icons';
 import { Button, Dropdown, Space } from 'antd';
 import { LANGUAGES } from '../../constants';
 import { Loader } from '@/shared/ui';
+import { cloneElement } from 'react';
 
 export const LanguageDropdown = ({
   languages,
@@ -22,7 +23,20 @@ export const LanguageDropdown = ({
   };
 
   return (
-    <Dropdown menu={menuProps} disabled={isLoading} trigger={['click']}>
+    <Dropdown
+      menu={menuProps}
+      disabled={isLoading}
+      trigger={['click']}
+      dropdownRender={(menu) => (
+        <>
+          {cloneElement(
+            menu as React.ReactElement<{
+              style: React.CSSProperties;
+            }>,
+            { style: { maxHeight: '60dvh' } }
+          )}
+        </>
+      )}>
       <Button>
         <Space>
           <DownOutlined />

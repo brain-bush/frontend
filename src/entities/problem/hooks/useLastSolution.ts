@@ -1,19 +1,26 @@
 'use client';
 
+import { decodeBase64Safe } from '@/shared/lib';
 import { useGetProblemSolutionsQuery } from '../api';
 import { useProblemParams } from './useProblemParams';
+import { cloneDeep } from 'lodash';
 
 export const useLastSolution = () => {
-  const { contestId, problemLevel } = useProblemParams();
+  const { contestId, level } = useProblemParams();
 
   const { data: problemSolutions } = useGetProblemSolutionsQuery({
     contestId,
-    problemLevel,
+    level,
   });
 
-  if (!problemSolutions || problemSolutions?.length === 0) {
+  if (!problemSolutions) {
     return undefined;
   }
 
-  return problemSolutions?.at(-1);
+  const lastSolution = cloneDeep(problemSolutions?.at(-1)) || null;
+  if (lastSolution) {
+    lastSolution.code = decodeBase64Safe(lastSolution.code); // декодируем BASE64
+  }
+
+  return lastSolution;
 };

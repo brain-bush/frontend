@@ -15,7 +15,7 @@ export const ProblemDescription = () => {
     return null;
   }
 
-  const title = `${problem.problemLevel}. ${problem.name}`;
+  const title = `${problem.level}. ${problem.name}`;
   const memoryLimit = `Memory: ${problem.limits.memory} Mb`;
   const timeLimit = `Time: ${problem.limits.time} s`;
 
