@@ -16,8 +16,7 @@ export const ProblemSendSolutionBtn = ({
   className,
   ...props
 }: ProblemSendSolutionBtnProps) => {
-  const { checkProblemSolution, notificationContextHolder } =
-    useCheckProblemSolution(code, languageId);
+  const { checkProblemSolution } = useCheckProblemSolution(code, languageId);
 
   const { isReadyToSend, timerStr } = useSendProblemSolutionTimer();
 
@@ -34,18 +33,15 @@ export const ProblemSendSolutionBtn = ({
   };
 
   return (
-    <>
-      {notificationContextHolder}
-      <SecondaryButtonConfigProvider key="submit">
-        <Button
-          size="large"
-          disabled={isDisabled}
-          onClick={handleCheckProblemSolution}
-          className={cn(styles.btn, className)}
-          {...props}>
-          {isReadyToSend ? children : timerStr}
-        </Button>
-      </SecondaryButtonConfigProvider>
-    </>
+    <SecondaryButtonConfigProvider key="submit">
+      <Button
+        size="large"
+        disabled={isDisabled}
+        onClick={handleCheckProblemSolution}
+        className={cn(styles.btn, className)}
+        {...props}>
+        {isReadyToSend ? children : timerStr}
+      </Button>
+    </SecondaryButtonConfigProvider>
   );
 };

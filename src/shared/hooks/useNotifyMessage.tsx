@@ -1,12 +1,12 @@
 'use client';
 
-import { Button, notification, Space } from 'antd';
-import Text from 'antd/es/typography/Text';
-import React from 'react';
+import { Button, Space } from 'antd';
 import { SecondaryButtonConfigProvider } from '../providers';
+import { useNotification } from './useNotification';
+import Text from 'antd/es/typography/Text';
 
 export const useNotifyMessage = () => {
-  const [notificationApi, contextHolder] = notification.useNotification();
+  const notificationApi = useNotification();
 
   const openSuccessNotification = (
     message: React.ReactNode,
@@ -49,5 +49,5 @@ export const useNotifyMessage = () => {
     });
   };
 
-  return { openSuccessNotification, openErrorNotification, contextHolder };
+  return { openSuccessNotification, openErrorNotification };
 };
