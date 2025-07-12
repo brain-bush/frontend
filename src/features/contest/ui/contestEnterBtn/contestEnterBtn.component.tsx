@@ -25,8 +25,7 @@ export const ContestEnterBtn = ({
 
   const dispatch = useAppDispatch();
 
-  const { openSuccessNotification, openErrorNotification, contextHolder } =
-    useNotifyMessage();
+  const { openSuccessNotification, openErrorNotification } = useNotifyMessage();
 
   const user = useUser();
 
@@ -89,15 +88,12 @@ export const ContestEnterBtn = ({
   const label = getContestEnterBtnLabel(status, isUserRegistered);
 
   return (
-    <>
-      {contextHolder}
-      <Button
-        size="large"
-        onClick={handleClick}
-        className={styles.btn}
-        disabled={isDisabled}>
-        {label}
-      </Button>
-    </>
+    <Button
+      size="large"
+      onClick={handleClick}
+      className={styles.btn}
+      disabled={isDisabled}>
+      {label}
+    </Button>
   );
 };

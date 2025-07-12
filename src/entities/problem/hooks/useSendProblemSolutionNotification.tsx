@@ -1,12 +1,13 @@
 'use client';
 
+import { useNotification } from '@/shared/hooks';
 import { PROBLEM_TABS } from '../constants';
-import { Button, notification } from 'antd';
 import { useProblemTabSearchParam } from './useProblemTabSearchParam';
+import { Button } from 'antd';
 import Text from 'antd/es/typography/Text';
 
 export const useSendProblemSolutionNotification = () => {
-  const [notificationApi, contextHolder] = notification.useNotification();
+  const notificationApi = useNotification();
 
   const { handleTabChange } = useProblemTabSearchParam();
 
@@ -45,7 +46,6 @@ export const useSendProblemSolutionNotification = () => {
   };
 
   return {
-    contextHolder,
     notificationApi,
     openSuccessNotification,
     openErrorNotification,

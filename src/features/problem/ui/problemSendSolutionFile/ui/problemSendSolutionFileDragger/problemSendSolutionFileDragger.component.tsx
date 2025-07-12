@@ -3,7 +3,8 @@
 import type { ProblemSendSolutionFileDraggerProps } from './problemSendSolutionFileDragger.types';
 import type { UploadChangeParam } from 'antd/es/upload';
 import type { UploadFile } from 'antd';
-import { Button, Flex, message } from 'antd';
+import { Button, Flex } from 'antd';
+import { useMessage } from '@/shared/hooks';
 import Dragger from 'antd/es/upload/Dragger';
 import Text from 'antd/es/typography/Text';
 
@@ -11,7 +12,7 @@ export const ProblemSendSolutionFileDragger = ({
   onChangeCode,
   ...props
 }: ProblemSendSolutionFileDraggerProps) => {
-  const [messageApi, contextHolder] = message.useMessage();
+  const messageApi = useMessage();
 
   const clearCode = () => {
     onChangeCode('');
@@ -48,19 +49,16 @@ export const ProblemSendSolutionFileDragger = ({
   };
 
   return (
-    <>
-      {contextHolder}
-      <Dragger height={260} maxCount={1} onChange={handleChange} {...props}>
-        <Flex vertical gap="middle">
-          <div>
-            <Button size="large">Выбрать файл</Button>
-          </div>
-          <Flex vertical>
-            <Text>или перетащите его на экран</Text>
-            <Text type="secondary">Можно загрузить только один файл</Text>
-          </Flex>
+    <Dragger height={260} maxCount={1} onChange={handleChange} {...props}>
+      <Flex vertical gap="middle">
+        <div>
+          <Button size="large">Выбрать файл</Button>
+        </div>
+        <Flex vertical>
+          <Text>или перетащите его на экран</Text>
+          <Text type="secondary">Можно загрузить только один файл</Text>
         </Flex>
-      </Dragger>
-    </>
+      </Flex>
+    </Dragger>
   );
 };

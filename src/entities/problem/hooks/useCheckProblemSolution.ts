@@ -17,7 +17,7 @@ export const useCheckProblemSolution = (
 
   const { contestId, level } = useProblemParams();
 
-  const { contextHolder, openSuccessNotification, openErrorNotification } =
+  const { openSuccessNotification, openErrorNotification } =
     useSendProblemSolutionNotification();
 
   const lastSolution = useLastSolution();
@@ -58,5 +58,5 @@ export const useCheckProblemSolution = (
     ]
   );
 
-  return { checkProblemSolution, notificationContextHolder: contextHolder };
+  return { checkProblemSolution };
 };
