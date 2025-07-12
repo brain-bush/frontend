@@ -33,4 +33,4 @@ export {
 
 export { useContestParams, useContest } from './hooks';
 
-export { ContestMonitorLink, ContestTitle } from './ui';
+export { ContestMonitorLink, ContestTitle, ContestFinishBtn } from './ui';

@@ -2,7 +2,7 @@
 
 import { ContestInfo } from './ui';
 import { ProblemsList } from '@/features/problem';
-import { useContest } from '@/entities/contest';
+import { ContestFinishBtn, useContest } from '@/entities/contest';
 import { Flex, Divider } from 'antd';
 import { Timer } from '@/shared/ui';
 import styles from './contestPanel.module.scss';
@@ -23,13 +23,9 @@ export const ContestPanel = () => {
         <ProblemsList problems={problems} />
       </Flex>
       <Divider className={styles.divider} />
-      <Flex
-        vertical
-        gap="small"
-        align="end"
-        justify="center"
-        className={styles.footer}>
+      <Flex gap="middle" align="center" justify="end" className={styles.footer}>
         <Timer start={new Date(start)} end={new Date(end)} />
+        <ContestFinishBtn />
       </Flex>
     </Flex>
   );
