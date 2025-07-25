@@ -1,7 +1,7 @@
 'use client';
 
 import { GeneralLayout } from '@/shared/ui';
-import { ContestsPanel } from '@/widgets/contest';
+import { ContestsTabsPanel } from '@/widgets/contest';
 
 export const Contests = () => {
   return (
@@ -18,7 +18,7 @@ export const Contests = () => {
         type: 'right',
       }}
       width="xxl">
-      <ContestsPanel />
+      <ContestsTabsPanel />
     </GeneralLayout>
   );
 };

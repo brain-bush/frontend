@@ -1,0 +1,1 @@
+export { ContestsTabItemContainer } from './contestsTabContainer';
