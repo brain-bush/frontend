@@ -31,6 +31,10 @@ export {
   mockGetContestsListResponse,
 } from './mock';
 
-export { useContestParams, useContest } from './hooks';
+export {
+  useContestParams,
+  useContest,
+  useContetsTabSearchParam,
+} from './hooks';
 
 export { ContestMonitorLink, ContestTitle } from './ui';
