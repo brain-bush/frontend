@@ -1,7 +1,7 @@
 'use client';
 
 import { TabBar } from '@/shared/ui';
-import { contestsTabsItems } from './constans/index';
+import { contestsTabsItems } from './constants/index';
 import { useContetsTabSearchParam } from '@/entities/contest';
 
 export const ContestsTabsPanel = () => {

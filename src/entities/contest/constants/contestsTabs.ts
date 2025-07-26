@@ -13,8 +13,4 @@ export const CONTESTS_TABS: Record<string, Tab> = {
     key: 'history',
     label: 'Моя история',
   },
-  RATING: {
-    key: 'rating',
-    label: 'Рейтинг',
-  },
 } as const;

@@ -28,8 +28,4 @@ export const contestsTabsItems: TabsProps['items'] = [
       </ContestsTabItemContainer>
     ),
   },
-  {
-    ...CONTESTS_TABS.RATING,
-    children: <ContestsTabItemContainer></ContestsTabItemContainer>,
-  },
 ];
