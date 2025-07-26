@@ -17,7 +17,12 @@ import {
   PROBLEM_TAGS,
 } from './constants';
 import { baseQuery } from '@/shared/api';
-import { createApiRequest, joinPaths } from '@/shared/lib';
+import {
+  createApiRequest,
+  decodeBase64Safe,
+  encodeBase64Safe,
+  joinPaths,
+} from '@/shared/lib';
 import { isProduction } from '@/shared/constants';
 
 const PROBLEM_TAG_TYPES = Object.values(PROBLEM_TAGS);
@@ -38,6 +43,13 @@ export const problemApi = createApi({
             problemIdParams.level
           ),
         }),
+      transformResponse: (raw: GetProblemResponse) => ({
+        ...raw,
+        defaultCode: {
+          ...raw.defaultCode,
+          code: decodeBase64Safe(raw.defaultCode.code),
+        },
+      }), // декодируем из base64
       providesTags: (_result, _error, problemIdParams) => [
         {
           type: PROBLEM_TAGS.PROBLEM,
@@ -76,6 +88,8 @@ export const problemApi = createApi({
             problemIdParams.level
           ),
         }),
+      transformResponse: (raw: GetProblemSolutionsResponse) =>
+        raw.map((item) => ({ ...item, code: decodeBase64Safe(item.code) })), // декодируем из base64
       providesTags: (_result, _error, problemIdParams) => [
         {
           type: PROBLEM_TAGS.PROBLEM_SOLUTIONS,
@@ -179,7 +193,12 @@ export const problemApi = createApi({
             });
           });
 
-          ws.send(JSON.stringify(solutionRequest));
+          const requestWithEncodedCode = {
+            ...solutionRequest,
+            code: encodeBase64Safe(solutionRequest.code),
+          }; // кодируем код в BASE64 перед отправкой
+
+          ws.send(JSON.stringify(requestWithEncodedCode));
           await cacheEntryRemoved;
         } catch (error) {
           updateCacheWithError();
