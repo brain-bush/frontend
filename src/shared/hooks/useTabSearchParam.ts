@@ -42,6 +42,7 @@ export const useTabSearchParam = (paramName: string, defaultTabKey: string) => {
     if (tabFromUrl && tabFromUrl !== activeTab) {
       setActiveTab(tabFromUrl);
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [searchParams]);
 
   return { activeTab, handleTabChange };
