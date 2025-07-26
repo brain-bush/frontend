@@ -15,6 +15,8 @@ export type {
   RegisterUserForContestRequest,
 } from './types';
 
+export { CONTESTS_SEARCH_PARAMS, CONTESTS_TABS } from './constants';
+
 export {
   CONTEST_REDUCER_API_PATH,
   contestApi,
@@ -31,10 +33,6 @@ export {
   mockGetContestsListResponse,
 } from './mock';
 
-export {
-  useContestParams,
-  useContest,
-  useContetsTabSearchParam,
-} from './hooks';
+export { useContestParams, useContest } from './hooks';
 
 export { ContestMonitorLink, ContestTitle } from './ui';
