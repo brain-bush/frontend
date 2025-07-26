@@ -1,6 +1,6 @@
-import type { Tab } from '@/shared/types';
+import type { Tabs } from '@/shared/types';
 
-export const CONTESTS_TABS: Record<string, Tab> = {
+export const CONTESTS_TABS: Tabs = {
   AVAILABLE: {
     key: 'available',
     label: 'Доступные',
