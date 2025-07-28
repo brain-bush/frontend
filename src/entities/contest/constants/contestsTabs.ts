@@ -1,6 +1,4 @@
-import type { Tabs } from '@/shared/types';
-
-export const CONTESTS_TABS: Tabs = {
+export const CONTESTS_TABS = {
   AVAILABLE: {
     key: 'available',
     label: 'Доступные',

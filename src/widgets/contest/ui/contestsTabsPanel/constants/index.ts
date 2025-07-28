@@ -1,1 +1,0 @@
-export { contestsTabsItems } from './contestsTabsItems';
