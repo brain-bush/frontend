@@ -11,18 +11,22 @@ import styles from './problemSolutionsPanel.module.scss';
 export const ProblemSolutionsPanel = () => {
   const { contestId, level } = useProblemParams();
 
-  const { data: problemSolutions } = useGetProblemSolutionsQuery({
+  const { data: solutions } = useGetProblemSolutionsQuery({
     contestId,
     level,
   });
 
-  if (!problemSolutions) {
+  if (!solutions) {
     return null;
   }
 
+  const sortedSolutions = solutions.toSorted(
+    (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime()
+  );
+
   return (
     <Flex vertical className={styles.container}>
-      {problemSolutions.map((solution) => (
+      {sortedSolutions.map((solution) => (
         <ProblemSolution solution={solution} key={solution.date} />
       ))}
     </Flex>
