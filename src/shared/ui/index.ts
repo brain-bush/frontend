@@ -18,3 +18,4 @@ export { CenteredCell } from './centeredCell';
 export { Timer } from './timer';
 export { Logo } from './logo';
 export { TabBar } from './tabBar';
+export { RHFRangePicker } from './RHFRangePicker';
