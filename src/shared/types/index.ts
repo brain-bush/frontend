@@ -6,4 +6,4 @@ export type { Range } from './range';
 export type { ParamsWrapper } from './paramsWrapper';
 export type { UppercaseLetter } from './upperCaseLetter';
 export type { FlexPropsOmitChildren } from './flexPropsOmitChildren';
-export type { Tab } from './tab';
+export type { Tab, Tabs } from './tabs';
