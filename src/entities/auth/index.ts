@@ -1,6 +1,15 @@
 export { authApi } from './api';
 
-export { AUTH_REDUCER_PATH, actions, authReducer, selectors } from './model';
+export {
+  AUTH_REDUCER_PATH,
+  actions,
+  authReducer,
+  selectors,
+  confirmEmail,
+  localLogin,
+  logout,
+  oauthLogin,
+} from './model';
 
 export {
   useOauthLogin,

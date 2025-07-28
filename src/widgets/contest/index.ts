@@ -1,1 +1,1 @@
-export { ContestPanel, ContestsPanel, ContestMonitorPanel } from './ui';
+export { ContestPanel, ContestsTabsPanel, ContestMonitorPanel } from './ui';
