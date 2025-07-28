@@ -34,6 +34,7 @@ export const SolvedProblemsChart = ({ problems }: SolvedProblemsChartProps) => {
     margin: 0,
     width: SOLVED_PROBLEMS_CHART_SIZE.LG,
     height: SOLVED_PROBLEMS_CHART_SIZE.LG,
+    autoFit: false,
   };
 
   const attemptsWordWithNum = getWordWithNumber(problems.attempts, {
