@@ -27,7 +27,7 @@ export const LanguageDropdown = ({
       menu={menuProps}
       disabled={isLoading}
       trigger={['click']}
-      dropdownRender={(menu) => (
+      popupRender={(menu) => (
         <>
           {cloneElement(
             menu as React.ReactElement<{

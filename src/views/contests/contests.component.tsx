@@ -1,24 +1,18 @@
 'use client';
 
+import { ConstestsFiltersForm } from '@/features/contest';
 import { GeneralLayout } from '@/shared/ui';
-import { ContestsPanel } from '@/widgets/contest';
+import { ContestsTabsPanel } from '@/widgets/contest';
 
 export const Contests = () => {
   return (
     <GeneralLayout
       sider={{
-        toRender: (
-          <div
-            style={{
-              height: 'calc(100dvh - 60px - 24px - 24px - 16px - 16px)',
-            }}>
-            Здесь будет рейтинг
-          </div>
-        ),
+        toRender: <ConstestsFiltersForm />,
         type: 'right',
       }}
       width="xxl">
-      <ContestsPanel />
+      <ContestsTabsPanel />
     </GeneralLayout>
   );
 };
