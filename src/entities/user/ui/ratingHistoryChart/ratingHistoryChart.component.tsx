@@ -21,6 +21,7 @@ export const RatingHistoryChart = ({ data }: RatingHistoryChartProps) => {
     marginRight: 0,
     marginBottom: 0,
     height: 140,
+    autoFit: false,
   };
 
   return <Column {...config} />;
