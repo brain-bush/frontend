@@ -1,4 +1,5 @@
 export type {
+  ContestState,
   Contest,
   ContestForList,
   ContestMonitorUser,
@@ -13,7 +14,16 @@ export type {
   GetContestResponse,
   GetContestsListResponse,
   RegisterUserForContestRequest,
+  ContestsTabKey,
+  FilteredContests,
+  ContestsFilters,
 } from './types';
+
+export {
+  CONTESTS_SEARCH_PARAMS,
+  CONTESTS_TABS,
+  DEFAULT_CONTESTS_FILTERS,
+} from './constants';
 
 export {
   CONTEST_REDUCER_API_PATH,
@@ -34,3 +44,12 @@ export {
 export { useContestParams, useContest } from './hooks';
 
 export { ContestMonitorLink, ContestTitle } from './ui';
+
+export { getFilteredContests } from './lib';
+
+export {
+  CONTEST_REDUCER_PATH,
+  contestReducer,
+  selectors,
+  actions,
+} from './model';

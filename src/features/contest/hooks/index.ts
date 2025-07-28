@@ -1,0 +1,1 @@
+export { useContestsTabsItems } from './useContestsTabsItems';

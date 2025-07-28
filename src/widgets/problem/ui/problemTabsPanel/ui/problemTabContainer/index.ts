@@ -1,1 +1,1 @@
-export { ProblemTabItemContainer } from './problemTabItemContainer.compoent';
+export { ProblemTabItemContainer } from './problemTabItemContainer.component';

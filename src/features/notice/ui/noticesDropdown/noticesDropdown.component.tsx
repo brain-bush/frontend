@@ -56,7 +56,7 @@ export const NoticesDropdown = ({
       placement="bottomRight"
       open={isOpen}
       onOpenChange={handleToggle}
-      dropdownRender={() => (
+      popupRender={() => (
         <NoticeDropdownContent onClose={close}>
           <NoticeList notices={notices} />
         </NoticeDropdownContent>
