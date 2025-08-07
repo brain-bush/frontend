@@ -42,6 +42,7 @@ export {
   useLastSolution,
   useProblemTabSearchParam,
   useSendProblemSolutionNotification,
+  useRestorePendingProblemSolutions,
 } from './hooks';
 
 export {
