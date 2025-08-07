@@ -147,19 +147,18 @@ export const problemApi = createApi({
         };
 
         updateCache((draft) => {
-          const targetSolution: ProblemSolution = {
-            ...solutionRequest,
-            checkResult: 'checking',
-          };
-          draft.push(targetSolution);
+          const targetSolutionIndex = findTargetSolutionIndex(draft);
+
+          if (targetSolutionIndex === -1) {
+            const targetSolution: ProblemSolution = {
+              ...solutionRequest,
+              checkResult: 'checking',
+            };
+            draft.push(targetSolution);
+          }
         });
 
-        const ws = new WebSocket(
-          PROBLEM_API_PATHS.CHECK_SOLUTION_WS(
-            solutionRequest.contestId.toString(),
-            solutionRequest.level
-          )
-        );
+        const ws = new WebSocket(PROBLEM_API_PATHS.CHECK_SOLUTION_WS());
         try {
           await cacheDataLoaded;
 

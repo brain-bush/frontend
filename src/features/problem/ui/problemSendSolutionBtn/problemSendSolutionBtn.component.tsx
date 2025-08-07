@@ -5,8 +5,8 @@ import { useCheckProblemSolution } from '@/entities/problem';
 import { SecondaryButtonConfigProvider } from '@/shared/providers';
 import { Button } from 'antd';
 import { useSendProblemSolutionTimer } from '../../hooks';
-import styles from './problemSendSolutionBtn.module.scss';
 import { cn } from '@/shared/lib';
+import styles from './problemSendSolutionBtn.module.scss';
 
 export const ProblemSendSolutionBtn = ({
   code,

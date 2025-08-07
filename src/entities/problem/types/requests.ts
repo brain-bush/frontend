@@ -10,4 +10,6 @@ export type GetProblemSolutionsRequest = ProblemIdParams;
 export type CheckProblemSolutionRequest = Omit<
   ProblemSolution,
   'checkResult' | 'resourcesWasted'
->;
+> & {
+  isRefreshed: boolean;
+};
