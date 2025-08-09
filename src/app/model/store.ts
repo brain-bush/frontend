@@ -1,3 +1,4 @@
+import { THEME_REDUCER_PATH, themeReducer } from '@/shared/model';
 import { authApi, authReducer, AUTH_REDUCER_PATH } from '@/entities/auth';
 import {
   contestApi,
@@ -10,6 +11,7 @@ import { combineReducers, configureStore } from '@reduxjs/toolkit';
 import { authListeners } from './listeners';
 
 const mainReducer = combineReducers({
+  [THEME_REDUCER_PATH]: themeReducer,
   [AUTH_REDUCER_PATH]: authReducer,
   [authApi.reducerPath]: authApi.reducer,
   [userApi.reducerPath]: userApi.reducer,
