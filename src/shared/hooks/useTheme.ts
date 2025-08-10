@@ -2,8 +2,9 @@
 
 import type { Theme } from '../types';
 import { useCallback, useEffect } from 'react';
-import { getPreferredTheme, setThemeDataset } from '../lib';
+import { getPreferredTheme, setThemeDataset, storageService } from '../lib';
 import { selectors, useAppDispatch, useAppSelector, actions } from '../model';
+import { LOCAL_STORAGE_KEYS } from '../constants';
 
 /**
  * Custom React hook to manage the application's color theme.
@@ -22,25 +23,33 @@ export const useTheme = () => {
 
   const theme = useAppSelector(selectors.getTheme) as Theme;
 
+  // change dataset on page load depend on user's prefers
   useEffect(() => {
-    const preferedTheme = getPreferredTheme();
-    dispatch(actions.setTheme(preferedTheme));
+    const preferedTheme =
+      (storageService.get(LOCAL_STORAGE_KEYS.THEME) as Theme | null) ||
+      getPreferredTheme();
+    setTheme(preferedTheme);
   }, [dispatch]);
 
-  useEffect(() => {
+  const onChangeTheme = useCallback((theme: Theme) => {
     setThemeDataset(theme);
-  }, [theme]);
+    storageService.set(LOCAL_STORAGE_KEYS.THEME, theme);
+  }, []);
 
   const setTheme = useCallback(
     (theme: Theme) => {
       dispatch(actions.setTheme(theme));
+      onChangeTheme(theme);
     },
     [dispatch]
   );
 
   const toggleTheme = useCallback(() => {
-    dispatch(actions.toggleTheme());
-  }, [dispatch]);
+    const newTheme = theme === 'dark' ? 'light' : 'dark';
+
+    dispatch(actions.setTheme(newTheme));
+    onChangeTheme(newTheme);
+  }, [dispatch, theme]);
 
   return { setTheme, toggleTheme, theme };
 };
