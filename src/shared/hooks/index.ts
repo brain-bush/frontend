@@ -4,3 +4,4 @@ export { useNotifyMessage } from './useNotifyMessage';
 export { useTabSearchParam } from './useTabSearchParam';
 export { useNotification } from './useNotification';
 export { useMessage } from './useMessage';
+export { useTheme } from './useTheme';
