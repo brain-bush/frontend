@@ -8,9 +8,6 @@ const themeSlice = createSlice({
     setTheme(state, action: PayloadAction<Theme>) {
       state.theme = action.payload;
     },
-    toggleTheme(state) {
-      state.theme = state.theme === 'dark' ? 'light' : 'dark';
-    },
   },
   selectors: {
     getTheme: (state) => state.theme,
