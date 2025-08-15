@@ -4,10 +4,7 @@
   width: 586px;
   max-height: 85dvh;
   overflow-y: auto;
-  box-shadow:
-    0 20px 24px -4px rgba(0, 0, 0, 0.2),
-    0 8px 8px -4px rgba(0, 0, 0, 0.1);
-  background: #fff;
+  box-shadow: var(--shadow-3);
   @include mixins.card($padding: 0);
 }
 
@@ -23,7 +20,7 @@
   padding-inline: 0;
 
   svg {
-    color: rgba(0, 0, 0, 0.45);
+    color: var(--neutral-5);
     @include mixins.size(24px);
   }
 }

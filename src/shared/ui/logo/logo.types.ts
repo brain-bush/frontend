@@ -1,3 +1,3 @@
-import type { ImageProps } from 'next/image';
+import type { SVGProps } from 'react';
 
-export type LogoProps = Omit<ImageProps, 'src' | 'alt'>;
+export type LogoProps = SVGProps<SVGSVGElement>;

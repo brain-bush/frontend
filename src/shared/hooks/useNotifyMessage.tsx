@@ -1,7 +1,6 @@
 'use client';
 
 import { Button, Space } from 'antd';
-import { SecondaryButtonConfigProvider } from '../providers';
 import { useNotification } from './useNotification';
 import Text from 'antd/es/typography/Text';
 
@@ -18,11 +17,9 @@ export const useNotifyMessage = () => {
   ) => {
     const btn = (
       <Space>
-        <SecondaryButtonConfigProvider key="submit">
-          <Button size="middle" onClick={() => notificationApi.destroy()}>
-            {messageBtn}
-          </Button>
-        </SecondaryButtonConfigProvider>
+        <Button size="middle" onClick={() => notificationApi.destroy()}>
+          {messageBtn}
+        </Button>
       </Space>
     );
     notificationApi.success({

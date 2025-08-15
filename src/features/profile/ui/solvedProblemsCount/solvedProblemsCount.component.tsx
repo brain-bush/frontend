@@ -12,15 +12,15 @@ export const SolvedProblemsCount = ({ problems }: SolvedProblemsCountProps) => {
       <SolvedProblemsChart problems={problems} />
       <Flex vertical gap="small">
         <SolvedProblemsByDifficulty
-          difficulty={'Easy'}
+          difficulty="easy"
           problemProgress={problems.easy}
         />
         <SolvedProblemsByDifficulty
-          difficulty={'Medium'}
+          difficulty="medium"
           problemProgress={problems.medium}
         />
         <SolvedProblemsByDifficulty
-          difficulty={'Hard'}
+          difficulty="hard"
           problemProgress={problems.hard}
         />
       </Flex>

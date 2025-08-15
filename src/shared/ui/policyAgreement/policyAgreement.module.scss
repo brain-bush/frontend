@@ -1,3 +1,5 @@
+@use '../../styles/variables' as vars;
+
 .privacyText.privacyText {
   text-align: center;
   margin-bottom: 0;
@@ -6,16 +8,8 @@
 
 .privacyLink.privacyLink {
   font-size: inherit;
-  color: inherit;
   text-decoration: underline;
   text-underline-offset: 3px;
   text-decoration-skip-ink: none;
-
-  &:hover {
-    color: inherit;
-  }
-
-  &:active {
-    color: inherit;
-  }
+  transition: color vars.$transition-medium;
 }

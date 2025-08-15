@@ -1,6 +1,7 @@
 import type { NoticeListProps } from './noticeList.types';
 import { NoticeCard } from '../noticeCard';
 import { Divider, Empty, Flex } from 'antd';
+import Text from 'antd/es/typography/Text';
 import styles from './noticeList.module.scss';
 
 export const NoticeList = ({ notices }: NoticeListProps) => {
@@ -8,7 +9,10 @@ export const NoticeList = ({ notices }: NoticeListProps) => {
     return (
       <div>
         <Divider className={styles.divider} />
-        <Empty description="Уведомления отсутствуют" className={styles.empty} />
+        <Empty
+          description={<Text type="secondary">Уведомления отсутствуют</Text>}
+          className={styles.empty}
+        />
       </div>
     );
   }

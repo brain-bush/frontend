@@ -1,11 +1,13 @@
 .navLink {
-  font-size: 14px;
-  margin: 0 32px;
-  color: #ffffff;
+  margin-inline: 32px;
+}
+
+.text.text {
+  font-size: 18px;
   text-decoration: none;
 
   &:hover {
-    color: #f5f5f5;
+    color: var(--text-hover);
     text-decoration: underline;
   }
 }

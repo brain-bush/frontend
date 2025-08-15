@@ -2,12 +2,10 @@
 
 import type { LoginForm } from '@/entities/auth';
 import { Button, Flex } from 'antd';
-import { Link as UiLink } from '@/shared/ui';
 import { ROUTER_PATHS } from '@/shared/constants';
 import { useFormContext } from 'react-hook-form';
 import Link from 'next/link';
 import styles from './loginFormButtons.module.scss';
-
 export const LoginFormButtons = () => {
   const { formState } = useFormContext<LoginForm>();
 
@@ -18,6 +16,7 @@ export const LoginFormButtons = () => {
   return (
     <Flex vertical gap="large" className={styles.container}>
       <Button
+        type="primary"
         htmlType="submit"
         disabled={isSubmitDisabled}
         block
@@ -29,7 +28,7 @@ export const LoginFormButtons = () => {
         href={ROUTER_PATHS.HOME + ROUTER_PATHS.REGISTER.INDEX}
         legacyBehavior
         passHref>
-        <UiLink className={styles.registerLink}>Регистрация</UiLink>
+        <Button type="link">Регистрация</Button>
       </Link>
     </Flex>
   );

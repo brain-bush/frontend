@@ -1,5 +1,4 @@
 export { PolicyAgreement } from './policyAgreement';
-export { Link } from './link';
 export { RHFInput } from './RHFInput';
 export { RHFInputOTP } from './RHFInputOTP';
 export { RHFInputPassword } from './RHFInputPassword';
@@ -19,3 +18,4 @@ export { Timer } from './timer';
 export { Logo } from './logo';
 export { TabBar } from './tabBar';
 export { RHFRangePicker } from './RHFRangePicker';
+export { ThemeSwitcher } from './themeSwitcher';
