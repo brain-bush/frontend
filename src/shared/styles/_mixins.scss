@@ -2,9 +2,10 @@
 @use 'sass:map';
 
 @mixin card($padding: 16px) {
-  background-color: #fff;
+  background-color: var(--neutral-0);
   border-radius: 8px;
   padding: $padding;
+  transition: background-color vars.$transition-medium;
 }
 
 @mixin size($size) {
