@@ -1,6 +1,6 @@
 import type { ProblemDifficultyStats } from '../../types';
 
 export type SolvedProblemsByDifficultyProps = {
-  difficulty: string;
+  difficulty: 'easy' | 'medium' | 'hard';
   problemProgress: ProblemDifficultyStats;
 };

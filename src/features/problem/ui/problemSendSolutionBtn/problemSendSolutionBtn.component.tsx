@@ -2,11 +2,10 @@
 
 import type { ProblemSendSolutionBtnProps } from './problemSendSolutionBtn.types';
 import { useCheckProblemSolution } from '@/entities/problem';
-import { SecondaryButtonConfigProvider } from '@/shared/providers';
 import { Button } from 'antd';
 import { useSendProblemSolutionTimer } from '../../hooks';
-import styles from './problemSendSolutionBtn.module.scss';
 import { cn } from '@/shared/lib';
+import styles from './problemSendSolutionBtn.module.scss';
 
 export const ProblemSendSolutionBtn = ({
   code,
@@ -33,15 +32,14 @@ export const ProblemSendSolutionBtn = ({
   };
 
   return (
-    <SecondaryButtonConfigProvider key="submit">
-      <Button
-        size="large"
-        disabled={isDisabled}
-        onClick={handleCheckProblemSolution}
-        className={cn(styles.btn, className)}
-        {...props}>
-        {isReadyToSend ? children : timerStr}
-      </Button>
-    </SecondaryButtonConfigProvider>
+    <Button
+      size="large"
+      disabled={isDisabled}
+      type="primary"
+      onClick={handleCheckProblemSolution}
+      className={cn(styles.btn, className)}
+      {...props}>
+      {isReadyToSend ? children : timerStr}
+    </Button>
   );
 };

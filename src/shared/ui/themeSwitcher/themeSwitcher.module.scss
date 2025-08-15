@@ -1,0 +1,72 @@
+@use '../../styles/variables' as vars;
+
+.button {
+  --container-padding: 4px;
+
+  position: relative;
+
+  padding: var(--container-padding);
+  border: none;
+  border-radius: 8px;
+
+  background-color: var(--base-text);
+
+  &:not(:disabled) {
+    cursor: pointer;
+  }
+
+  &:hover {
+    .item.active {
+      color: var(--base-text);
+
+      & ~ .slider {
+        background-color: var(--base-white);
+      }
+    }
+  }
+}
+
+.itemsContainer {
+  margin-block: 0;
+  padding-left: 0;
+  display: flex;
+  gap: 4px;
+  list-style: none;
+}
+
+.item {
+  z-index: 1;
+  width: 24px;
+  height: 24px;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: var(--base-white);
+
+  & svg {
+    width: 16px;
+    height: 16px;
+  }
+}
+
+.slider {
+  position: absolute;
+  top: var(--container-padding);
+  left: var(--container-padding);
+
+  width: 32px;
+  height: 32px;
+  border-radius: 4px;
+
+  background-color: var(--base-blue);
+
+  transition:
+    background-color vars.$transition-medium,
+    left vars.$transition-medium;
+
+  &.right {
+    left: calc(100% - 32px - var(--container-padding));
+  }
+}

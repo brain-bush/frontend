@@ -31,7 +31,7 @@
   @include mixins.card;
 
   position: sticky;
-  top: 24px;
+  top: calc(vars.$header-height + vars.$page-padding);
 
   height: fit-content;
 }

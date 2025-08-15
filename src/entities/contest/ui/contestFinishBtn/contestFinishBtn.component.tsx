@@ -3,7 +3,6 @@
 import type { ContestFinishBtnProps } from './contestFinishBtn.types';
 import { ROUTER_PATHS } from '@/shared/constants';
 import { Button } from 'antd';
-import { InversedSecondaryButtonConfigProvider } from '@/shared/providers';
 import { useRouter } from 'next/navigation';
 import { useNotification } from '@/shared/hooks';
 
@@ -25,10 +24,8 @@ export const ContestFinishBtn = ({ ...props }: ContestFinishBtnProps) => {
   };
 
   return (
-    <InversedSecondaryButtonConfigProvider>
-      <Button size="large" onClick={handleClick} {...props}>
-        Завершить
-      </Button>
-    </InversedSecondaryButtonConfigProvider>
+    <Button size="large" type="primary" onClick={handleClick} {...props}>
+      Завершить
+    </Button>
   );
 };

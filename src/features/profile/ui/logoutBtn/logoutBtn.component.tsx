@@ -18,7 +18,7 @@ export const LogoutBtn = ({ ...props }: LogoutBtnProps) => {
   }, [dispatch, router]);
 
   return (
-    <Button block size="large" onClick={handleLogout} {...props}>
+    <Button block size="large" type="default" onClick={handleLogout} {...props}>
       Выйти из аккаунта
     </Button>
   );
