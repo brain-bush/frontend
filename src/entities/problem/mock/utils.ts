@@ -40,6 +40,17 @@ export const getMockProblemResouces = (): ProblemResources => ({
   time: faker.number.int(),
 });
 
+export const getMockProblemSolutionTests = (): ProblemSolution['tests'] => ({
+  opened: Array.from({ length: 4 }, () => ({
+    expect: faker.number.int().toString(),
+    input: faker.number.int().toString(),
+    output: faker.number.int().toString(),
+    resourcesWasted: getMockProblemResouces(),
+    result: getMockCodeCheckResult(),
+  })),
+  closed: { count: faker.number.int(), passed: faker.number.int() },
+});
+
 export const getMockCodeCheckResult = (): ProblemSolutionCheckResult =>
   faker.helpers.arrayElement(problemSolutionCheckResults);
 
@@ -52,6 +63,7 @@ export const getMockProblemSolution = (
   date: new Date(faker.date.past().getTime() - 15000).toISOString(),
   code: encodeBase64Safe(faker.lorem.sentence()),
   languageId: getMockLanguageId(),
-  checkResult: getMockCodeCheckResult(),
-  resourcesWasted: getMockProblemResouces(),
+
+  result: getMockCodeCheckResult(),
+  tests: getMockProblemSolutionTests(),
 });
