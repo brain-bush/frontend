@@ -30,9 +30,10 @@ export const getMockProblemForList = (): ProblemForList => ({
   name: faker.lorem.words(3),
   difficulty: faker.number.int({ min: 1, max: 3 }) as ProblemDifficulty,
   isSolved: faker.datatype.boolean(),
-  lastSolutionCheckResult: faker.helpers.arrayElement(
-    problemSolutionCheckResults
-  ),
+  userStats: {
+    bestCheckResult: faker.helpers.arrayElement(problemSolutionCheckResults),
+    solvedAt: faker.date.past().toISOString(),
+  },
 });
 
 export const getMockProblemResouces = (): ProblemResources => ({
