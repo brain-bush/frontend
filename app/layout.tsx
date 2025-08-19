@@ -7,6 +7,7 @@ import '../src/app/styles/index.scss';
 export default function RootLayout({ children }: RouterLayoutProps) {
   return (
     <html lang="ru">
+      <title>BrainBush</title>
       <body>
         <GlobalProvider>{children}</GlobalProvider>
       </body>
