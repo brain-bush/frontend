@@ -8,8 +8,8 @@ import styles from './problemCard.module.scss';
 import Link from 'next/link';
 
 export const ProblemCard = ({ problem }: ProblemCardProps) => {
-  const { contestId, level, name, difficulty, lastSolutionCheckResult } =
-    problem;
+  const { contestId, level, name, difficulty, userStats } = problem;
+  const { bestCheckResult } = userStats;
 
   const problemIdText = `${contestId}.${level}`;
 
@@ -29,10 +29,8 @@ export const ProblemCard = ({ problem }: ProblemCardProps) => {
           <Text className={styles.name}>{name}</Text>
         </Flex>
         <Flex gap="large" align="center">
-          {lastSolutionCheckResult && (
-            <ProblemSolutionStatusSticker
-              checkResult={lastSolutionCheckResult}
-            />
+          {bestCheckResult && (
+            <ProblemSolutionStatusSticker checkResult={bestCheckResult} />
           )}
           <Text className={styles.difficulty}>
             {getProblemDiffculty(difficulty)}
