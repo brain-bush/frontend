@@ -7,9 +7,9 @@ export type GetProblemsListRequest = ProblemIdParams['contestId'];
 
 export type GetProblemSolutionsRequest = ProblemIdParams;
 
-export type CheckProblemSolutionRequest = Omit<
+export type CheckProblemSolutionRequest = Pick<
   ProblemSolution,
-  'checkResult' | 'resourcesWasted'
+  'contestId' | 'level' | 'code' | 'languageId' | 'date'
 > & {
   isRefreshed: boolean;
 };

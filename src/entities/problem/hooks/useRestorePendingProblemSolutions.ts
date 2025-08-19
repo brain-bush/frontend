@@ -17,7 +17,7 @@ export const useRestorePendingProblemSolutions = (
     }
 
     const pendingSolutions = solutions.filter(
-      (solution) => solution.checkResult === 'checking'
+      (solution) => solution.result === 'checking'
     );
 
     pendingSolutions.forEach((solution) => {

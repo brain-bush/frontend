@@ -133,6 +133,7 @@ export const problemApi = createApi({
             )
           );
         };
+
         const findTargetSolutionIndex = (draft: ProblemSolution[]) =>
           draft.findIndex((solution) => solution.date === solutionRequest.date);
 
@@ -141,7 +142,7 @@ export const problemApi = createApi({
             const targetSolutionIndex = findTargetSolutionIndex(draft);
 
             if (targetSolutionIndex !== -1) {
-              draft[targetSolutionIndex].checkResult = 'error';
+              draft[targetSolutionIndex].result = 'error';
             }
           });
         };
@@ -152,7 +153,7 @@ export const problemApi = createApi({
           if (targetSolutionIndex === -1) {
             const targetSolution: ProblemSolution = {
               ...solutionRequest,
-              checkResult: 'checking',
+              result: 'checking',
             };
             draft.push(targetSolution);
           }
@@ -178,9 +179,8 @@ export const problemApi = createApi({
                   const targetSolutionIndex = findTargetSolutionIndex(draft);
 
                   if (targetSolutionIndex !== -1) {
-                    draft[targetSolutionIndex].checkResult = data.result;
-                    draft[targetSolutionIndex].resourcesWasted =
-                      data.resourcesWasted;
+                    draft[targetSolutionIndex].result = data.result;
+                    draft[targetSolutionIndex].tests = data.tests;
                   }
                 });
               } catch (err) {
@@ -192,7 +192,7 @@ export const problemApi = createApi({
             });
           });
 
-          const requestWithEncodedCode = {
+          const requestWithEncodedCode: CheckProblemSolutionRequest = {
             ...solutionRequest,
             code: encodeBase64Safe(solutionRequest.code),
           }; // кодируем код в BASE64 перед отправкой
