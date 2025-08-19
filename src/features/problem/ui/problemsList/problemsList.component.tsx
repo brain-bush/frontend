@@ -24,7 +24,7 @@ export const ProblemsList = ({ problems }: ProblemsListProps) => {
         {problems.map((problem) => (
           <li key={joinPaths(problem.contestId.toString(), problem.level)}>
             <Divider className={styles.divider} />
-            <ProblemCard problem={problem} />
+            <ProblemCard problem={problem} type="contest" />
           </li>
         ))}
       </Flex>
