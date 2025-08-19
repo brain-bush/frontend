@@ -10,6 +10,12 @@ export {
 
 export { mockGetUserProfileResponse } from './mock';
 
-export { useGetUserProfileQuery } from './api';
+export {
+  useGetUserProfileQuery,
+  useGetUserContestsQuery,
+  useGetUserProblemsQuery,
+} from './api';
 
 export { useProfileParams, useIsCurrentUser } from './hooks';
+
+export { PROFILE_SEARCH_PARAMS, PROFILE_TABS } from './constants';
