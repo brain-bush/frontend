@@ -5,7 +5,7 @@ import {
   useProblemParams,
   useRestorePendingProblemSolutions,
 } from '@/entities/problem';
-import { Flex } from 'antd/lib';
+import { Empty, Flex } from 'antd/lib';
 import { ProblemSolution } from '@/features/problem';
 import styles from './problemSolutionsPanel.module.scss';
 
@@ -21,6 +21,14 @@ export const ProblemSolutionsPanel = () => {
 
   if (!solutions) {
     return null;
+  }
+
+  if (solutions.length === 0) {
+    return (
+      <Flex align="center" justify="center" className={styles.emptyContainer}>
+        <Empty description="Решения отсутствуют" />
+      </Flex>
+    );
   }
 
   const sortedSolutions = solutions.toSorted(
