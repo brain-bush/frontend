@@ -4,5 +4,6 @@
 .tabContainer {
   height: calc(100dvh - vars.$header-height - (vars.$page-padding * 2) - 40px);
   overflow: auto;
+
   @include mixins.card($padding: 16px);
 }

@@ -10,6 +10,7 @@
 /* stylelint-disable selector-class-pattern */
 a {
 }
+
 svg,
 svg rect,
 svg path,
@@ -33,7 +34,6 @@ body,
 .ant-layout-footer {
   transition: background-color vars.$transition-medium;
 }
-/* stylelint-enable selector-class-pattern */
 
 body {
   line-height: 1.3;
@@ -41,3 +41,8 @@ body {
   background-color: var(--neutral-1);
   min-width: vars.$page-min-width;
 }
+
+.ant-table-summary .ant-table-cell {
+  background-color: var(--blue-0);
+}
+/* stylelint-enable selector-class-pattern */

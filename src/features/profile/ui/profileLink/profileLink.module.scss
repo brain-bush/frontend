@@ -2,6 +2,7 @@
 
 .iconWrapper {
   @include mixins.size(32px);
+
   color: var(--text);
 
   svg {

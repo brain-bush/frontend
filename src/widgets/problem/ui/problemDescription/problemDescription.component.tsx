@@ -56,7 +56,7 @@ export const ProblemDescription = () => {
       {problem.tests.length > 0 && (
         <>
           <Title level={4} className={styles.title}>
-            Пример 1
+            Примеры
           </Title>
           <Flex vertical gap="middle">
             {problem.tests.map((test) => (
