@@ -4,7 +4,6 @@
   width: 586px;
   max-height: 85dvh;
   overflow-y: auto;
-  box-shadow: var(--shadow-3);
 
   @include mixins.card($padding: 0);
 }

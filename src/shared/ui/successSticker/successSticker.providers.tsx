@@ -8,6 +8,7 @@ export const SuccessStickerConfigProvider = ({ children }: DefaultProps) => {
         token: {
           colorText: '#52c41a',
         },
+        components: {},
       }}>
       {children}
     </ConfigProvider>

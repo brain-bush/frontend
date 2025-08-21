@@ -1,7 +1,7 @@
 @use '../../../../../../shared/styles/mixins' as mixins;
 
 .container {
-  color: rgb(0 0 0 / 45%);
+  color: var(--neutral-5);
 
   svg {
     @include mixins.size(20px);

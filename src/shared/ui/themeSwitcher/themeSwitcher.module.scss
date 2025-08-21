@@ -57,8 +57,8 @@
   border-radius: 4px;
   background-color: var(--base-blue);
   transition:
-    background-color vars.$transition-medium,
-    left vars.$transition-medium;
+    background-color var(--transition),
+    left var(--transition);
 
   &.right {
     left: calc(100% - 32px - var(--container-padding));
