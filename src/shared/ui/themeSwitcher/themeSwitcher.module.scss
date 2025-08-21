@@ -4,11 +4,9 @@
   --container-padding: 4px;
 
   position: relative;
-
   padding: var(--container-padding);
   border: none;
   border-radius: 8px;
-
   background-color: var(--base-text);
 
   &:not(:disabled) {
@@ -42,7 +40,6 @@
   display: flex;
   align-items: center;
   justify-content: center;
-
   color: var(--base-white);
 
   & svg {
@@ -55,13 +52,10 @@
   position: absolute;
   top: var(--container-padding);
   left: var(--container-padding);
-
   width: 32px;
   height: 32px;
   border-radius: 4px;
-
   background-color: var(--base-blue);
-
   transition:
     background-color vars.$transition-medium,
     left vars.$transition-medium;

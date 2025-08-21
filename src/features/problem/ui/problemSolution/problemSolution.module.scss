@@ -15,6 +15,7 @@
 
 .iconWrapper {
   height: 24px;
+
   svg {
     @include mixins.size(24px);
   }

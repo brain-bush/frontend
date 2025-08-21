@@ -46,6 +46,39 @@ export const AntdProvider = ({ children }: DefaultProps) => {
               colorTextPlaceholder: 'var(--neutral-5)',
               colorIcon: 'var(--neutral-5)',
             },
+            Tabs: {
+              colorBgContainer: 'var(--neutral-0)',
+              horizontalMargin: '0',
+              cardBg: 'var(--blue-0)',
+              lineType: 'none',
+              itemColor: 'var(--text)',
+              itemSelectedColor: 'var(--text)',
+              itemHoverColor: 'var(--text-hover)',
+              itemActiveColor: 'var(--neutral-0)',
+            },
+            Tag: {
+              defaultBg: 'var(--neutral-0)',
+              defaultColor: 'var(--text)',
+            },
+            Pagination: {
+              itemBg: 'var(--neutral-0)',
+              itemActiveBg: 'var(--blue-0)',
+              colorBorder: 'var(--cyan-10)',
+              colorPrimary: 'var(--cyan-10)',
+              colorPrimaryHover: 'var(--cyan-10)',
+            },
+            Table: {
+              colorBgContainer: 'var(--neutral-0)',
+              colorText: 'var(--text)',
+              colorBgBase: 'var(--blue-0)',
+              borderColor: 'var(--blue-0)',
+              headerBg: 'var(--blue-0)',
+              footerBg: 'var(--blue-0)',
+              rowHoverBg: 'var(--blue-1)',
+            },
+            DatePicker: {
+              colorBgContainer: 'var(--neutral-0)',
+            },
           },
         }}>
         <NotificationContext.Provider value={notificationApi}>

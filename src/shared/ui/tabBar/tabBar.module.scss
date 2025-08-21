@@ -1,7 +1,9 @@
 @use '../../styles/mixins' as mixins;
+@use '../../styles/variables' as vars;
 
 .container {
   @include mixins.card($padding: 0);
+
   position: relative;
   overflow: hidden;
   height: 100%;
@@ -10,7 +12,7 @@
 .tabBarBg {
   position: absolute;
   top: 0;
-  background-color: #ededed;
-  height: 40px;
+  background-color: var(--blue-0);
+  height: 38px;
   width: 100%;
 }

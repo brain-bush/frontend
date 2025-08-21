@@ -5,14 +5,15 @@
   font-family: map.get(vars.$font-families, third-family);
   width: 100%;
   border-radius: 8px;
-  border: 1px solid #d9d9d9;
+  border: 1px solid var(--blue-0);
   overflow: hidden;
+  color: var(--text);
 }
 
 .title {
-  background-color: #d9d9d9;
+  background-color: var(--blue-0);
   padding: 8px 12px;
-  color: #555;
+  color: var(--text);
 }
 
 .content {

@@ -4,7 +4,6 @@
 .container {
   background-color: transparent;
   padding-inline: 24px;
-
   margin-inline: auto;
   gap: 16px;
   position: relative;
@@ -32,6 +31,5 @@
 
   position: sticky;
   top: calc(vars.$header-height + vars.$page-padding);
-
   height: fit-content;
 }
