@@ -8,3 +8,8 @@
   margin-block: 0;
   font-size: 20px;
 }
+
+.item {
+  color: var(--text);
+  transition: color var(--transition);
+}

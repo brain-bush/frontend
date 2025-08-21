@@ -22,6 +22,11 @@ export const AntdProvider = ({ children }: DefaultProps) => {
             colorText: 'var(--text)',
             colorBgElevated: 'var(--neutral-0)',
             colorIcon: 'var(--neutral-5)',
+            motionDurationFast: 'var(--transition--duration-medium)',
+            motionDurationMid: 'var(--transition--duration-medium)',
+            motionDurationSlow: 'var(--transition--duration-medium)',
+            motionEaseInOut: 'var(--transition--function)',
+            colorTextDisabled: 'var(--neutral-9)',
           },
           components: {
             Button: {
@@ -54,18 +59,18 @@ export const AntdProvider = ({ children }: DefaultProps) => {
               itemColor: 'var(--text)',
               itemSelectedColor: 'var(--text)',
               itemHoverColor: 'var(--text-hover)',
-              itemActiveColor: 'var(--neutral-0)',
+              itemActiveColor: 'var(--text-hover)',
             },
             Tag: {
               defaultBg: 'var(--neutral-0)',
               defaultColor: 'var(--text)',
             },
             Pagination: {
-              itemBg: 'var(--neutral-0)',
-              itemActiveBg: 'var(--blue-0)',
-              colorBorder: 'var(--cyan-10)',
-              colorPrimary: 'var(--cyan-10)',
-              colorPrimaryHover: 'var(--cyan-10)',
+              itemBg: 'transparent',
+              itemActiveBg: 'transparent',
+              colorBorder: 'var(--base-blue)',
+              colorPrimary: 'var(--base-blue)',
+              colorPrimaryHover: 'var(--base-blue)',
             },
             Table: {
               colorBgContainer: 'var(--neutral-0)',
@@ -78,6 +83,7 @@ export const AntdProvider = ({ children }: DefaultProps) => {
             },
             DatePicker: {
               colorBgContainer: 'var(--neutral-0)',
+              colorTextPlaceholder: 'var(--neutral-5)',
             },
           },
         }}>

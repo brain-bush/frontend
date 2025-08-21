@@ -18,6 +18,8 @@
 
 .divider {
   margin-block: 0;
+  background-color: var(--neutral-4);
+  transition: background-color var(--transition);
 }
 
 .footer {

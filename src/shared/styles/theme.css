@@ -8,6 +8,9 @@
   --base-yellow: #f0c963;
   --base-red: #dc4057;
   --base-text: #000000e0;
+  --transition--duration-medium: 5s;
+  --transition--function: ease;
+  --transition: var(--transition--duration-medium) var(--transition--function);
 }
 
 :root {
@@ -21,6 +24,7 @@
   --blue-8: #003eb3;
   --gold-4: #ffd666;
   --gold-6: #faad14;
+  --green-1: #d9f7be;
   --cyan-10: #002329;
   --text: #000000e0;
   --text-hover: #000;
@@ -33,6 +37,7 @@
   --neutral-6: rgb(0 0 0 / 45%);
   --neutral-7: rgb(0 0 0 / 65%);
   --neutral-8: rgb(0 0 0 / 6%);
+  --neutral-9: rgb(0 0 0 / 25%);
   --shadow-1:
     0 2px 4px 0 rgb(0 0 0 / 2%), 0 1px 6px -1px rgb(0 0 0 / 2%),
     0 1px 2px 0 rgb(0 0 0 / 3%);
@@ -55,6 +60,7 @@
   --blue-8: #65a9f3;
   --gold-4: #7c5914;
   --gold-6: #d89614;
+  --green-1: rgba(0, 161, 62, 0.1);
   --cyan-10: #b2f1e8;
   --text: #fff;
   --text-hover: #ffffffd9;
@@ -67,6 +73,7 @@
   --neutral-6: rgb(255 255 255 / 40%); /* --white-400 figma */
   --neutral-7: rgb(255 255 255 / 14%); /* --white-300 figma */
   --neutral-8: rgb(255 255 255 / 14%); /* --white-300 figma */
+  --neutral-9: rgb(255 255 255 / 40%); /* --white-400 figma */
   --shadow-1: 0;
   --shadow-2: 0 20px 24px 0 rgb(0 0 0 / 20%), 0 8px 8px 0 rgb(0 0 0 / 10%);
   --shadow-3:
@@ -74,7 +81,13 @@
 }
 
 /* stylelint-disable selector-class-pattern */
-.ant-typography-secondary {
-  color: var(--neutral-6) !important;
+.ant-typography-secondary.ant-typography-secondary.ant-typography-secondary {
+  color: var(--neutral-6);
+}
+.ant-picker svg {
+  color: var(--neutral-5);
+}
+.ant-table-summary .ant-table-cell {
+  background-color: var(--blue-0);
 }
 /* stylelint-enable selector-class-pattern */

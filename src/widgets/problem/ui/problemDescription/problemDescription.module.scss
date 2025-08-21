@@ -1,10 +1,13 @@
 .container {
   padding: 24px;
   background-color: var(--neutral-0);
+  transition: background-color var(--transition);
 }
 
 .divider {
   margin-block: 8px;
+  background-color: var(--neutral-4);
+  transition: background-color var(--transition);
 }
 
 .problemTitle {

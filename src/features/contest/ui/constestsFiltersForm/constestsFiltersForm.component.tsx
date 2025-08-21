@@ -69,11 +69,14 @@ export const ConstestsFiltersForm = () => {
             <RHFInput name="search" placeholder="ID или название" />
           </Flex>
           <Flex component="label" vertical gap="small">
-            <IconText text="Дата" icon={<DownOutlined />} />
+            <IconText
+              text="Дата"
+              icon={<DownOutlined className={styles.icon} />}
+            />
             <RHFRangePicker name="date" />
           </Flex>
         </Flex>
-        <Button htmlType="submit" size="large">
+        <Button htmlType="submit" size="large" type="primary">
           Применить
         </Button>
       </Flex>

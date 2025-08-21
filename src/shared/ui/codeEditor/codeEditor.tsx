@@ -1,11 +1,14 @@
 'use client';
+
 import type * as monaco from 'monaco-editor';
 import type { EditorProps } from '@monaco-editor/react';
 import { Editor } from '@monaco-editor/react';
-import styles from './codeEditor.module.scss';
 import { useTheme } from '../../hooks';
+import { Flex } from 'antd';
+import { CopyBtn } from '../copyBtn';
+import styles from './codeEditor.module.scss';
 
-export const CodeEditor = ({ ...props }: EditorProps) => {
+export const CodeEditor = ({ value, ...props }: EditorProps) => {
   const { theme } = useTheme();
 
   const beforeMount = (monacoInstance: typeof monaco) => {
@@ -16,7 +19,7 @@ export const CodeEditor = ({ ...props }: EditorProps) => {
       colors: {
         'editorGutter.background': '#ededed',
         'editor.background': '#ffffff',
-        'editor.foreground': '#000000',
+        'editor.foreground': '#0000000f',
       },
     });
     monacoInstance.editor.defineTheme('dark-custom', {
@@ -26,7 +29,7 @@ export const CodeEditor = ({ ...props }: EditorProps) => {
       colors: {
         'editorGutter.background': '#3b3c4d',
         'editor.background': '#2f3042',
-        'editor.foreground': '#d4d4d4',
+        'editor.foreground': '#FFFFFF0F',
       },
     });
 
@@ -36,8 +39,15 @@ export const CodeEditor = ({ ...props }: EditorProps) => {
 
   return (
     <>
-      <div className={styles.solutionName}>Solution</div>
+      <Flex
+        justify="space-between"
+        align="center"
+        className={styles.solutionName}>
+        Solution
+        <CopyBtn text={value} />
+      </Flex>
       <Editor
+        className={styles.editor}
         beforeMount={beforeMount}
         theme={theme === 'dark' ? 'dark-custom' : 'light-custom'}
         options={{

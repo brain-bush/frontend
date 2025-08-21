@@ -7,42 +7,48 @@
   box-sizing: border-box;
 }
 
-/* stylelint-disable selector-class-pattern */
-a {
-}
-
-svg,
-svg rect,
-svg path,
-html,
-body,
-.ant-layout-content,
-.ant-typography,
-.ant-btn,
-.ant-card,
-.ant-input {
-  transition: vars.$base-transitions;
-}
-
-.ant-input::placeholder {
-  transition: color vars.$transition-medium;
-}
-
-.ant-layout,
-.ant-layout-header,
-.ant-layout-content,
-.ant-layout-footer {
-  transition: background-color vars.$transition-medium;
-}
-
 body {
   line-height: 1.3;
   margin: 0;
   background-color: var(--neutral-1);
   min-width: vars.$page-min-width;
+  transition: background-color var(--transition);
 }
 
-.ant-table-summary .ant-table-cell {
-  background-color: var(--blue-0);
+/* stylelint-disable selector-class-pattern */
+svg,
+svg rect,
+svg path {
+  transition:
+    color var(--transition),
+    fill var(--transition);
+}
+.ant-typography {
+  transition: color var(--transition);
+}
+.ant-layout-content,
+.ant-layout-header,
+.ant-layout-footer,
+.ant-layout,
+.ant-btn,
+.ant-card,
+.ant-input {
+  transition: vars.$base-transitions;
+}
+.ant-input,
+.ant-picker input {
+  &::placeholder {
+    transition: color var(--transition);
+  }
+}
+.monaco-editor {
+  & .margin,
+  & .monaco-editor-background {
+    transition: background-color var(--transition);
+  }
+  & .line-numbers,
+  & .mtk1 {
+    transition: color var(--transition);
+  }
 }
 /* stylelint-enable selector-class-pattern */
