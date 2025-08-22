@@ -7,7 +7,7 @@ export type ProblemForList = ProblemIdParams & {
   name: string;
   difficulty: ProblemDifficulty;
   isSolved: boolean;
-  userStats: {
+  userStats?: {
     bestCheckResult?: ProblemSolutionCheckResult;
     solvedAt?: ISODate;
   };

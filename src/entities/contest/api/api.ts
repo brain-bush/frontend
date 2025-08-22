@@ -38,8 +38,8 @@ export const contestApi = createApi({
         raw.map((rawItem) => ({
           ...rawItem,
           contestId: rawItem.id,
-        })),
-    }), // меняем id с бэкенда на contestId
+        })), // меняем id с бэкенда на contestId
+    }),
     getContest: builder.query<GetContestResponse, GetContestRequest>({
       query: (contestId) =>
         createApiRequest({

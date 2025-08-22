@@ -13,8 +13,6 @@ export const ProblemCard = ({ problem, type }: ProblemCardProps) => {
 
   const problemIdText = `${contestId}.${level}`;
 
-  const { bestCheckResult, solvedAt } = userStats;
-
   const Card = () => (
     <Flex
       align="center"
@@ -26,8 +24,10 @@ export const ProblemCard = ({ problem, type }: ProblemCardProps) => {
         <Text className={styles.name}>{name}</Text>
       </Flex>
       <Flex gap="large" align="center">
-        {bestCheckResult && type === 'contest' && (
-          <ProblemSolutionStatusSticker checkResult={bestCheckResult} />
+        {userStats?.bestCheckResult && type === 'contest' && (
+          <ProblemSolutionStatusSticker
+            checkResult={userStats.bestCheckResult}
+          />
         )}
         {type === 'profile' && (
           <>
@@ -38,9 +38,9 @@ export const ProblemCard = ({ problem, type }: ProblemCardProps) => {
               )}>
               {getProblemDiffculty(difficulty)}
             </Text>
-            {solvedAt && (
+            {userStats?.solvedAt && (
               <Text type="secondary" className={styles.date}>
-                {getFormattedDateTime(new Date(solvedAt))}
+                {getFormattedDateTime(new Date(userStats.solvedAt))}
               </Text>
             )}
           </>

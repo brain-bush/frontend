@@ -50,6 +50,7 @@ const eslintConfig = [
           '@typescript-eslint/consistent-type-imports': 'error',
           'no-console': 'warn',
           'no-undef': 'off',
+          'react/prop-types': 'off',
         },
       },
       {

@@ -9,9 +9,10 @@ import { registerUserForContestMutation } from '@/entities/contest';
 import { useCallback } from 'react';
 import { getContestEnterBtnLabel } from './lib';
 import { selectors } from '@/entities/auth';
-import { useNotifyMessage } from '@/shared/hooks';
+import { useNotification } from '@/shared/hooks';
 import { useUser } from '@/entities/auth';
 import styles from './contestEnterBtn.module.scss';
+import Text from 'antd/es/typography/Text';
 
 export const ContestEnterBtn = ({
   status,
@@ -25,7 +26,7 @@ export const ContestEnterBtn = ({
 
   const dispatch = useAppDispatch();
 
-  const { openSuccessNotification, openErrorNotification } = useNotifyMessage();
+  const notificationApi = useNotification();
 
   const user = useUser();
 
@@ -38,7 +39,13 @@ export const ContestEnterBtn = ({
     }
 
     if (!isAuth) {
-      openErrorNotification('Необходимо авторизироваться');
+      notificationApi.error({
+        message: 'Ошибка',
+        description: 'Необходимо авторизироваться',
+        showProgress: true,
+        pauseOnHover: true,
+      });
+      return;
     }
 
     const userEmail = user?.socials.email || '***@**.**';
@@ -46,17 +53,23 @@ export const ContestEnterBtn = ({
     if (!isUserRegistered && (status === 'ongoing' || status === 'upcoming')) {
       try {
         await dispatch(registerUserForContestMutation(contestId)).unwrap();
-        openSuccessNotification(
-          contestName,
-          <>
-            Вы зарегестрированы на соревновние {contestName}. Напоминание придет
-            вам на почту {userEmail} за час до начала.{' '}
-          </>,
-          'Хорошо'
-        );
+        notificationApi.success({
+          message: contestName,
+          description: (
+            <Text>
+              Вы зарегестрированы на соревновние {contestName}. Напоминание
+              придет вам на почту {userEmail} за час до начала.
+            </Text>
+          ),
+        });
       } catch (e) {
         console.error(e);
-        openErrorNotification('Упс! Что то пошло не так');
+        notificationApi.error({
+          message: 'Ошибка',
+          description: 'Упс! Что то пошло не так',
+          showProgress: true,
+          pauseOnHover: true,
+        });
       }
     }
 
@@ -80,8 +93,6 @@ export const ContestEnterBtn = ({
     contestName,
     isAuth,
     isDisabled,
-    openErrorNotification,
-    openSuccessNotification,
     user,
   ]);
 
