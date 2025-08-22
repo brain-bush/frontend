@@ -105,17 +105,6 @@ export const problemApi = createApi({
       CheckProblemSolutionRequest
     >({
       queryFn: () => ({ data: {} as CheckProblemSolutionResponse }),
-      invalidatesTags: isProduction
-        ? (_result, _error, solutionRequest) => [
-            {
-              type: PROBLEM_TAGS.PROBLEM_SOLUTIONS,
-              id: joinPaths(
-                solutionRequest.contestId.toString(),
-                solutionRequest.level
-              ),
-            },
-          ]
-        : undefined,
       async onCacheEntryAdded(
         solutionRequest,
         { dispatch, cacheDataLoaded, cacheEntryRemoved }
@@ -165,6 +154,21 @@ export const problemApi = createApi({
 
           await new Promise<WebSocket>((resolve, reject) => {
             ws.addEventListener('open', () => resolve(ws));
+            ws.addEventListener('close', () => {
+              if (isProduction) {
+                dispatch(
+                  problemApi.util.invalidateTags([
+                    {
+                      type: PROBLEM_TAGS.PROBLEM_SOLUTIONS,
+                      id: joinPaths(
+                        solutionRequest.contestId.toString(),
+                        solutionRequest.level
+                      ),
+                    },
+                  ])
+                );
+              }
+            });
             ws.addEventListener('error', (error) => {
               reject(error);
               ws.close();
@@ -186,8 +190,6 @@ export const problemApi = createApi({
               } catch (err) {
                 updateCacheWithError();
                 console.error('WebSocket message parsing error:', err);
-              } finally {
-                ws.close();
               }
             });
           });

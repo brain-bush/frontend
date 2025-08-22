@@ -51,6 +51,7 @@ export {
   DEFAULT_LANGUAGE_ID,
   PROBLEM_SEARCH_PARAMS,
   PROBLEM_TABS,
+  PROBLEM_LOCAL_STORAGE_KEYS,
 } from './constants';
 
 export {
