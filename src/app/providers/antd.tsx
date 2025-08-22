@@ -73,13 +73,12 @@ export const AntdProvider = ({ children }: DefaultProps) => {
               colorPrimaryHover: 'var(--base-blue)',
             },
             Table: {
-              colorBgContainer: 'var(--neutral-0)',
-              colorText: 'var(--text)',
-              colorBgBase: 'var(--blue-0)',
-              borderColor: 'var(--blue-0)',
               headerBg: 'var(--blue-0)',
-              footerBg: 'var(--blue-0)',
               rowHoverBg: 'var(--blue-1)',
+              borderColor: 'var(--blue-0)',
+              colorBgContainer: 'var(--neutral-0)',
+              colorBgBase: 'transpaern',
+              footerBg: 'var(--blue-0)',
             },
             DatePicker: {
               colorBgContainer: 'var(--neutral-0)',

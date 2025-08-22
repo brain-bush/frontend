@@ -26,10 +26,22 @@ svg path {
 .ant-typography {
   transition: color var(--transition);
 }
+
+.ant-table-container,
+.ant-table-placeholder,
+.ant-table-summary,
+.ant-table-cell.ant-table-cell.ant-table-cell {
+  transition:
+    background-color var(--transition),
+    border-color var(--transition),
+    box-shadow var(--transition);
+}
+
 .ant-layout-content,
 .ant-layout-header,
 .ant-layout-footer,
 .ant-layout,
+.ant-table,
 .ant-btn,
 .ant-card,
 .ant-input {

@@ -47,6 +47,7 @@ export const CodeEditor = ({ value, ...props }: EditorProps) => {
         <CopyBtn text={value} />
       </Flex>
       <Editor
+        value={value}
         className={styles.editor}
         beforeMount={beforeMount}
         theme={theme === 'dark' ? 'dark-custom' : 'light-custom'}
