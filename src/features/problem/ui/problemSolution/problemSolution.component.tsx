@@ -10,21 +10,19 @@ import styles from './problemSolution.module.scss';
 export const ProblemSolution = ({ solution }: ProblemSolutionProps) => {
   const date = getFormattedDateTime(new Date(solution.date));
 
-  const message = SOLUTION_CHECK_RESULT_MESSAGES[solution.checkResult];
+  const message = SOLUTION_CHECK_RESULT_MESSAGES[solution.result];
 
   return (
     <Flex align="center" justify="space-between" className={styles.container}>
       <Flex align="center">
         <div className={cn(styles.element, styles.iconWrapper)}>
-          <CheckResultIcon checkResult={solution.checkResult} />
+          <CheckResultIcon checkResult={solution.result} />
         </div>
         <Flex justify="center" className={styles.checkResult}>
-          {solution.checkResult === 'checking' ? (
+          {solution.result === 'checking' ? (
             <MinusOutlined className={styles.loading} />
           ) : (
-            <Text className={styles.checkResultText}>
-              {solution.checkResult}
-            </Text>
+            <Text className={styles.checkResultText}>{solution.result}</Text>
           )}
         </Flex>
         <Text className={cn(styles.message, styles.element)}>{message}</Text>

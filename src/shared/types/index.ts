@@ -7,4 +7,5 @@ export type { ParamsWrapper } from './paramsWrapper';
 export type { UppercaseLetter } from './upperCaseLetter';
 export type { FlexPropsOmitChildren } from './flexPropsOmitChildren';
 export type { Tab, Tabs } from './tabs';
+export type { RenameKey } from './renameKey';
 export type { Theme } from './theme';

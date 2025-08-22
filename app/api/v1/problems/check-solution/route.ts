@@ -17,11 +17,14 @@ export function SOCKET(ws: WebSocket) {
     try {
       const parsedMessage: CheckProblemSolutionRequest = JSON.parse(message);
       console.log('recieved', parsedMessage);
+
+      const randomInterval = 500 + Math.random() * 4000;
+
       setTimeout(() => {
         const response = mockCheckProblemSolutionResponse();
         console.log('send', response);
         ws.send(JSON.stringify(response));
-      }, 3000);
+      }, randomInterval);
     } catch (error) {
       console.error('Error parsing message:', error);
     }

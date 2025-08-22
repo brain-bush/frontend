@@ -4,12 +4,24 @@ import type {
   ProblemIdParams,
   ProblemResources,
   ProblemSolutionCheckResult,
+  ProblemTest,
 } from '../types';
 
 export type ProblemSolution = ProblemIdParams & {
-  date: ISODate;
   code: string;
   languageId: LanguageId;
-  checkResult: ProblemSolutionCheckResult;
-  resourcesWasted?: ProblemResources;
+  date: ISODate;
+
+  result: ProblemSolutionCheckResult;
+  tests?: {
+    opened: (ProblemTest & {
+      result: ProblemSolutionCheckResult;
+      expect: string;
+      resourcesWasted: ProblemResources;
+    })[];
+    closed: {
+      passed: number;
+      count: number;
+    };
+  };
 };

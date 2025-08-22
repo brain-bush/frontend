@@ -11,4 +11,5 @@ export const problemSolutionCheckResults: ProblemSolutionCheckResult[] = [
   'RE',
   'PCF',
   'IL',
+  'checking',
 ];
