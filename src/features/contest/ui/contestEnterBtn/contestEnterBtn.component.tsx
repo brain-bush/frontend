@@ -90,6 +90,7 @@ export const ContestEnterBtn = ({
   return (
     <Button
       size="large"
+      type={isUserRegistered && status === 'ongoing' ? 'primary' : 'default'}
       onClick={handleClick}
       className={styles.btn}
       disabled={isDisabled}>

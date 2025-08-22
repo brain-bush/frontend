@@ -3,13 +3,12 @@
 import type { ContestMonitorTableSummaryRowProps } from './contestMonitorTableSummaryRow.types';
 import { Flex, Table } from 'antd';
 import Text from 'antd/es/typography/Text';
-import styles from './contestMonitorTableSummaryRow.module.scss';
 
 export const ContestMonitorTableSummaryRow = ({
   problemsSummary,
 }: ContestMonitorTableSummaryRowProps) => {
   return (
-    <Table.Summary.Row className={styles.summaryRow}>
+    <Table.Summary.Row>
       {/* First empty cell */}
       <Table.Summary.Cell index={0} />
       {/* First empty cell */}

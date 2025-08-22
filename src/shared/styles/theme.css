@@ -8,7 +8,7 @@
   --base-yellow: #f0c963;
   --base-red: #dc4057;
   --base-text: #000000e0;
-  --transition--duration-medium: 5s;
+  --transition--duration-medium: 0.2s;
   --transition--function: ease;
   --transition: var(--transition--duration-medium) var(--transition--function);
 }
