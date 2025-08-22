@@ -1,3 +1,4 @@
+import type { RenameKey } from '@/shared/types';
 import type {
   GetContestsListResponse,
   GetContestResponse,
@@ -31,7 +32,14 @@ export const contestApi = createApi({
           type: CONTEST_TAGS.CONTESTS_LIST,
         },
       ],
-    }),
+      transformResponse: (
+        raw: RenameKey<GetContestsListResponse[number], 'contestId', 'id'>[]
+      ) =>
+        raw.map((rawItem) => ({
+          ...rawItem,
+          contestId: rawItem.id,
+        })),
+    }), // меняем id с бэкенда на contestId
     getContest: builder.query<GetContestResponse, GetContestRequest>({
       query: (contestId) =>
         createApiRequest({
@@ -42,6 +50,12 @@ export const contestApi = createApi({
           type: CONTEST_TAGS.CONTEST,
         },
       ],
+      transformResponse: (
+        raw: RenameKey<GetContestResponse, 'contestId', 'id'>
+      ) => ({
+        ...raw,
+        contestId: raw.id,
+      }), // меняем id с бэкенда на contestId
       keepUnusedDataFor: KEEP_UNUSED_DATA_FOR.CONTEST,
     }),
     getContestMonitor: builder.query<
