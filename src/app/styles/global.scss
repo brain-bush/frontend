@@ -16,6 +16,30 @@ body {
   transition: background-color var(--transition);
 }
 
+::-webkit-scrollbar {
+  width: 10px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--neutral-4);
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--neutral-3);
+}
+
+::-webkit-scrollbar-track {
+  background-color: var(--neutral-2);
+  margin: 15px;
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-corner {
+  background-color: transparent;
+}
+
 /* stylelint-disable selector-class-pattern */
 svg,
 svg rect,
