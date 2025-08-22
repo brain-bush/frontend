@@ -23,6 +23,7 @@ body {
 
 ::-webkit-scrollbar-thumb {
   background-color: var(--neutral-4);
+  transition: background-color var(--transition);
   border-radius: 5px;
 }
 
@@ -34,9 +35,11 @@ body {
   background-color: var(--neutral-2);
   margin: 15px;
   border-radius: 5px;
+  transition: background-color var(--transition);
 }
 
 ::-webkit-scrollbar-corner {
+  transition: background-color var(--transition);
   background-color: transparent;
 }
 
