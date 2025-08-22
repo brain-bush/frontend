@@ -133,6 +133,7 @@ export const problemApi = createApi({
             )
           );
         };
+
         const findTargetSolutionIndex = (draft: ProblemSolution[]) =>
           draft.findIndex((solution) => solution.date === solutionRequest.date);
 
@@ -141,25 +142,24 @@ export const problemApi = createApi({
             const targetSolutionIndex = findTargetSolutionIndex(draft);
 
             if (targetSolutionIndex !== -1) {
-              draft[targetSolutionIndex].checkResult = 'error';
+              draft[targetSolutionIndex].result = 'error';
             }
           });
         };
 
         updateCache((draft) => {
-          const targetSolution: ProblemSolution = {
-            ...solutionRequest,
-            checkResult: 'checking',
-          };
-          draft.push(targetSolution);
+          const targetSolutionIndex = findTargetSolutionIndex(draft);
+
+          if (targetSolutionIndex === -1) {
+            const targetSolution: ProblemSolution = {
+              ...solutionRequest,
+              result: 'checking',
+            };
+            draft.push(targetSolution);
+          }
         });
 
-        const ws = new WebSocket(
-          PROBLEM_API_PATHS.CHECK_SOLUTION_WS(
-            solutionRequest.contestId.toString(),
-            solutionRequest.level
-          )
-        );
+        const ws = new WebSocket(PROBLEM_API_PATHS.CHECK_SOLUTION_WS());
         try {
           await cacheDataLoaded;
 
@@ -179,9 +179,8 @@ export const problemApi = createApi({
                   const targetSolutionIndex = findTargetSolutionIndex(draft);
 
                   if (targetSolutionIndex !== -1) {
-                    draft[targetSolutionIndex].checkResult = data.result;
-                    draft[targetSolutionIndex].resourcesWasted =
-                      data.resourcesWasted;
+                    draft[targetSolutionIndex].result = data.result;
+                    draft[targetSolutionIndex].tests = data.tests;
                   }
                 });
               } catch (err) {
@@ -193,7 +192,7 @@ export const problemApi = createApi({
             });
           });
 
-          const requestWithEncodedCode = {
+          const requestWithEncodedCode: CheckProblemSolutionRequest = {
             ...solutionRequest,
             code: encodeBase64Safe(solutionRequest.code),
           }; // кодируем код в BASE64 перед отправкой

@@ -9,6 +9,8 @@ export const NTOICES_API_PATH_BASE_SEGMENT = 'notices';
 export const USER_TAGS = {
   USERS: 'users',
   NOTICES: 'userNotices',
+  PROBLEMS: 'userProblems',
+  CONTESTS: 'userContests',
 } as const;
 
 export const USER_API_PATHS = {

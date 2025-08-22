@@ -30,14 +30,26 @@ export const getMockProblemForList = (): ProblemForList => ({
   name: faker.lorem.words(3),
   difficulty: faker.number.int({ min: 1, max: 3 }) as ProblemDifficulty,
   isSolved: faker.datatype.boolean(),
-  lastSolutionCheckResult: faker.helpers.arrayElement(
-    problemSolutionCheckResults
-  ),
+  userStats: {
+    bestCheckResult: faker.helpers.arrayElement(problemSolutionCheckResults),
+    solvedAt: faker.date.past().toISOString(),
+  },
 });
 
 export const getMockProblemResouces = (): ProblemResources => ({
   memory: faker.number.int(),
   time: faker.number.int(),
+});
+
+export const getMockProblemSolutionTests = (): ProblemSolution['tests'] => ({
+  opened: Array.from({ length: 4 }, () => ({
+    expect: faker.number.int().toString(),
+    input: faker.number.int().toString(),
+    output: faker.number.int().toString(),
+    resourcesWasted: getMockProblemResouces(),
+    result: getMockCodeCheckResult(),
+  })),
+  closed: { count: faker.number.int(), passed: faker.number.int() },
 });
 
 export const getMockCodeCheckResult = (): ProblemSolutionCheckResult =>
@@ -52,6 +64,7 @@ export const getMockProblemSolution = (
   date: new Date(faker.date.past().getTime() - 15000).toISOString(),
   code: encodeBase64Safe(faker.lorem.sentence()),
   languageId: getMockLanguageId(),
-  checkResult: getMockCodeCheckResult(),
-  resourcesWasted: getMockProblemResouces(),
+
+  result: getMockCodeCheckResult(),
+  tests: getMockProblemSolutionTests(),
 });
