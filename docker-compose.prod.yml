@@ -1,0 +1,10 @@
+services:
+  frontend:
+    build: .
+    container_name: frontend
+    networks:
+      - brainbush-net
+
+networks:
+  brainbush-net:
+    external: true
