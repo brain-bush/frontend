@@ -1,1 +1,1 @@
-export { UserAnalytics, UserInfo } from './ui';
+export { UserAnalytics, UserInfo, ProfileTabsPanel } from './ui';

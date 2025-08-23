@@ -50,7 +50,6 @@ export const NoticesDropdown = ({
 
   return (
     <Dropdown
-      arrow
       trigger={['click']}
       className={cn(styles.dropdown, className)}
       placement="bottomRight"

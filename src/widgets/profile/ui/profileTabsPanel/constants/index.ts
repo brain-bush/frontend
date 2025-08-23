@@ -1,0 +1,1 @@
+export { profileTabsItems } from './profileTabsItems';

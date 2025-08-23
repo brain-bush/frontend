@@ -16,6 +16,7 @@ export const ConfirmEmailFormButtons = () => {
   return (
     <Flex vertical gap="large" className={styles.container}>
       <Button
+        type="primary"
         htmlType="submit"
         disabled={isSubmitDisabled}
         block

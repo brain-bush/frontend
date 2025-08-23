@@ -39,6 +39,7 @@ export const useCheckProblemSolution = (
         code,
         languageId,
         date: new Date().toISOString(),
+        isRefreshed: false,
       };
 
       dispatch(checkProblemSolutionMutation(request));

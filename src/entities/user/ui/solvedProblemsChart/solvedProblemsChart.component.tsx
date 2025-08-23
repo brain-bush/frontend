@@ -27,14 +27,13 @@ export const SolvedProblemsChart = ({ problems }: SolvedProblemsChartProps) => {
     innerRadius: 0.9,
     scale: {
       color: {
-        palette: 'greys',
+        range: ['#4096ff', '#f0c963', '#dc4057'],
       },
     },
     legend: null,
     margin: 0,
     width: SOLVED_PROBLEMS_CHART_SIZE.LG,
     height: SOLVED_PROBLEMS_CHART_SIZE.LG,
-    autoFit: false,
   };
 
   const attemptsWordWithNum = getWordWithNumber(problems.attempts, {
@@ -46,7 +45,7 @@ export const SolvedProblemsChart = ({ problems }: SolvedProblemsChartProps) => {
   return (
     <div className={styles.container}>
       <Pie {...config} />
-      <Flex vertical gap="large" className={styles.labelsContainer}>
+      <Flex vertical gap="middle" className={styles.labelsContainer}>
         <Flex vertical align="center">
           <div>
             <Text className={styles.solvedProblemsPart}>

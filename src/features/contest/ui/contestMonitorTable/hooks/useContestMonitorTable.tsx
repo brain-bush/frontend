@@ -42,9 +42,7 @@ export const useContestMonitorTable = () => {
     {
       title: (
         <CenteredCell>
-          <Text type="secondary" style={{ fontWeight: '400' }}>
-            Положение участников
-          </Text>
+          <Text style={{ fontWeight: '400' }}>Положение участников</Text>
         </CenteredCell>
       ),
       dataIndex: 'nickname',

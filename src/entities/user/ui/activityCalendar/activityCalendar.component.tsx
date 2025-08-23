@@ -14,6 +14,7 @@ export const ActivityCalendar = ({ activities }: ActivityCalendarProps) => {
     ...activity,
     date: formatIsoDate(date),
   }));
+
   return (
     <UIActivityCalendar
       data={formattedActivities}

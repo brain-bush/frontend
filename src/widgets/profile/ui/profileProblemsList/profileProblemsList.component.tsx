@@ -1,0 +1,32 @@
+'use client';
+
+import { useGetUserProblemsQuery } from '@/features/profile';
+import { Empty, Flex } from 'antd';
+import { ProblemCard } from '@/entities/problem';
+import styles from './profileProblemsList.module.scss';
+
+export const ProfileProblemsList = () => {
+  const { data: problems } = useGetUserProblemsQuery();
+
+  if (!problems) return null;
+
+  if (problems.length === 0) {
+    return (
+      <Flex align="center" justify="center" className={styles.emptyContainer}>
+        <Empty description="Решенные задачи отсутствуют" />
+      </Flex>
+    );
+  }
+
+  return (
+    <Flex vertical component="ul" className={styles.container}>
+      {problems.map((problem) => (
+        <li
+          className={styles.item}
+          key={`${problem.contestId}${problem.level}`}>
+          <ProblemCard problem={problem} type="profile" />
+        </li>
+      ))}
+    </Flex>
+  );
+};

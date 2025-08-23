@@ -10,3 +10,7 @@ export { getSecondsByDate } from './getSecondsByDate';
 export { getDurationParts } from './getDurationParts';
 export { getFormattedDateTime } from './getFormattedDateTime';
 export { getTimerStr } from './getTimerStr';
+export { getPreferredTheme } from './getPreferredTheme';
+export { setThemeDataset } from './setThemeDataset';
+export { isBrowser } from './isBrowser';
+export { storageService } from './storageService';

@@ -10,8 +10,22 @@
   font-size: 20px;
 }
 
-.difficulty {
+.difficulty.difficulty {
   flex-shrink: 0;
   width: 80px;
   text-align: center;
+
+  &.difficulty1 {
+    color: #00a13e;
+  }
+  &.difficulty2 {
+    color: #ffd666;
+  }
+  &.difficulty3 {
+    color: #f5222d;
+  }
+}
+
+.date {
+  min-width: 160px;
 }

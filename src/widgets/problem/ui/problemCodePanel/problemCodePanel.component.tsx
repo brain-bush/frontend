@@ -6,6 +6,7 @@ import type { EditorProps } from '@monaco-editor/react';
 import {
   DEFAULT_LANGUAGE_ID,
   LANGUAGES,
+  PROBLEM_LOCAL_STORAGE_KEYS,
   useProblem,
   useProblemParams,
 } from '@/entities/problem';
@@ -21,6 +22,7 @@ import {
 import { ROUTER_PATHS } from '@/shared/constants';
 import styles from './problemCodePanel.module.scss';
 import Link from 'next/link';
+import { storageService } from '@/shared/lib';
 
 export const ProblemCodePanel = () => {
   const { data: problem, isLoading: isProblemLoading } = useProblem();
@@ -32,7 +34,15 @@ export const ProblemCodePanel = () => {
 
   useEffect(() => {
     if (problem) {
-      setCode(problem.defaultCode.code);
+      const initialCode =
+        (storageService.get(
+          PROBLEM_LOCAL_STORAGE_KEYS.EDITOR_CODE(
+            problem.contestId.toString(),
+            problem.level
+          )
+        ) as string | undefined) || problem.defaultCode.code;
+
+      setCode(initialCode);
       setLanguageId(problem.defaultCode.languageId);
     }
   }, [problem]);
@@ -42,8 +52,15 @@ export const ProblemCodePanel = () => {
   };
 
   const handleChangeCode: EditorProps['onChange'] = (event) => {
-    if (event !== undefined) {
+    if (event !== undefined && problem) {
       setCode(event);
+      storageService.set(
+        PROBLEM_LOCAL_STORAGE_KEYS.EDITOR_CODE(
+          problem.contestId.toString(),
+          problem.level
+        ),
+        event
+      );
     }
   };
 

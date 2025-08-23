@@ -4,10 +4,6 @@
   @include mixins.card($padding: 8px 12px);
 }
 
-.toBackBtnIconText {
-  color: #000;
-}
-
 .startCol {
   justify-self: start;
 }

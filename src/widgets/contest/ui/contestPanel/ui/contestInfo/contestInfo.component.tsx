@@ -25,17 +25,21 @@ export const ContestInfo = ({ info }: ContestInfoProps) => {
             Как будет проходить соревнование:
           </Paragraph>
           <ol className={styles.list}>
-            <li>Выбираете доступную задачу из списка.</li>
-            <li>
+            <li className={styles.item}>
+              Выбираете доступную задачу из списка.
+            </li>
+            <li className={styles.item}>
               Начинаете выполнение — статус задачи изменится на &quot;В
               процессе&quot;.
             </li>
-            <li>Отправляете решение на проверку.</li>
-            <li>
+            <li className={styles.item}>Отправляете решение на проверку.</li>
+            <li className={styles.item}>
               Получаете обратную связь: принято, отклонено или требуется
               доработка.
             </li>
-            <li>Продвигаетесь вверх по турнирной лестнице!</li>
+            <li className={styles.item}>
+              Продвигаетесь вверх по турнирной лестнице!
+            </li>
           </ol>
         </Flex>
       </Flex>
