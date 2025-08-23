@@ -11,12 +11,14 @@ export const CopyBtn = ({ text, className, ...props }: CopyBtnProps) => {
   const messageApi = useMessage();
 
   const handleCopy = () => {
-    navigator.clipboard.writeText(text);
-    messageApi.open({
-      type: 'success',
-      content: 'Скопировано!',
-      duration: 2,
-    });
+    if (text !== undefined) {
+      navigator.clipboard.writeText(text);
+      messageApi.open({
+        type: 'success',
+        content: 'Скопировано!',
+        duration: 2,
+      });
+    }
   };
 
   return (

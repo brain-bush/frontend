@@ -4,8 +4,7 @@ import { useEffect, useState } from 'react';
 import { useAppDispatch } from '@/shared/model';
 import { actions, useEmailToConfirm } from '@/entities/auth';
 import { SECONDS_BEFORE_RESEND_OTP } from './OTPTimer.constants';
-import Link from 'antd/es/typography/Link';
-import styles from './OTPTimer.module.scss';
+import { Button } from 'antd';
 
 export const OTPTimer = () => {
   const dispatch = useAppDispatch();
@@ -35,13 +34,11 @@ export const OTPTimer = () => {
   };
 
   return (
-    <Link
-      onClick={handleResend}
-      disabled={isResendDisabled}
-      className={styles.timerBtn}>
+    <Button type="link" onClick={handleResend} disabled={isResendDisabled}>
+      {' '}
       {isResendDisabled
-        ? `Запросить код повторно (${timer} сек)`
+        ? `Отправить код повторно (${timer} сек)`
         : 'Запросить код повторно'}
-    </Link>
+    </Button>
   );
 };

@@ -1,3 +1,4 @@
+'use client';
 import { useState, useEffect } from 'react';
 
 export const useCurrentDate = (updateInterval: number = 1000) => {

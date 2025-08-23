@@ -21,14 +21,8 @@ export const PROBLEM_API_PATHS = {
       'solutions'
     ),
 
-  CHECK_SOLUTION_WS: (contestId: string, problemLevel: UppercaseLetter) =>
-    joinPaths(
-      BASE_WS_API_URL,
-      PROBLEM_API_PATH_BASE_SEGMENT,
-      contestId,
-      problemLevel,
-      'check-solution'
-    ),
+  CHECK_SOLUTION_WS: () =>
+    joinPaths(BASE_WS_API_URL, PROBLEM_API_PATH_BASE_SEGMENT, 'check-solution'),
 } as const;
 
 export const KEEP_UNUSED_DATA_FOR = {

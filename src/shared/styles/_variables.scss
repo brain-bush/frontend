@@ -9,11 +9,14 @@ $font-families: (
     sans-serif,
   ),
 );
-
 $header-height: 60px;
-
 $page-padding: 24px;
-
 $page-max-width: 1536px;
-
 $page-min-width: 1280px;
+$transition-medium: 0.2s ease;
+$base-transitions:
+  color var(--transition),
+  background-color var(--transition),
+  border-color var(--transition),
+  fill var(--transition),
+  box-shadow var(--transition);

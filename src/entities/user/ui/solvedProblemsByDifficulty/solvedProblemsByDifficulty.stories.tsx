@@ -10,7 +10,7 @@ const meta = {
     layout: 'centered',
   },
   args: {
-    difficulty: 'Easy',
+    difficulty: 'easy',
     problemProgress: {
       count: faker.number.int({ max: 1000 }),
       solved: faker.number.int({ max: 1000 }),

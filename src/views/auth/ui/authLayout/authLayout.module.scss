@@ -1,6 +1,8 @@
+@use '../../../../shared/styles/variables' as vars;
+
 .pageWrapper.pageWrapper {
   box-sizing: border-box;
-  min-height: 100vh;
+  min-height: calc(100dvh - vars.$header-height);
   padding: 24px;
 }
 
@@ -11,4 +13,5 @@
 .layout.layout {
   border-radius: 20px;
   overflow: hidden;
+  box-shadow: var(--shadow-2);
 }

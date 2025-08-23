@@ -5,7 +5,7 @@ import {
   useStore,
 } from 'react-redux';
 
-export const useAppStore: () => AppStore = useStore;
+export const useAppStore = () => useStore<AppStore>;
 
 export const useAppDispatch: () => AppDispatch = useDispatch;
 

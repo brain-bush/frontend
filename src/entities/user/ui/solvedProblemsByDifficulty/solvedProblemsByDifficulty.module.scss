@@ -1,8 +1,20 @@
 .container {
-  background-color: #ededed;
   border-radius: 5px;
   padding-block: 6px;
   width: 106px;
+  border: 1px solid;
+
+  &.easy {
+    border-color: var(--base-blue);
+  }
+
+  &.medium {
+    border-color: var(--base-yellow);
+  }
+
+  &.hard {
+    border-color: var(--base-red);
+  }
 }
 
 .difficulty {

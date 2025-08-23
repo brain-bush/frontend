@@ -2,6 +2,7 @@
 
 .container {
   @include mixins.card($padding: 10px);
+
   height: 100%;
 }
 

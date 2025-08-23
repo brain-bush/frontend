@@ -15,7 +15,11 @@ export const useLastSolution = () => {
     return undefined;
   }
 
-  const lastSolution = problemSolutions?.at(-1) || null;
+  const sortedSolutions = problemSolutions.toSorted(
+    (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime()
+  );
+
+  const lastSolution = sortedSolutions.at(0) || null;
 
   return lastSolution;
 };

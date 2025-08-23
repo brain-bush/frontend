@@ -11,26 +11,14 @@ export const AuthLayoutConfigProvider = ({ children }: DefaultProps) => {
         },
         components: {
           Layout: {
-            headerBg: '#fff',
-            bodyBg: '#fff',
-            footerBg: '#ececec',
+            headerBg: 'var(--neutral-0)',
+            bodyBg: 'var(--neutral-0)',
+            footerBg: 'var(--blue-0)',
             footerPadding: 24,
           },
           Input: {
-            colorIcon: 'rgba(0, 0, 0, 0.25)',
-            colorIconHover: 'rgba(0, 0, 0, 0.35)',
             paddingBlock: 20,
             paddingInline: 24,
-          },
-          Button: {
-            defaultBg: '#989898',
-            defaultHoverBg: '#989898',
-            defaultActiveBg: '#989898',
-            defaultHoverColor: 'inherit',
-            defaultActiveColor: 'inherit',
-            defaultHoverBorderColor: 'none',
-            defaultActiveBorderColor: 'none',
-            colorTextDisabled: '#000',
           },
         },
       }}>

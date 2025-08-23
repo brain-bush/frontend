@@ -36,7 +36,10 @@ export const useContestsTabsItems = ({
         ...tab,
         children: (
           <TabContainer>
-            <ContestsList contests={filteredContests[tab.key]} />
+            <ContestsList
+              contests={filteredContests[tab.key]}
+              cardType="description"
+            />
           </TabContainer>
         ),
       })),

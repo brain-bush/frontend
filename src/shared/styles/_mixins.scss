@@ -1,10 +1,12 @@
 @use './variables' as vars;
 @use 'sass:map';
 
-@mixin card($padding: 16px) {
-  background-color: #fff;
+@mixin card($padding: 16px, $shadow: var(--shadow-3)) {
+  background-color: var(--neutral-0);
   border-radius: 8px;
   padding: $padding;
+  transition: background-color var(--transition);
+  box-shadow: $shadow;
 }
 
 @mixin size($size) {

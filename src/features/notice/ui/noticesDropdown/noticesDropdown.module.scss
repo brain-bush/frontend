@@ -4,13 +4,16 @@
   &:not(:disabled) {
     cursor: pointer;
   }
+
   margin-top: 3px;
 }
 
 .iconWrapper {
   @include mixins.size(32px);
-  color: #fff;
+
+  color: var(--text);
   position: relative;
+
   svg {
     @include mixins.size(32px);
   }

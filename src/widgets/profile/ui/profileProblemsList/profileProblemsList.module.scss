@@ -1,0 +1,15 @@
+.container {
+  list-style: none;
+}
+
+.item {
+  padding-inline: 8px;
+
+  &:nth-child(odd) {
+    background-color: #f5f5f5;
+  }
+}
+
+.emptyContainer {
+  padding: 16px 24px;
+}
