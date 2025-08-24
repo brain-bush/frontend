@@ -21,8 +21,6 @@ export const useSendProblemSolutionTimer = (): ProblemSolutionTimer => {
 
   const lastSolution = useLastSolution();
 
-  console.log('useSendProblemSolutionTimer', lastSolution, contest);
-
   if (!contest || lastSolution === undefined) {
     return { timerStr: '', isReadyToSend: false };
   }
@@ -43,19 +41,6 @@ export const useSendProblemSolutionTimer = (): ProblemSolutionTimer => {
     contestEndMs - nowMs < MS_BEFORE_UNLIMITED_SOLUTION_SENDING;
 
   const isReadyToSend = now > readyToSendDate || isSendingUnlimited;
-
-  console.log(
-    'useSendProblemSolutionTimer isReadyToSend',
-    'isSendingUnlimited:',
-    isSendingUnlimited,
-    'now:',
-    now,
-    '>',
-    'readyToSendDate:',
-    readyToSendDate,
-    '=',
-    now > readyToSendDate
-  );
 
   const timerStr = getTimerStr(now, readyToSendDate, {
     alwaysShowHours: false,
