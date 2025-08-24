@@ -45,10 +45,10 @@ export const problemApi = createApi({
         }),
       transformResponse: (raw: GetProblemResponse) => ({
         ...raw,
-        defaultCode: {
-          ...raw.defaultCode,
-          code: decodeBase64Safe(raw.defaultCode.code),
-        },
+        languages: raw.languages.map((item) => ({
+          ...item,
+          defaultCode: decodeBase64Safe(item.defaultCode),
+        })),
       }), // декодируем из base64
       providesTags: (_result, _error, problemIdParams) => [
         {

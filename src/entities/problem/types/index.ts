@@ -10,6 +10,7 @@ export type {
   GetProblemRequest,
   GetProblemSolutionsRequest,
 } from './requests';
+export type { StorageEditorSettings } from './storage';
 export type { ProblemParams, ProblemParamsWrapper } from './params';
 export type { ProblemSolutionCheckResult } from './problemSolutionCheckResult';
 export type { ProblemResources } from './problemResources';
