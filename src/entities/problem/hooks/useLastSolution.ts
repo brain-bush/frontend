@@ -11,8 +11,6 @@ export const useLastSolution = () => {
     level,
   });
 
-  console.log('useLastSolution problemSolutions', problemSolutions);
-
   if (!problemSolutions) {
     return undefined;
   }
