@@ -1,6 +1,6 @@
 services:
   frontend:
-    build: .
+    image: vvaas/brainbush-frontend:latest
     container_name: BB_frontend
     networks:
       - brainbush-net
