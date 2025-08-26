@@ -3,6 +3,7 @@
 import { useGetUserProblemsQuery } from '@/features/profile';
 import { Empty, Flex } from 'antd';
 import { ProblemCard } from '@/entities/problem';
+import Text from 'antd/es/typography/Text';
 import styles from './profileProblemsList.module.scss';
 
 export const ProfileProblemsList = () => {
@@ -13,7 +14,11 @@ export const ProfileProblemsList = () => {
   if (problems.length === 0) {
     return (
       <Flex align="center" justify="center" className={styles.emptyContainer}>
-        <Empty description="Решенные задачи отсутствуют" />
+        <Empty
+          description={
+            <Text type="secondary">Решенные задачи отсутствуют</Text>
+          }
+        />
       </Flex>
     );
   }

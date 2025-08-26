@@ -11,11 +11,15 @@ import { useCallback } from 'react';
 import { useAppDispatch } from '@/shared/model';
 import { PolicyAgreement } from '@/shared/ui';
 import { ROUTER_PATHS } from '@/shared/constants';
+import { useNotification } from '@/shared/hooks';
 import styles from './registerForm.module.scss';
+import { extractErrorData } from '@/shared/lib';
 
 export const RegisterForm = () => {
   const router = useRouter();
   const dispatch = useAppDispatch();
+
+  const notificationApi = useNotification();
 
   const methods = useForm({
     defaultValues: {
@@ -41,13 +45,22 @@ export const RegisterForm = () => {
       const registerRequest = {
         ...formData,
       };
-      const response = await dispatch(actions.register(registerRequest));
-      if (response.meta.requestStatus === 'fulfilled') {
+      try {
+        await new Promise((resolve) => setTimeout(resolve, 1000));
+        await dispatch(actions.register(registerRequest)).unwrap();
         router.push(ROUTER_PATHS.REGISTER.CONFIRM_EMAIL);
+      } catch (error) {
+        const errorData = extractErrorData(error);
+
+        notificationApi.error({
+          message: 'Ошибка',
+          description:
+            errorData?.message ||
+            'При регистрации возникла ошибка. Повторите попытку позже',
+        });
       }
-      // TODO: handle error
     },
-    [dispatch, router]
+    [dispatch, router, notificationApi]
   );
 
   return (

@@ -13,4 +13,5 @@ export { getTimerStr } from './getTimerStr';
 export { getPreferredTheme } from './getPreferredTheme';
 export { setThemeDataset } from './setThemeDataset';
 export { isBrowser } from './isBrowser';
+export { extractErrorData } from './extractErrorData';
 export { storageService } from './storageService';

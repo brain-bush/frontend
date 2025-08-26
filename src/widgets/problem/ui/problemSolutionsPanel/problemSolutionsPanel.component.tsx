@@ -7,6 +7,7 @@ import {
 } from '@/entities/problem';
 import { Empty, Flex } from 'antd/lib';
 import { ProblemSolution } from '@/features/problem';
+import Text from 'antd/es/typography/Text';
 import styles from './problemSolutionsPanel.module.scss';
 
 export const ProblemSolutionsPanel = () => {
@@ -26,7 +27,9 @@ export const ProblemSolutionsPanel = () => {
   if (solutions.length === 0) {
     return (
       <Flex align="center" justify="center" className={styles.emptyContainer}>
-        <Empty description="Решения отсутствуют" />
+        <Empty
+          description={<Text type="secondary">Решения отсутствуют</Text>}
+        />
       </Flex>
     );
   }
