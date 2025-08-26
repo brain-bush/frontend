@@ -13,6 +13,7 @@ import { useNotification } from '@/shared/hooks';
 import { useUser } from '@/entities/auth';
 import styles from './contestEnterBtn.module.scss';
 import Text from 'antd/es/typography/Text';
+import { extractErrorData } from '@/shared/lib';
 
 export const ContestEnterBtn = ({
   status,
@@ -42,8 +43,6 @@ export const ContestEnterBtn = ({
       notificationApi.error({
         message: 'Ошибка',
         description: 'Необходимо авторизироваться',
-        showProgress: true,
-        pauseOnHover: true,
       });
       return;
     }
@@ -62,13 +61,12 @@ export const ContestEnterBtn = ({
             </Text>
           ),
         });
-      } catch (e) {
-        console.error(e);
+      } catch (error) {
+        const errorData = extractErrorData(error);
+
         notificationApi.error({
           message: 'Ошибка',
-          description: 'Упс! Что то пошло не так',
-          showProgress: true,
-          pauseOnHover: true,
+          description: errorData?.message || 'Упс! Что то пошло не так',
         });
       }
     }
@@ -94,6 +92,7 @@ export const ContestEnterBtn = ({
     isAuth,
     isDisabled,
     user,
+    notificationApi,
   ]);
 
   const label = getContestEnterBtnLabel(status, isUserRegistered);

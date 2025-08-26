@@ -1,17 +1,22 @@
 'use client';
 
-import type { LoginForm } from '@/entities/auth';
+import { selectors, type LoginForm } from '@/entities/auth';
 import { Button, Flex } from 'antd';
 import { ROUTER_PATHS } from '@/shared/constants';
 import { useFormContext } from 'react-hook-form';
 import Link from 'next/link';
 import styles from './loginFormButtons.module.scss';
+import { useAppSelector } from '@/shared/model';
+
 export const LoginFormButtons = () => {
+  const isLoadingRedux = useAppSelector(selectors.getIsLoading);
+
   const { formState } = useFormContext<LoginForm>();
+  const { isSubmitting, dirtyFields } = formState;
 
-  const { isLoading, dirtyFields } = formState;
-
-  const isSubmitDisabled = !(dirtyFields?.identifier && dirtyFields?.password);
+  const isLoading = isSubmitting || isLoadingRedux;
+  const isSubmitDisabled =
+    !(dirtyFields.identifier && dirtyFields.password) || isLoading;
 
   return (
     <Flex vertical gap="large" className={styles.container}>

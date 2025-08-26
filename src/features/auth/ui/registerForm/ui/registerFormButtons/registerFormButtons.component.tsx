@@ -1,25 +1,32 @@
 'use client';
 
-import type { RegisterForm } from '@/entities/auth';
+import { selectors, type RegisterForm } from '@/entities/auth';
 import { Button, Flex } from 'antd';
 import { ROUTER_PATHS } from '@/shared/constants';
 import { useFormContext } from 'react-hook-form';
+import { useAppSelector } from '@/shared/model';
 import Link from 'next/link';
 import styles from './registerFormButtons.module.scss';
 
 export const RegisterFormButtons = () => {
+  const isLoadingRedux = useAppSelector(selectors.getIsLoading);
+
   const { formState } = useFormContext<RegisterForm>();
 
-  const { isLoading, dirtyFields } = formState;
+  const { isSubmitting, dirtyFields } = formState;
 
-  const isSubmitDisabled = !(
-    dirtyFields?.firstName &&
-    dirtyFields?.lastName &&
-    dirtyFields?.nickname &&
-    dirtyFields?.email &&
-    dirtyFields?.password &&
-    dirtyFields?.confirmPassword
-  );
+  const isLoading = isSubmitting || isLoadingRedux;
+
+  const isSubmitDisabled =
+    isLoading ||
+    !(
+      dirtyFields.firstName &&
+      dirtyFields.lastName &&
+      dirtyFields.nickname &&
+      dirtyFields.email &&
+      dirtyFields.password &&
+      dirtyFields.confirmPassword
+    );
 
   return (
     <Flex vertical gap="large" className={styles.container}>

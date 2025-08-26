@@ -1,17 +1,20 @@
 'use client';
 
-import type { ConfirmEmailForm } from '@/entities/auth';
+import { selectors, type ConfirmEmailForm } from '@/entities/auth';
 import { Button, Flex } from 'antd';
 import { useFormContext } from 'react-hook-form';
 import { OTPTimer } from '..';
+import { useAppSelector } from '@/shared/model';
 import styles from './confirmEmailFormButtons.module.scss';
 
 export const ConfirmEmailFormButtons = () => {
+  const isLoadingRedux = useAppSelector(selectors.getIsLoading);
+
   const { formState } = useFormContext<ConfirmEmailForm>();
+  const { isSubmitting, dirtyFields } = formState;
 
-  const { isLoading, dirtyFields } = formState;
-
-  const isSubmitDisabled = !dirtyFields?.code;
+  const isLoading = isSubmitting || isLoadingRedux;
+  const isSubmitDisabled = isLoading || !dirtyFields.code;
 
   return (
     <Flex vertical gap="large" className={styles.container}>
@@ -20,7 +23,7 @@ export const ConfirmEmailFormButtons = () => {
         htmlType="submit"
         disabled={isSubmitDisabled}
         block
-        loading={isLoading}
+        loading={isSubmitting}
         className={styles.btn}>
         Подтвердить
       </Button>

@@ -12,10 +12,14 @@ import { Flex } from 'antd';
 import { ConfirmEmailFormButtons, ConfirmEmailFormFields } from './ui';
 import { useCallback } from 'react';
 import { useAppDispatch } from '@/shared/model';
+import { useNotification } from '@/shared/hooks';
+import { extractErrorData } from '@/shared/lib';
 
 export const ConfirmEmailForm = () => {
   const dispatch = useAppDispatch();
   const emailToConfirm = useEmailToConfirm();
+
+  const notificationApi = useNotification();
 
   const methods = useForm({
     defaultValues: {
@@ -33,7 +37,7 @@ export const ConfirmEmailForm = () => {
   const { handleSubmit } = methods;
 
   const handleConfirm = useCallback(
-    (formData: ConfirmEmailRequest) => {
+    async (formData: ConfirmEmailRequest) => {
       if (!emailToConfirm) {
         return;
       }
@@ -42,9 +46,20 @@ export const ConfirmEmailForm = () => {
         email: emailToConfirm,
       };
 
-      dispatch(actions.confirmEmail(confirmEmailRequest));
+      try {
+        await dispatch(actions.confirmEmail(confirmEmailRequest)).unwrap();
+      } catch (error) {
+        const errorData = extractErrorData(error);
+
+        notificationApi.error({
+          message: 'Ошибка',
+          description:
+            errorData?.message ||
+            'Проверьте правильность учетных данных или повторите попытку позже',
+        });
+      }
     },
-    [dispatch, emailToConfirm]
+    [dispatch, emailToConfirm, notificationApi]
   );
 
   return (

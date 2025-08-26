@@ -9,3 +9,5 @@ export type { FlexPropsOmitChildren } from './flexPropsOmitChildren';
 export type { Tab, Tabs } from './tabs';
 export type { RenameKey } from './renameKey';
 export type { Theme } from './theme';
+export type { NotificationType } from './notificationType';
+export type { DefaultErrorData } from './defaultErrorData';
