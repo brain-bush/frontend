@@ -11,7 +11,9 @@ export const ProfileProblemsList = () => {
 
   if (!problems) return null;
 
-  if (problems.length === 0) {
+  const filteredPorblems = problems.filter((problem) => problem.isSolved);
+
+  if (filteredPorblems.length === 0) {
     return (
       <Flex align="center" justify="center" className={styles.emptyContainer}>
         <Empty
@@ -25,7 +27,7 @@ export const ProfileProblemsList = () => {
 
   return (
     <Flex vertical component="ul" className={styles.container}>
-      {problems.map((problem) => (
+      {filteredPorblems.map((problem) => (
         <li
           className={styles.item}
           key={`${problem.contestId}${problem.level}`}>
