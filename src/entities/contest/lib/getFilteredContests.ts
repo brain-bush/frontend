@@ -59,9 +59,13 @@ export const getFilteredContests = (
 
   // sort result by date
   for (const key in result) {
-    result[key as ContestsTabKey].sort(
-      (a, b) => new Date(b.start).getTime() - new Date(a.start).getTime()
-    );
+    result[key as ContestsTabKey].sort((a, b) => {
+      const isOldFirst = key === 'available';
+      const dateA = new Date(a.start).getTime();
+      const dateB = new Date(b.start).getTime();
+
+      return isOldFirst ? dateA - dateB : dateB - dateA;
+    });
   }
 
   return result;
