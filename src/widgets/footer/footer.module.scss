@@ -1,0 +1,27 @@
+@use '../../shared/styles/variables' as vars;
+
+.footer.footer {
+  background-color: var(--neutral-0);
+  box-shadow: var(--shadow-1);
+  padding: 0;
+  height: vars.$footer-height;
+}
+
+.content.content {
+  fill: currentColor;
+  box-sizing: border-box;
+  height: 100%;
+  max-width: vars.$page-max-width;
+  min-width: vars.$page-min-width;
+  padding-inline: 24px;
+  margin-inline: auto;
+}
+
+.image {
+  color: var(--text);
+  height: 70px;
+}
+
+.text.text {
+  margin-bottom: 0;
+}
