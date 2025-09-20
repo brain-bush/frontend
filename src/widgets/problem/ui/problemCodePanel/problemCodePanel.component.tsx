@@ -5,6 +5,7 @@ import type { LanguageId } from '@/entities/problem';
 import type { EditorProps } from '@monaco-editor/react';
 import {
   DEFAULT_LANGUAGE_ID,
+  getDefaultCodeByLanguage,
   LANGUAGES,
   PROBLEM_LOCAL_STORAGE_KEYS,
   useProblem,
@@ -20,9 +21,10 @@ import {
   ProblemSendSolutionFileBtn,
 } from '@/features/problem';
 import { ROUTER_PATHS } from '@/shared/constants';
+import { storageService } from '@/shared/lib';
+import type { StorageEditorSettings } from '@/entities/problem/types';
 import styles from './problemCodePanel.module.scss';
 import Link from 'next/link';
-import { storageService } from '@/shared/lib';
 
 export const ProblemCodePanel = () => {
   const { data: problem, isLoading: isProblemLoading } = useProblem();
@@ -31,36 +33,68 @@ export const ProblemCodePanel = () => {
 
   const [languageId, setLanguageId] = useState<LanguageId>(DEFAULT_LANGUAGE_ID);
   const [code, setCode] = useState<string>('');
+  const [isCodeChanged, setIsCodeChanged] = useState<boolean>(false);
 
   useEffect(() => {
     if (problem) {
-      const initialCode =
-        (storageService.get(
-          PROBLEM_LOCAL_STORAGE_KEYS.EDITOR_CODE(
-            problem.contestId.toString(),
-            problem.level
-          )
-        ) as string | undefined) || problem.defaultCode.code;
+      const storageEditorSettings = storageService.get(
+        EDITOR_SETTINGS_KEY
+      ) as StorageEditorSettings | null;
 
-      setCode(initialCode);
-      setLanguageId(problem.defaultCode.languageId);
+      if (storageEditorSettings) {
+        setCode(storageEditorSettings.code);
+        setLanguageId(storageEditorSettings.languageId);
+        setIsCodeChanged(true);
+      } else {
+        const defaultCode = getDefaultCodeByLanguage(
+          problem.languages,
+          problem.defaultLanguage
+        );
+
+        setCode(defaultCode);
+        setLanguageId(problem.defaultLanguage);
+      }
     }
   }, [problem]);
 
+  if (!problem) {
+    return null;
+  }
+
+  const EDITOR_SETTINGS_KEY = PROBLEM_LOCAL_STORAGE_KEYS.EDITOR_SETTINGS(
+    problem.contestId.toString(),
+    problem.level
+  );
+
+  const updateEditorSettingsLS = (code: string, languageId: LanguageId) => {
+    storageService.set(EDITOR_SETTINGS_KEY, {
+      code,
+      languageId,
+    });
+  };
+
   const handleSelectLanguage: MenuProps['onClick'] = (event) => {
-    setLanguageId(Number(event.key) as LanguageId);
+    const targetLanguageId = Number(event.key) as LanguageId;
+
+    setLanguageId(targetLanguageId);
+
+    if (!isCodeChanged) {
+      const defaultCode = getDefaultCodeByLanguage(
+        problem.languages,
+        targetLanguageId
+      );
+
+      setCode(defaultCode);
+    } else {
+      updateEditorSettingsLS(code, targetLanguageId);
+    }
   };
 
   const handleChangeCode: EditorProps['onChange'] = (event) => {
-    if (event !== undefined && problem) {
+    if (event !== undefined) {
       setCode(event);
-      storageService.set(
-        PROBLEM_LOCAL_STORAGE_KEYS.EDITOR_CODE(
-          problem.contestId.toString(),
-          problem.level
-        ),
-        event
-      );
+      updateEditorSettingsLS(event, languageId);
+      setIsCodeChanged(true);
     }
   };
 
@@ -70,7 +104,7 @@ export const ProblemCodePanel = () => {
         <LanguageDropdown
           isLoading={isProblemLoading}
           selectedLanguage={languageId}
-          languages={problem?.acceptedLanguages || []}
+          languages={problem?.languages.map((item) => item.id) || []}
           onClick={handleSelectLanguage}
         />
         <Link

@@ -15,15 +15,13 @@ export const ContestMonitorHeader = () => {
     return null;
   }
 
-  const { name, status } = contest;
-
-  const href =
-    status === 'ongoing'
-      ? ROUTER_PATHS.HOME + ROUTER_PATHS.CONTEST.INDEX(contestId.toString())
-      : ROUTER_PATHS.HOME + ROUTER_PATHS.CONTESTS;
+  const { name } = contest;
 
   return (
-    <Link href={href}>
+    <Link
+      href={
+        ROUTER_PATHS.HOME + ROUTER_PATHS.CONTEST.INDEX(contestId.toString())
+      }>
       <Flex gap="small" align="center" className={styles.container}>
         <ArrowLeftOutlined />
         <Flex justify="center" className={styles.titleContainer}>

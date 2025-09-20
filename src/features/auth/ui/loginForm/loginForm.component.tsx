@@ -8,11 +8,15 @@ import { Flex } from 'antd';
 import { LoginFormButtons, LoginFormFields } from './ui';
 import { useCallback } from 'react';
 import { useAppDispatch } from '@/shared/model';
+import { useNotification } from '@/shared/hooks';
 import { PolicyAgreement } from '@/shared/ui';
 import styles from './loginForm.module.scss';
+import { extractErrorData } from '@/shared/lib';
 
 export const LoginForm = () => {
   const dispatch = useAppDispatch();
+
+  const notificationApi = useNotification();
 
   const methods = useForm({
     defaultValues: {
@@ -31,15 +35,26 @@ export const LoginForm = () => {
   const { handleSubmit } = methods;
 
   const handleLogin = useCallback(
-    (formData: TLoginForm) => {
+    async (formData: TLoginForm) => {
       const loginRequest = {
         ...formData,
         identifierType: getIdentifierType(formData.identifier),
       };
 
-      dispatch(actions.localLogin(loginRequest));
+      try {
+        await dispatch(actions.localLogin(loginRequest)).unwrap();
+      } catch (error) {
+        const errorData = extractErrorData(error);
+
+        notificationApi.error({
+          message: 'Неверные учетные данные',
+          description:
+            errorData?.message ||
+            'Проверьте правильность учетных данных или повторите попытку позже',
+        });
+      }
     },
-    [dispatch]
+    [dispatch, notificationApi]
   );
 
   return (

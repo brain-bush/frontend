@@ -62,4 +62,8 @@ export {
   ProblemSolutionStatusSticker,
 } from './ui';
 
-export { getFormattedProblemSolutionTime, getProblemDiffculty } from './lib';
+export {
+  getFormattedProblemSolutionTime,
+  getProblemDiffculty,
+  getDefaultCodeByLanguage,
+} from './lib';

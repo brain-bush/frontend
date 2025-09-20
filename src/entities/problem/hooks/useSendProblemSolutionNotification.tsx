@@ -31,8 +31,6 @@ export const useSendProblemSolutionNotification = () => {
           </Button>
         </Text>
       ),
-      showProgress: true,
-      pauseOnHover: true,
     });
   };
 
@@ -40,8 +38,6 @@ export const useSendProblemSolutionNotification = () => {
     notificationApi.error({
       message: 'Ошибка',
       description,
-      showProgress: true,
-      pauseOnHover: true,
     });
   };
 

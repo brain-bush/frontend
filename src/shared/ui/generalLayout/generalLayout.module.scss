@@ -8,6 +8,10 @@
   gap: 16px;
   position: relative;
   margin-block: 24px;
+  min-height: calc(
+    100dvh - vars.$header-height - (vars.$page-padding * 2) -
+      vars.$footer-height
+  );
 
   &.left {
     flex-direction: row;

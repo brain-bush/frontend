@@ -19,3 +19,5 @@ export { Logo } from './logo';
 export { TabBar } from './tabBar';
 export { RHFRangePicker } from './RHFRangePicker';
 export { ThemeSwitcher } from './themeSwitcher';
+
+export { FasieLogoSvg } from './svg';

@@ -18,8 +18,6 @@ export const ContestFinishBtn = ({ ...props }: ContestFinishBtnProps) => {
       description:
         'Результаты будут опубликованы после его завершения и проверки всех решений',
       style: { width: 470 },
-      showProgress: true,
-      pauseOnHover: true,
     });
   };
 

@@ -2,6 +2,9 @@
 @use '../../../../../../shared/styles/mixins' as mixins;
 
 .tabContainer {
-  height: calc(100dvh - vars.$header-height - (vars.$page-padding * 2) - 40px);
+  height: calc(
+    100dvh - vars.$header-height - vars.$footer-height -
+      (vars.$page-padding * 2) - 40px
+  );
   overflow: auto;
 }

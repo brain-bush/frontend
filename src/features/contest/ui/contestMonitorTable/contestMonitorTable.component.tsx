@@ -21,7 +21,7 @@ export const ContestMonitorTable = () => {
       pagination={false}
       scroll={{
         x: 'max-content',
-        y: 'calc(100dvh - 32px - 12px - 12px - 16px - 60px - 48px - 134px)',
+        y: 'calc(100dvh - 32px - 102px - 12px - 12px - 16px - 60px - 48px - 134px)',
       }}
       bordered
       summary={() => (

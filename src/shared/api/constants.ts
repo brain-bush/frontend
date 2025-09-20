@@ -1,4 +1,4 @@
-import { SERVER_URL } from '../constants';
+import { isProduction, SERVER_URL } from '../constants';
 import { joinPaths } from '../lib';
 
 export const METHODS = {
@@ -10,8 +10,8 @@ export const METHODS = {
 } as const;
 
 const URL_PREFIX = {
-  HTTP: 'http://',
-  WS: 'ws://',
+  HTTP: isProduction ? 'https://' : 'http://',
+  WS: isProduction ? 'wss://' : 'ws://',
 } as const;
 
 export const API_VERSION = 'v1';

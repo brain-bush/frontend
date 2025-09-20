@@ -7,13 +7,13 @@ import type {
 
 export type Problem = ProblemForList & {
   description: string;
-  acceptedLanguages: LanguageId[];
   tags: string[];
   restrictions: string[];
   tests: ProblemTest[];
   limits: ProblemResources;
-  defaultCode: {
-    languageId: LanguageId;
-    code: string;
-  };
+  defaultLanguage: LanguageId;
+  languages: {
+    id: LanguageId;
+    defaultCode: string;
+  }[];
 };

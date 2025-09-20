@@ -57,7 +57,7 @@ export const ProblemSendSolutionFileModal = ({
         <LanguageDropdown
           isLoading={isProblemLoading}
           selectedLanguage={languageId}
-          languages={problem?.acceptedLanguages || []}
+          languages={problem?.languages.map((item) => item.id) || []}
           onClick={handleSelectLanguage}
         />
         <ProblemSendSolutionFileDragger onChangeCode={setCode} />

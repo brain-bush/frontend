@@ -1,0 +1,10 @@
+services:
+  frontend:
+    image: vvaas/brainbush-frontend:latest
+    container_name: BB_frontend
+    networks:
+      - brainbush-net
+
+networks:
+  brainbush-net:
+    external: true
