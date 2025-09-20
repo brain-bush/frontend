@@ -6,6 +6,7 @@ const CONTEST_ROUTER_SEGMENT = 'contest';
 
 export const ROUTER_PATHS = {
   HOME: '/',
+  ABOUT_US: 'about-us',
   LOGIN: 'login',
   REGISTER: {
     INDEX: REGISTER_ROUTER_SEGMENT,
@@ -23,4 +24,6 @@ export const ROUTER_PATHS = {
       joinPaths(CONTEST_ROUTER_SEGMENT, contestId, 'problem', problemLevel),
     MONITOR: (id: string) => joinPaths(CONTEST_ROUTER_SEGMENT, id, 'monitor'),
   },
+  INTERACTIVE_GAMES: (userId: string, nickname: string) =>
+    'interactive_games' + `?userId=${userId}&nickname=${nickname}`,
 } as const;
