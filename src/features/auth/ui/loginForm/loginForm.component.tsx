@@ -9,7 +9,6 @@ import { LoginFormButtons, LoginFormFields } from './ui';
 import { useCallback } from 'react';
 import { useAppDispatch } from '@/shared/model';
 import { useNotification } from '@/shared/hooks';
-import { PolicyAgreement } from '@/shared/ui';
 import styles from './loginForm.module.scss';
 import { extractErrorData } from '@/shared/lib';
 
@@ -68,7 +67,6 @@ export const LoginForm = () => {
         <LoginFormFields />
         <Flex vertical gap="large">
           <LoginFormButtons />
-          <PolicyAgreement context="login" />
         </Flex>
       </Flex>
     </FormProvider>

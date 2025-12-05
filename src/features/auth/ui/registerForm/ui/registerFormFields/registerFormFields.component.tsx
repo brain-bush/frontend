@@ -1,7 +1,13 @@
 import type { RegisterForm } from '@/entities/auth';
 import { useFormContext } from 'react-hook-form';
-import { RHFInput, RHFInputPassword, RHFError } from '@/shared/ui';
-import { Flex } from 'antd';
+import {
+  RHFInput,
+  RHFInputPassword,
+  RHFError,
+  PolicyAgreement,
+  RHFCheckbox,
+} from '@/shared/ui';
+import { ConfigProvider, Flex } from 'antd';
 
 export const RegisterFormFields = () => {
   const { formState } = useFormContext<RegisterForm>();
@@ -44,6 +50,17 @@ export const RegisterFormFields = () => {
         />
         <RHFError error={errors.confirmPassword} />
       </Flex>
+      <ConfigProvider
+        theme={{
+          token: { fontSize: 14, colorBgContainer: 'transparent' },
+        }}>
+        <RHFCheckbox<RegisterForm>
+          name="policy"
+          style={{ alignItems: 'center' }}>
+          <PolicyAgreement />
+        </RHFCheckbox>
+      </ConfigProvider>
+      <RHFError error={errors.policy} />
     </Flex>
   );
 };
