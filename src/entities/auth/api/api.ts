@@ -36,11 +36,25 @@ export const authApi = createApi({
         }),
     }),
     register: builder.mutation<RegisterResponse, RegisterRequest>({
-      query: (credentials) =>
+      query: ({
+        confirmPassword,
+        email,
+        firstName,
+        lastName,
+        nickname,
+        password,
+      }) =>
         createApiRequest({
           url: AUTH_API_PATHS.REGISTER.INDEX,
           method: METHODS.POST,
-          body: credentials,
+          body: {
+            confirmPassword,
+            email,
+            firstName,
+            lastName,
+            nickname,
+            password,
+          },
         }),
     }),
     confirmEmail: builder.mutation<ConfirmEmailResponse, ConfirmEmailRequest>({

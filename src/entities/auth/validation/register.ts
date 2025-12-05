@@ -56,8 +56,13 @@ export const registerSchema = z
       }),
     password: passwordSchemaField,
     confirmPassword: z.string(),
+    policy: z.boolean(),
   })
   .refine((data) => data.password === data.confirmPassword, {
     message: 'Пароли не совпадают',
     path: ['confirmPassword'],
+  })
+  .refine((data) => data.policy === true, {
+    message: 'Необходимо принять политику',
+    path: ['policy'],
   });

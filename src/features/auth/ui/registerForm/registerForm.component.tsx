@@ -9,7 +9,6 @@ import { Flex } from 'antd';
 import { RegisterFormButtons, RegisterFormFields } from './ui';
 import { useCallback } from 'react';
 import { useAppDispatch } from '@/shared/model';
-import { PolicyAgreement } from '@/shared/ui';
 import { ROUTER_PATHS } from '@/shared/constants';
 import { useNotification } from '@/shared/hooks';
 import styles from './registerForm.module.scss';
@@ -29,6 +28,7 @@ export const RegisterForm = () => {
       email: '',
       password: '',
       confirmPassword: '',
+      policy: false,
     },
     mode: 'onSubmit',
     criteriaMode: 'all',
@@ -74,7 +74,6 @@ export const RegisterForm = () => {
         <RegisterFormFields />
         <Flex vertical gap="large">
           <RegisterFormButtons />
-          <PolicyAgreement context="register" />
         </Flex>
       </Flex>
     </FormProvider>
