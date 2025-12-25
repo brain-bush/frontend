@@ -43,7 +43,7 @@
     "dayjs": "^1.11.13",
     "lodash": "^4.17.21",
     "monaco-editor": "^0.52.2",
-    "next": "15.1.5",
+    "next": "15.1.11",
     "next-ws": "^2.0.1",
     "normalize-scss": "^8.0.0",
     "react": "^19.0.0",
