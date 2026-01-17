@@ -16,6 +16,18 @@ const compat = new FlatCompat({
 });
 
 const eslintConfig = [
+  {
+    ignores: [
+      '.next/**',
+      'node_modules/**',
+      'dist/**',
+      'public/**',
+      'out/**',
+      '*.config.js',
+      '*.config.ts',
+      '*.config.mjs',
+    ],
+  },
   ...compat.config({
     extends: [
       'next/core-web-vitals',
