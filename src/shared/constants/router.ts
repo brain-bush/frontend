@@ -13,7 +13,6 @@ export const ROUTER_PATHS = {
     CONFIRM_EMAIL: joinPaths(REGISTER_ROUTER_SEGMENT, 'confirm-email'),
   },
   PASSWORD_RESTORE: 'password-restore',
-  PRIVACY: 'privacy',
   YA_OAUTH_HELP: 'ya-oauth-help',
   SETTINGS: 'settings',
   PROFILE: (nickname: string) => joinPaths('profile', nickname),

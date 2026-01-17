@@ -10,7 +10,7 @@ export type LocalLoginRequest = LoginForm & {
   identifierType: LoginIdentifierType;
 };
 
-export type RegisterRequest = RegisterForm;
+export type RegisterRequest = Omit<RegisterForm, 'policy'>;
 
 export type ConfirmEmailRequest = ConfirmEmailForm & {
   email: string;
