@@ -1,19 +1,57 @@
-IMAGE_NAME := brain-bush-frontend:latest
+ifneq ("$(wildcard .env)","")
+    include .env
+    export
+endif
 
-DOCKER_COMPOSE := docker compose
+IMAGE_NAME=vvaas/le-landing-frontend
+TAG=latest
+CONTAINER_NAME=le-landing-frontend
 
-.PHONY: up up-with-logs rm status
+.PHONY: build build-no-cache run stop rm restart clean logs release
 
-up:
-	$(DOCKER_COMPOSE) up --detach --force-recreate
+# --- Сборка и Пуш ---
+build:
+	docker build \
+		--build-arg GOOGLE_SHEETS_URL="$(GOOGLE_SHEETS_URL)" \
+    --build-arg SITE_NAME="$(SITE_NAME)" \
+		--build-arg SITE_URL="$(SITE_URL)" \
+		-t $(IMAGE_NAME):$(TAG) .
 
-up-with-logs:
-	$(DOCKER_COMPOSE) up --force-recreate
+build-no-cache:
+	docker build --no-cache \
+		--build-arg GOOGLE_SHEETS_URL="$(GOOGLE_SHEETS_URL)" \
+    --build-arg SITE_NAME="$(SITE_NAME)" \
+		--build-arg SITE_URL="$(SITE_URL)" \
+		-t $(IMAGE_NAME):$(TAG) .
 
+push:
+	docker push $(IMAGE_NAME):$(TAG)
+
+release: build push
+
+# --- Запустить контейнер ---
+run:
+	docker run -d \
+		--name $(CONTAINER_NAME) \
+		-p 8002:8002 \
+		--env-file .env \
+		$(IMAGE_NAME):$(TAG)
+
+# Остановить контейнер
+stop:
+	docker stop $(CONTAINER_NAME) || true
+
+# Удалить контейнер
 rm:
-	$(DOCKER_COMPOSE) stop
-	$(DOCKER_COMPOSE) down --remove-orphans
-	docker image rm $(IMAGE_NAME) || true
+	docker rm $(CONTAINER_NAME) || true
 
-status:
-	$(DOCKER_COMPOSE) ps
+# Посмотреть логи (полезно после запуска в фоне)
+logs:
+	docker logs -f $(CONTAINER_NAME)
+
+# Перезапуск (стоп -> удаление -> билд -> запуск)
+restart: stop rm run
+
+# Полная очистка: остановить и удалить контейнер + удалить образ
+clean: stop rm
+	docker rmi $(IMAGE_NAME):$(TAG) || true
