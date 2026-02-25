@@ -1,27 +1,16 @@
-ifneq ("$(wildcard .env)","")
-    include .env
-    export
-endif
-
-IMAGE_NAME=vvaas/le-landing-frontend
+IMAGE_NAME=vvaas/bb-frontend
 TAG=latest
-CONTAINER_NAME=le-landing-frontend
+CONTAINER_NAME=bb-frontend
 
 .PHONY: build build-no-cache run stop rm restart clean logs release
 
 # --- Сборка и Пуш ---
 build:
 	docker build \
-		--build-arg GOOGLE_SHEETS_URL="$(GOOGLE_SHEETS_URL)" \
-    --build-arg SITE_NAME="$(SITE_NAME)" \
-		--build-arg SITE_URL="$(SITE_URL)" \
 		-t $(IMAGE_NAME):$(TAG) .
 
 build-no-cache:
 	docker build --no-cache \
-		--build-arg GOOGLE_SHEETS_URL="$(GOOGLE_SHEETS_URL)" \
-    --build-arg SITE_NAME="$(SITE_NAME)" \
-		--build-arg SITE_URL="$(SITE_URL)" \
 		-t $(IMAGE_NAME):$(TAG) .
 
 push:
