@@ -1,19 +1,46 @@
-IMAGE_NAME := brain-bush-frontend:latest
+IMAGE_NAME=vvaas/bb-frontend
+TAG=latest
+CONTAINER_NAME=bb-frontend
 
-DOCKER_COMPOSE := docker compose
+.PHONY: build build-no-cache run stop rm restart clean logs release
 
-.PHONY: up up-with-logs rm status
+# --- Сборка и Пуш ---
+build:
+	docker build \
+		-t $(IMAGE_NAME):$(TAG) .
 
-up:
-	$(DOCKER_COMPOSE) up --detach --force-recreate
+build-no-cache:
+	docker build --no-cache \
+		-t $(IMAGE_NAME):$(TAG) .
 
-up-with-logs:
-	$(DOCKER_COMPOSE) up --force-recreate
+push:
+	docker push $(IMAGE_NAME):$(TAG)
 
+release: build push
+
+# --- Запустить контейнер ---
+run:
+	docker run -d \
+		--name $(CONTAINER_NAME) \
+		-p 8000:8000 \
+		--env-file .env \
+		$(IMAGE_NAME):$(TAG)
+
+# Остановить контейнер
+stop:
+	docker stop $(CONTAINER_NAME) || true
+
+# Удалить контейнер
 rm:
-	$(DOCKER_COMPOSE) stop
-	$(DOCKER_COMPOSE) down --remove-orphans
-	docker image rm $(IMAGE_NAME) || true
+	docker rm $(CONTAINER_NAME) || true
 
-status:
-	$(DOCKER_COMPOSE) ps
+# Посмотреть логи (полезно после запуска в фоне)
+logs:
+	docker logs -f $(CONTAINER_NAME)
+
+# Перезапуск (стоп -> удаление -> билд -> запуск)
+restart: stop rm run
+
+# Полная очистка: остановить и удалить контейнер + удалить образ
+clean: stop rm
+	docker rmi $(IMAGE_NAME):$(TAG) || true
