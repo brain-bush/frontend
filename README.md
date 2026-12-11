@@ -35,9 +35,11 @@ _Экран задачи, отправка решения и получение 
 
 ```bash
 cp .env.example .env.local
-pnpm install --frozen-lockfile
+pnpm install --frozen-lockfile --ignore-scripts
 pnpm dev
 ```
+
+Флаг `--ignore-scripts` позволяет запустить режим с HTTP-моками без установки патча `next-ws`, который запрашивает подтверждение для текущего Next.js.
 
 Откройте [http://localhost:3000](http://localhost:3000). По умолчанию клиент обращается к встроенным тестовым HTTP-эндпоинтам. С ними можно посмотреть список соревнований, задачи и таблицу результатов.
 
