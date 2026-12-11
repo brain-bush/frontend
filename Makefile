@@ -1,16 +1,19 @@
 IMAGE_NAME=vvaas/bb-frontend
 TAG=latest
 CONTAINER_NAME=bb-frontend
+BUILD_ENV_FILE ?= .env.production
 
 .PHONY: build build-no-cache run stop rm restart clean logs release
 
 # --- Сборка и Пуш ---
 build:
-	docker build \
+	docker build --no-cache-filter build \
+		--secret id=next-env,src="$(BUILD_ENV_FILE)" \
 		-t $(IMAGE_NAME):$(TAG) .
 
 build-no-cache:
 	docker build --no-cache \
+		--secret id=next-env,src="$(BUILD_ENV_FILE)" \
 		-t $(IMAGE_NAME):$(TAG) .
 
 push:
@@ -23,7 +26,7 @@ run:
 	docker run -d \
 		--name $(CONTAINER_NAME) \
 		-p 8000:8000 \
-		--env-file .env \
+		$(if $(wildcard .env),--env-file .env) \
 		$(IMAGE_NAME):$(TAG)
 
 # Остановить контейнер

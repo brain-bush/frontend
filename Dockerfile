@@ -11,7 +11,7 @@ RUN --mount=type=cache,id=pnpm,target=/pnpm/store pnpm install --prod --frozen-l
 
 FROM base AS build
 RUN --mount=type=cache,id=pnpm,target=/pnpm/store pnpm install --frozen-lockfile --ignore-scripts
-RUN pnpm run build
+RUN --mount=type=secret,id=next-env,target=/app/.env.production,required=true pnpm run build
 
 FROM base
 COPY --from=prod-deps /app/node_modules /app/node_modules

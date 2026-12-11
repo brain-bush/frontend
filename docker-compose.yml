@@ -1,6 +1,14 @@
 services:
   frontend:
-    build: .
+    build:
+      context: .
+      no_cache: true
+      secrets:
+        - next-env
     container_name: frontend
     ports:
       - 8000:8000
+
+secrets:
+  next-env:
+    file: "${BUILD_ENV_FILE:-.env.production}"
