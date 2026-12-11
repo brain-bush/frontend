@@ -28,8 +28,10 @@ yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
-# env file
+# Environment files are passed separately to the build.
 *.local
+**/.env
+**/.env.*
 
 # vercel
 .vercel
